@@ -1,0 +1,13 @@
+# Lokale Konfigurationen; öffentliche Vorlagen und Testdaten sind erlaubt.
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Lokale Werkzeuge und Python-Artefakte
+.agents/
+.aws/
+.codex/*
+!.codex/config.toml
+__pycache__/
+*.py[cod]

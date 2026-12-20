@@ -1,0 +1,16 @@
+# Private Laufzeitkonfiguration
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Lokale Agenten- und Laufzeitdateien
+.codex/
+.agents/
+.aws/
+__pycache__/
+*.py[cod]
+
+# Lokal erzeugte TLS-Testdaten
+/tests/fixtures/private/
+/tests/fixtures/public/

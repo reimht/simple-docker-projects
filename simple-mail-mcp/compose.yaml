@@ -1,0 +1,23 @@
+services:
+  smtp-mcp:
+    build:
+      context: ./image
+      dockerfile: Dockerfile
+    env_file:
+      - ${CONFIG_FILE:-.env}
+    environment:
+      MCP_PORT: ${MCP_PORT:-8000}
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8000}:${MCP_PORT:-8000}"
+    volumes:
+      - ./tests/fixtures/public:/test-ca:ro
+  smtp-test:
+    image: python:3.13-alpine
+    profiles: [test]
+    command: ["python", "/test/smtp_server.py"]
+    volumes:
+      - ./tests/smtp_server.py:/test/smtp_server.py:ro
+      - ./tests/fixtures:/fixtures:ro
+      - smtp-messages:/messages
+volumes:
+  smtp-messages:

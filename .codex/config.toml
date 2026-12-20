@@ -1,0 +1,6 @@
+# Änderungen bleiben auf den Arbeitsbereich beschränkt.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = true

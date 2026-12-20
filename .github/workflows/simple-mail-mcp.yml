@@ -1,0 +1,45 @@
+name: Build and publish simple-mail-mcp
+
+on:
+  push:
+    paths:
+      - 'simple-mail-mcp/**'
+      - '.github/workflows/simple-mail-mcp.yml'
+  schedule:
+    - cron: '23 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: simple-mail-mcp-publish
+  cancel-in-progress: false
+
+jobs:
+  build-test-publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the image
+        working-directory: simple-mail-mcp
+        run: ./build-test.sh
+      - name: Publish tested image to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          image="ghcr.io/$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/simple-mail-mcp"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+          docker tag simple-mail-mcp:latest "$image:latest"
+          docker tag simple-mail-mcp:latest "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
+          docker push "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
+          docker push "$image:latest"

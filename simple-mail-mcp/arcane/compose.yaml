@@ -1,0 +1,10 @@
+services:
+  smtp-mcp:
+    image: ghcr.io/reimht/simple-mail-mcp:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MCP_PORT: ${MCP_PORT:-8000}
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8000}:${MCP_PORT:-8000}"
