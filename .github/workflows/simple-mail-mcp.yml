@@ -23,14 +23,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and test the image
         working-directory: simple-mail-mcp
         run: ./build-test.sh
-      - name: Publish tested image to GHCR
+      - name: Log in to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+      - name: Tag tested image
+        env:
           REPOSITORY_OWNER: ${{ github.repository_owner }}
           COMMIT_SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
@@ -38,8 +41,16 @@ jobs:
         run: |
           set -eu
           image="ghcr.io/$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/simple-mail-mcp"
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
           docker tag simple-mail-mcp:latest "$image:latest"
           docker tag simple-mail-mcp:latest "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
+      - name: Publish tested image to GHCR
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          image="ghcr.io/$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/simple-mail-mcp"
           docker push "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
           docker push "$image:latest"
