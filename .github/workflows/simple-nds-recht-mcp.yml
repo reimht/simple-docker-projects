@@ -31,17 +31,39 @@ jobs:
         env:
           CONTAINER_ENGINE: docker
         run: ./build-test.sh
-      - name: Publish tested image to GHCR
+      - name: Log in to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+      - name: Tag tested image
+        env:
           OWNER: ${{ github.repository_owner }}
         run: |
           set -eu
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
           image="ghcr.io/${OWNER,,}/simple-nds-recht-mcp"
-          tag="sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          docker tag localhost/ni-recht-mcp:latest "$image:$tag"
+          version="$image:sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker tag localhost/ni-recht-mcp:latest "$version"
           docker tag localhost/ni-recht-mcp:latest "$image:latest"
-          docker push "$image:$tag"
-          docker push "$image:latest"
+          echo "VERSION_IMAGE=$version" >> "$GITHUB_ENV"
+          echo "LATEST_IMAGE=$image:latest" >> "$GITHUB_ENV"
+      - name: Publish tested image to GHCR
+        shell: bash
+        run: |
+          set -euo pipefail
+          for image in "$VERSION_IMAGE" "$LATEST_IMAGE"; do
+            for attempt in 1 2 3; do
+              if docker push "$image" 2>&1 | tee "$RUNNER_TEMP/push.log"; then
+                break
+              fi
+              if grep -Eqi 'denied|unauthorized|forbidden' "$RUNNER_TEMP/push.log"; then
+                echo "::error::GHCR denied access to $image. Check package access for this repository."
+                exit 1
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::GHCR push failed for $image after three attempts."
+                exit 1
+              fi
+              sleep "$((attempt * 10))"
+            done
+          done
