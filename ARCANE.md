@@ -12,7 +12,7 @@ Ein Git-Repository, zwei unabhängig aktualisierbare Arcane-Projekte. Jede Zeile
 Die Beispiele verwenden GHCR-Images für Linux auf x86-64. Der Host benötigt keine lokale Kopie des Quellcodes. Vor dem ersten Deployment auf dem Standardbranch unter **GitHub → Actions** den jeweiligen Workflow starten und das Ergebnis unter **Packages** prüfen.
 
 - [Build and publish simple-mail-mcp](.github/workflows/simple-mail-mcp.yml) läuft außerdem bei passenden Änderungen und planmäßig.
-- [Build and publish simple-nds-recht-mcp](.github/workflows/simple-nds-recht-mcp.yml) läuft am ersten Tag jedes Monats um 03:51 Uhr UTC und kann zusätzlich manuell über **Run workflow** gestartet werden. Die Tests müssen erfolgreich sein, bevor das Image veröffentlicht wird.
+- [Build and publish simple-nds-recht-mcp](.github/workflows/simple-nds-recht-mcp.yml) startet bei einem Push auf den Standardbranch mit Änderungen unter `simple-nds-recht-mcp/` oder an der Workflow-Datei. Er läuft außerdem am ersten Tag jedes Monats um 03:51 Uhr UTC und kann zusätzlich manuell über **Run workflow** gestartet werden. Die Tests müssen erfolgreich sein, bevor das Image veröffentlicht wird.
 
 `GHCR_OWNER` ist der GitHub-Konto- oder Organisationsname in Kleinbuchstaben, ohne URL. Private Pakete benötigen in Arcane einen Registry-Zugang für `ghcr.io` mit Leserecht. Registry-Zugangsdaten ausschließlich in der Registry-Verwaltung hinterlegen.
 

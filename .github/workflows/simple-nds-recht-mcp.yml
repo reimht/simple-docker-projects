@@ -1,6 +1,10 @@
 name: Build and publish simple-nds-recht-mcp
 
 on:
+  push:
+    paths:
+      - 'simple-nds-recht-mcp/**'
+      - '.github/workflows/simple-nds-recht-mcp.yml'
   schedule:
     - cron: '51 3 1 * *'
   workflow_dispatch:
