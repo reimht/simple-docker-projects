@@ -4,14 +4,21 @@ set -eu
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$project_dir"
 
-for command in docker python3 openssl; do
+CONTAINER_ENGINE=${CONTAINER_ENGINE:-podman}
+export CONTAINER_ENGINE
+if [ "$CONTAINER_ENGINE" = podman ]; then
+    PODMAN_COMPOSE_PROVIDER=${PODMAN_COMPOSE_PROVIDER:-podman-compose}
+    export PODMAN_COMPOSE_PROVIDER
+fi
+
+for command in "$CONTAINER_ENGINE" python3 openssl; do
     if ! command -v "$command" >/dev/null 2>&1; then
         printf 'Erforderliches Programm fehlt: %s\n' "$command" >&2
         exit 1
     fi
 done
 
-docker compose version >/dev/null
+"$CONTAINER_ENGINE" compose version >/dev/null
 
 test_id=$(python3 -c 'import uuid; print(uuid.uuid4().hex[:12])')
 test_project="smtp-mcp-check-$test_id"
@@ -24,7 +31,7 @@ export MCP_PORT
 buildx_dir=$(mktemp -d "${TMPDIR:-/tmp}/smtp-mcp-buildx.XXXXXX")
 export BUILDX_CONFIG="$buildx_dir"
 cleanup() {
-    docker compose --env-file .env.test --profile test down --volumes --remove-orphans >/dev/null 2>&1 || true
+    "$CONTAINER_ENGINE" compose --env-file .env.test --profile test down --volumes --remove-orphans >/dev/null 2>&1 || true
     rm -rf "$buildx_dir"
 }
 trap cleanup EXIT
@@ -32,17 +39,17 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 printf '\nGo bauen und Unit-Tests ausführen\n'
-docker run --pull always --rm -v "$project_dir/image:/src:ro" -w /src golang:1.26-alpine \
+"$CONTAINER_ENGINE" run --pull always --rm -v "$project_dir/image:/src:ro" -w /src docker.io/library/golang:1.26-alpine \
     sh -c 'go build -o /tmp/smtp-mcp . && go test ./...'
 
-printf '\nTestzertifikat vorbereiten und Docker-Image bauen\n'
+printf '\nTestzertifikat vorbereiten und Container-Image bauen\n'
 ./tests/setup-test-tls.sh
-docker compose --env-file .env.test --profile test build --pull --no-cache
+"$CONTAINER_ENGINE" compose --env-file .env.test --profile test build --pull --no-cache
 
 printf '\nTestcontainer starten und Integrationstests ausführen\n'
-docker compose --env-file .env.test --profile test up -d
+"$CONTAINER_ENGINE" compose --env-file .env.test --profile test up -d
 python3 -m unittest discover -s tests -p '*test.py' -v
 
-docker image tag "$SMTP_TEST_IMAGE" simple-mail-mcp:latest
-docker image rm "$SMTP_TEST_IMAGE" >/dev/null
-printf '\nGo-Build, Tests und Docker-Build erfolgreich. Image: simple-mail-mcp:latest\n'
+"$CONTAINER_ENGINE" image tag "$SMTP_TEST_IMAGE" simple-mail-mcp:latest
+"$CONTAINER_ENGINE" image rm "$SMTP_TEST_IMAGE" >/dev/null
+printf '\nGo-Build, Tests und Container-Build erfolgreich. Image: simple-mail-mcp:latest\n'

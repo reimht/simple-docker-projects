@@ -1,34 +1,51 @@
 # SMTP-MCP-Server
 
+Für Arcane gibt es eine [eigene Einrichtung](arcane/README.md) und eine [Variablenvorlage](arcane/.env.example) mit Port 8002.
+
 Der Dienst stellt das MCP-Tool `send_message` unter `/mcp` bereit. SMTP-Absender, Zugangsdaten, Allowlist und Limits werden serverseitig konfiguriert. Go und seine Standardbibliothek ermöglichen eine kompakte ausführbare Datei ohne zusätzliche Laufzeitabhängigkeiten. Die Implementierung unterstützt die in `Anforderungen/skill.md` beschriebene zustandslose Schnittstelle und den klassischen Initialisierungsablauf.
+
+## Rootloser Betrieb mit Podman Quadlet
+
+Im Projektordner die private `.env` aus `.env.example` anlegen. SMTP-Zugang, Absender, Empfängerliste und einen langen zufälligen `MCP_AUTH_TOKEN` eintragen. Für den Parallelbetrieb mit dem Schulrechtsserver auf Port 8000 beispielsweise `MCP_PORT=8002` setzen. Der Dienst bindet den gewählten Port ausschließlich an 127.0.0.1. Die Vorlage verwendet die öffentlichen CA-Zertifikate des Images. Für eine private CA muss zusätzlich das Zertifikat schreibgeschützt in den Container eingebunden werden.
+
+```sh
+chmod 600 .env
+./build-test.sh
+python3 ../quadlet.py simple-mail-mcp
+systemctl --user daemon-reload
+systemctl --user start simple-mail-mcp
+systemctl --user status simple-mail-mcp
+```
+
+Bei Port 8002 lautet der MCP-Endpunkt `http://127.0.0.1:8002/mcp`. Für Portänderungen `python3 ../quadlet.py simple-mail-mcp --update` und `systemctl --user daemon-reload` ausführen. Nach Änderungen an Zugangsdaten oder Image genügt `systemctl --user restart simple-mail-mcp`. Keine laufende Zustellung unterbrechen. [Autostart, Protokolle und Deinstallation](../README.md#rootlose-quadlets)
 
 ## Testbetrieb
 
-Das Go-Binary wird in Docker gebaut. Auf dem Host muss Go nicht installiert sein.
+Das Go-Binary wird in einem Container gebaut. Auf dem Host muss Go nicht installiert sein.
 
 Das Dockerfile verwendet dafür einen mehrstufigen Build. Zuerst kompiliert ein Go-Image die Anwendung. Anschließend wird das Binary in ein schlankes Laufzeitimage kopiert.
 
-Auch `./build-test.sh` führt den Go-Build und die Go-Tests in einem Container aus. Auf dem Host benötigt das Skript Docker mit Compose, Python 3 und OpenSSL.
+Auch `./build-test.sh` führt den Go-Build und die Go-Tests in einem Container aus. Auf dem Host benötigt das Skript Podman mit `podman-compose`, Python 3 und OpenSSL. Für Docker mit Compose: `CONTAINER_ENGINE=docker ./build-test.sh`.
 
-Für Go-Build, Unit-Tests, Docker-Build und Integrationstests in einer isolierten Compose-Umgebung genügt `./build-test.sh`. Das fertige Image heißt `simple-mail-mcp:latest`. Das Skript entfernt seine Testcontainer nach Abschluss.
+Für Go-Build, Unit-Tests, Container-Build und Integrationstests in einer isolierten Compose-Umgebung genügt `./build-test.sh`. Das fertige Image heißt `simple-mail-mcp:latest`. Das Skript entfernt seine Testcontainer nach Abschluss.
 
 ```sh
 ./tests/setup-test-tls.sh
-docker compose --env-file .env.test --profile test up -d --build
-python3 -m unittest discover -s tests -p '*test.py' -v
-docker run --rm -v "$PWD/image:/src:ro" -w /src golang:1.26-alpine go test -v ./...
-docker compose --env-file .env.test --profile test down
+podman-compose --env-file .env.test --profile test up -d --build
+PODMAN_COMPOSE_PROVIDER=podman-compose python3 -m unittest discover -s tests -p '*test.py' -v
+podman run --rm -v "$PWD/image:/src:ro" -w /src docker.io/library/golang:1.26-alpine go test -v ./...
+podman-compose --env-file .env.test --profile test down
 ```
 
-Der SMTP-Testdienst nimmt Nachrichten ausschließlich im Docker-Netz an und simuliert TLS- und SMTP-Fehler auf separaten Ports. Der erweiterte Testlauf startet kurzlebige Servercontainer und benötigt Docker, Python 3 und OpenSSL. Das Skript erzeugt Zertifikat und privaten Schlüssel lokal für die Testumgebung. Die erzeugten Dateien sind über `.gitignore` ausgeschlossen. Der Dienst speichert die zuletzt empfangene Nachricht im Docker-Volume `smtp-messages`.
+Der SMTP-Testdienst nimmt Nachrichten ausschließlich im Docker-Netz an und simuliert TLS- und SMTP-Fehler auf separaten Ports. Der erweiterte Testlauf startet kurzlebige Servercontainer und benötigt Podman, Python 3 und OpenSSL. Das Skript erzeugt Zertifikat und privaten Schlüssel lokal für die Testumgebung. Die erzeugten Dateien sind über `.gitignore` ausgeschlossen. Der Dienst speichert die zuletzt empfangene Nachricht im Docker-Volume `smtp-messages`.
 
 ## GitHub-Image und Arcane
 
-Der Workflow `.github/workflows/simple-mail-mcp.yml` baut und testet das Image bei Änderungen am Projekt auf dem Standardbranch, manuell über **Actions → Build and publish simple-mail-mcp → Run workflow** sowie monatlich am ersten Tag um 03:23 UTC. Er lädt die aktuellen Basisimages, führt `./build-test.sh` aus und veröffentlicht nur bei erfolgreichen Tests nach `ghcr.io/reimht/simple-mail-mcp:latest`. Zusätzlich erhält jeder erfolgreiche Lauf ein eindeutiges Tag `sha-<commit>-<run-id>-<attempt>`. Gebaut wird derzeit für `linux/amd64`.
+Der Workflow `.github/workflows/simple-mail-mcp.yml` baut und testet das Image bei Änderungen am Projekt auf dem Standardbranch, manuell über **Actions → Build and publish simple-mail-mcp → Run workflow** sowie monatlich am ersten Tag um 03:23 UTC. Er lädt die aktuellen Basisimages, führt `./build-test.sh` aus und veröffentlicht nur bei erfolgreichen Tests nach `ghcr.io/<owner>/simple-mail-mcp:latest`. Zusätzlich erhält jeder erfolgreiche Lauf ein eindeutiges Tag `sha-<commit>-<run-id>-<attempt>`. Gebaut wird derzeit für `linux/amd64`.
 
-Der Workflow muss zunächst auf dem GitHub-Standardbranch liegen; zeitgesteuerte Läufe können sich verzögern. GitHub Actions und Package-Veröffentlichung müssen für das Repository erlaubt sein. Der Workflow verwendet `GITHUB_TOKEN` mit `packages: write`; ein eigenes Passwort als GitHub-Secret ist nicht nötig. GHCR-Pakete können zunächst privat sein: entweder die Sichtbarkeit in GitHub Packages auf öffentlich stellen oder die Registry in Arcane mit einem zum Lesen des Pakets berechtigten GitHub-Token anmelden. Bei einem Fork ist in der Arcane-Compose-Datei der Image-Eigentümer entsprechend anzupassen.
+Der Workflow muss zunächst auf dem GitHub-Standardbranch liegen; zeitgesteuerte Läufe können sich verzögern. GitHub Actions und Package-Veröffentlichung müssen für das Repository erlaubt sein. Der Workflow verwendet `GITHUB_TOKEN` mit `packages: write`; ein eigenes Passwort als GitHub-Secret ist nicht nötig. GHCR-Pakete können zunächst privat sein: entweder die Sichtbarkeit in GitHub Packages auf öffentlich stellen oder die Registry in Arcane mit einem zum Lesen des Pakets berechtigten GitHub-Token anmelden. Bei einem Fork `GHCR_OWNER` in den Arcane-Projektvariablen anpassen.
 
-In Arcane unter **Projects → From Git Repo** einen Pull-Sync für dieses Repository und den gewünschten Branch anlegen. Als Compose-Pfad `simple-mail-mcp/arcane/compose.yaml` angeben. Im Projekt eine `.env` mit den Werten aus `.env.example` anlegen und SMTP-Server, Absender, Allowlist sowie ein eigenes starkes `MCP_AUTH_TOKEN` und gegebenenfalls SMTP-Zugangsdaten setzen. Die Datei enthält vertrauliche Daten und gehört nicht ins Repository. Anschließend das Projekt starten. Der Dienst ist auf `127.0.0.1:8000` des Docker-Hosts erreichbar; für Fernzugriff ist ein TLS-terminierender Reverse-Proxy oder eine abgesicherte Verbindung nötig.
+Die [gemeinsame Arcane-Anleitung](../ARCANE.md) beschreibt Git-Sync und den Anmeldetest. Der Arcane-Endpunkt lautet standardmäßig `http://127.0.0.1:8002/mcp`. Die lokale Compose-Konfiguration außerhalb von Arcane verwendet weiterhin standardmäßig Port 8000.
 
 Arcane lädt beim Deployment das Image. Ein monatlich neu veröffentlichtes `latest` aktualisiert einen laufenden Container nicht von selbst: In Arcane das Image erneut abrufen und das Projekt neu bereitstellen oder dort eine passende automatische Image-Aktualisierung konfigurieren. Ein eindeutiges Lauf-Tag statt `latest` erlaubt eine gezielte Version; ein neues Basisimage erfordert dann eine bewusste Anpassung des Tags. Die Arcane-Datei bindet keine zusätzliche CA ein: Bei eigener SMTP-CA muss diese im Container lesbar eingebunden und `SMTP_CA_FILE` entsprechend gesetzt werden.
 
@@ -37,7 +54,7 @@ Arcane lädt beim Deployment das Image. Ein monatlich neu veröffentlichtes `lat
 `.env` anhand von `.env.example` mit eigenen Werten befüllen. `CONFIG_FILE` kann auf eine andere Laufzeitdatei zeigen. Anschließend den Dienst starten.
 
 ```sh
-docker compose --env-file .env up -d --build
+podman-compose --env-file .env up -d --build
 ```
 
 Der Port ist auf localhost gebunden. Fernzugriff benötigt einen TLS-terminierenden Reverse-Proxy oder eine abgesicherte Verbindung. Den Bearer-Token ausschließlich über eine gesicherte Verbindung übertragen. Die SMTP-Zertifikats- und Hostnamenprüfung ist aktiv. Mit `SMTP_CA_FILE` lässt sich ein zusätzlicher CA-Zertifikatspfad im Container konfigurieren.

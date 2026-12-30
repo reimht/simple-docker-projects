@@ -1,0 +1,1224 @@
+[
+  {
+    "datei": "AVO-GOBAK/2016-08-12.md",
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2016-08-12",
+    "prueftag": "2017-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/AVO-GOBAK/2016-08-12.html",
+    "quellen": [
+      {
+        "kuerzel": "AVO-GOBAK",
+        "datei": "AVO-GOBAK/2016-08-12.html",
+        "dokumentdatum": "2016-08-12",
+        "vergleichstag": "2017-08-01",
+        "hinweis": "Übergangsregelungen. Laut Kopf teilweise bis 2020/21. Keine pauschale Zuordnung.",
+        "pfad": "referenzen-extern/html/AVO-GOBAK/2016-08-12.html",
+        "portalexport": false,
+        "sha256": "ed83e607ebf3716720f025c7da07d4e540c431139007793de5c26e2e6bffee99",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/AVO-GOBAK/2016-08-12.md",
+          "sha256": "fe4b68d57ab102be579c06d48c588f95a0201125cd1d7b58adb416edf0b63fe7"
+        }
+      }
+    ],
+    "listenpositionen": 35,
+    "sha256": "daea42da41b7f30b7e28c1dd6353eeaa8a8db6bcb96c8f2dcb80f09c824433db"
+  },
+  {
+    "datei": "AVO-GOBAK/2020-09-23.md",
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2020-09-23",
+    "prueftag": "2020-03-16",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/AVO-GOBAK/2020-09-23.md",
+    "quellen": [
+      {
+        "kuerzel": "AVO-GOBAK",
+        "datei": "AVO-GOBAK/2020-09-23.md",
+        "dokumentdatum": "2020-09-23",
+        "stand_ab": "2020-03-16",
+        "stand_bis": null,
+        "pdf_ids": [
+          "136515"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/AVO-GOBAK/2020-09-23.md",
+        "portalexport": false,
+        "sha256": "06ecde6c38121f25ad9a219f7bb9aea31de18e0083325928d1e4a88666ea2755"
+      }
+    ],
+    "sha256": "06ecde6c38121f25ad9a219f7bb9aea31de18e0083325928d1e4a88666ea2755"
+  },
+  {
+    "datei": "AVO-GOBAK/2022-01-25.md",
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2022-01-25",
+    "prueftag": "2021-02-25",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/AVO-GOBAK/2022-01-25.md",
+    "quellen": [
+      {
+        "kuerzel": "AVO-GOBAK",
+        "datei": "AVO-GOBAK/2022-01-25.md",
+        "dokumentdatum": "2022-01-25",
+        "stand_ab": "2021-02-25",
+        "stand_bis": null,
+        "pdf_ids": [
+          "64008"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/AVO-GOBAK/2022-01-25.md",
+        "portalexport": false,
+        "sha256": "e08aaa3adeef5ff2b7c8398dc522bba365e12223f915942cec6a4078ebdb41cb"
+      }
+    ],
+    "sha256": "e08aaa3adeef5ff2b7c8398dc522bba365e12223f915942cec6a4078ebdb41cb"
+  },
+  {
+    "datei": "AVO-GOBAK/2025-03-03.md",
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2025-03-03",
+    "prueftag": "2025-03-05",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/AVO-GOBAK/2025-03-03.md",
+    "quellen": [
+      {
+        "kuerzel": "AVO-GOBAK",
+        "datei": "AVO-GOBAK/2025-03-03.html",
+        "dokumentdatum": "2025-03-03",
+        "vergleichstag": "2025-03-05",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/AVO-GOBAK/2025-03-03.html",
+        "portalexport": false,
+        "sha256": "5151665ff189ba197e2a28e79d8f2da79c5b7cc7e0e96367e1932c3f29cbaae8",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/AVO-GOBAK/2025-03-03.md",
+          "sha256": "d790e15704eae8bc98a0f73ac2f65f069f443ed70fae07608c15979bbdadc3c2"
+        }
+      },
+      {
+        "kuerzel": "AVO-GOBAK",
+        "datei": "AVO-GOBAK/2025-03-03.md",
+        "dokumentdatum": "2025-03-03",
+        "stand_ab": "2025-03-05",
+        "stand_bis": null,
+        "pdf_ids": [
+          "110382"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/AVO-GOBAK/2025-03-03.md",
+        "portalexport": false,
+        "sha256": "ed4033ddd0bb11adeca8dd2a05ef51bb2406f4ff7991ed35a59bf1b813d30504"
+      }
+    ],
+    "sha256": "ed4033ddd0bb11adeca8dd2a05ef51bb2406f4ff7991ed35a59bf1b813d30504"
+  },
+  {
+    "datei": "BB-GVO/2017-01-13.md",
+    "kuerzel": "BB-GVO",
+    "dokumentdatum": "2017-01-13",
+    "prueftag": "2017-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/BB-GVO/2017-01-13.md",
+    "quellen": [
+      {
+        "kuerzel": "BB-GVO",
+        "datei": "BB-GVO/2017-01-13.html",
+        "dokumentdatum": "2017-01-13",
+        "vergleichstag": "2017-08-01",
+        "hinweis": "Änderung vom 13.01.2017 im Kopf. Abweichenden Stand im Archiv prüfen.",
+        "pfad": "referenzen-extern/html/BB-GVO/2017-01-13.html",
+        "portalexport": false,
+        "sha256": "9ee4b8b319b1a703988e345814b67c08e88082a7c28488e2fba1f001da2a986d",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/BB-GVO/2017-01-13.md",
+          "sha256": "d28c7c90775aa8f9273c1b0e01e8aef3f0208cddc62cd717f39c31b72ea6d605"
+        }
+      },
+      {
+        "kuerzel": "BB-GVO",
+        "datei": "BB-GVO/2017-01-13.md",
+        "dokumentdatum": "2017-01-13",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "114633"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/BB-GVO/2017-01-13.md",
+        "portalexport": false,
+        "sha256": "a3b25bd711d2aa9e499213b0771c4bb57bc27278c130ebce3950771ae09cbf12"
+      }
+    ],
+    "sha256": "a3b25bd711d2aa9e499213b0771c4bb57bc27278c130ebce3950771ae09cbf12"
+  },
+  {
+    "datei": "BbS-VO/2014-06-23.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2014-06-23",
+    "prueftag": "2015-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/BbS-VO/2014-06-23.md",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2014-06-23.md",
+        "dokumentdatum": "2014-06-23",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "89923"
+        ],
+        "hinweis": "Ausgangsfassung für 2015. Geltung prüfen.",
+        "pfad": "referenzen-nds/html/BbS-VO/2014-06-23.md",
+        "portalexport": false,
+        "sha256": "a6d9e1e2796e9e359a05efccec1e501f1d228a28e358a51ba1632b2ac5061c58"
+      }
+    ],
+    "korrektur": "Anlage 4, § 7, Überschrift anhand der Lesefassung 01.08.2015 ergänzt",
+    "strukturhinweis": "Anlage 1, § 1 nach Gliederung der örtlichen Lesefassung",
+    "sha256": "6cc059cc9a968c4576ad2f97e65b62a33c3e2c65cc24fca311d3636732508c89"
+  },
+  {
+    "datei": "BbS-VO/2017-01-13.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2017-01-13",
+    "prueftag": "2017-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/BbS-VO/2017-01-13.md",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2017-01-13.md",
+        "dokumentdatum": "2017-01-13",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "118369"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/BbS-VO/2017-01-13.md",
+        "portalexport": false,
+        "sha256": "0ac901db839d45a702b43faea8c70b0a89eda7b974cb67ad2f59c6f6658bdd3c"
+      }
+    ],
+    "strukturhinweis": "Anlage 1, § 1 nach Gliederung der örtlichen Lesefassung",
+    "sha256": "787a27a0d7741ed48d0959c48f9e3ca41efdcc71176c64eae750424851185a84"
+  },
+  {
+    "datei": "BbS-VO/2019-01-11.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2019-01-11",
+    "prueftag": "2019-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/BbS-VO/2019-01-11.md",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2019-01-11.md",
+        "dokumentdatum": "2019-01-11",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "139917"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/BbS-VO/2019-01-11.md",
+        "portalexport": false,
+        "sha256": "b72416dabd1e774cd0587ac2e77c1264117c196ba4ae5b34c0b56adec49ab8b2"
+      }
+    ],
+    "strukturhinweis": "Anlage 1, § 1 nach Gliederung der örtlichen Lesefassung",
+    "sha256": "cc4a111747673dcfb550f68579afdc2a12d42df3f5b92a4ec18cde6864e62a74"
+  },
+  {
+    "datei": "BbS-VO/2020-08-31.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2020-08-31",
+    "prueftag": "2020-06-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/BbS-VO/2020-08-31.md",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2020-08-31.md",
+        "dokumentdatum": "2020-08-31",
+        "stand_ab": "2020-06-01",
+        "stand_bis": "2021-07-31",
+        "pdf_ids": [
+          "162477"
+        ],
+        "hinweis": "Auf der Downloadseite als 2019 bezeichnet.",
+        "pfad": "referenzen-nds/html/BbS-VO/2020-08-31.md",
+        "portalexport": true,
+        "sha256": "2d557265c5a80b9d683142d58e591ded9f0de16c5053645c9b3f50405e8c22b6"
+      }
+    ],
+    "sha256": "2d557265c5a80b9d683142d58e591ded9f0de16c5053645c9b3f50405e8c22b6"
+  },
+  {
+    "datei": "BbS-VO/2021-09-02.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2021-09-02",
+    "prueftag": "2021-08-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/BbS-VO/2021-09-02.md",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2021-09-02.md",
+        "dokumentdatum": "2021-09-02",
+        "stand_ab": "2021-08-01",
+        "stand_bis": "2022-07-31",
+        "pdf_ids": [
+          "182741"
+        ],
+        "hinweis": "Gleicher extrahierter Text wie Download 175316.",
+        "pfad": "referenzen-nds/html/BbS-VO/2021-09-02.md",
+        "portalexport": true,
+        "sha256": "19ddb59cb17299730fd29b82575bbffd8133821a90b9ac81cac429292c6677c4"
+      }
+    ],
+    "sha256": "19ddb59cb17299730fd29b82575bbffd8133821a90b9ac81cac429292c6677c4"
+  },
+  {
+    "datei": "BbS-VO/2025-05-26.md",
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2025-05-26",
+    "prueftag": "2025-06-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/BbS-VO/2025-05-26.html",
+    "quellen": [
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2025-05-26.html",
+        "dokumentdatum": "2025-05-26",
+        "vergleichstag": "2025-06-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/BbS-VO/2025-05-26.html",
+        "portalexport": false,
+        "sha256": "e9aa8065dbfe02e5b334a045db0606e317e7fe530cd150165ecc1d02e439a824",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/BbS-VO/2025-05-26.md",
+          "sha256": "c59d194eb036d4a2587c33378576d477d50236e8cf9a9ce2b7a3a87f73cf6e7a"
+        }
+      },
+      {
+        "kuerzel": "BbS-VO",
+        "datei": "BbS-VO/2025-05-26.md",
+        "dokumentdatum": "2025-05-26",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "220431"
+        ],
+        "hinweis": "Portalexport vom 18.08.2025.",
+        "pfad": "referenzen-nds/html/BbS-VO/2025-05-26.md",
+        "portalexport": true,
+        "sha256": "972f09c2b434127140994fcd951d521052058f2915d8a3ecfad91c71a6712741"
+      }
+    ],
+    "listenpositionen": 306,
+    "korrektur": "Anlage 1, überholten Text nach Streichungsvermerk zu § 2 ausgeklammert, Landes-PDF 220431",
+    "sha256": "8e86a238cc2029413d3e6dcbaa7485afcc10ea63ee5ae7cab34f350b3405473d"
+  },
+  {
+    "datei": "BbSFStRdErl/2024-11-01.md",
+    "kuerzel": "BbSFStRdErl",
+    "dokumentdatum": "2024-11-01",
+    "prueftag": "2024-11-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/BbSFStRdErl/2024-11-01.html",
+    "quellen": [
+      {
+        "kuerzel": "BbSFStRdErl",
+        "datei": "BbSFStRdErl/2024-11-01.html",
+        "dokumentdatum": "2024-11-01",
+        "vergleichstag": "2024-11-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/BbSFStRdErl/2024-11-01.html",
+        "portalexport": false,
+        "sha256": "5661ba175a345b48f343f6d5d78f6f8ebba4484432740cae25cc4aacce2e033e",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/BbSFStRdErl/2024-11-01.md",
+          "sha256": "e462b9c2e30c0f05833735f67dbb62399e113530bdf3914b501908e99b8c9c92"
+        }
+      }
+    ],
+    "sha256": "e462b9c2e30c0f05833735f67dbb62399e113530bdf3914b501908e99b8c9c92"
+  },
+  {
+    "datei": "BbSZVRdErl/2022-05-23.md",
+    "kuerzel": "BbSZVRdErl",
+    "dokumentdatum": "2022-05-23",
+    "prueftag": "2022-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/BbSZVRdErl/2022-05-23.html",
+    "quellen": [
+      {
+        "kuerzel": "BbSZVRdErl",
+        "datei": "BbSZVRdErl/2022-05-23.html",
+        "dokumentdatum": "2022-05-23",
+        "vergleichstag": "2022-08-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/BbSZVRdErl/2022-05-23.html",
+        "portalexport": false,
+        "sha256": "b1bdbff2276104365c2045ccd0abcb64ae6e6ae7f2e8bcd5bb7e37a06b145256",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/BbSZVRdErl/2022-05-23.md",
+          "sha256": "bde2dc3bead5b75ecabed93d9c89e6fd270fc57557febc604a03f048d026a031"
+        }
+      }
+    ],
+    "sha256": "bde2dc3bead5b75ecabed93d9c89e6fd270fc57557febc604a03f048d026a031"
+  },
+  {
+    "datei": "EB-AVO-GOBAK/2018-09-04.md",
+    "kuerzel": "EB-AVO-GOBAK",
+    "dokumentdatum": "2018-09-04",
+    "prueftag": "2018-08-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/EB-AVO-GOBAK/2018-09-04.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-AVO-GOBAK",
+        "datei": "EB-AVO-GOBAK/2018-09-04.md",
+        "dokumentdatum": "2018-09-04",
+        "stand_ab": "2018-08-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "136515"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-AVO-GOBAK/2018-09-04.md",
+        "portalexport": false,
+        "sha256": "f0b0d5b44bc45448e32ed241814ccbc2d428dfc0ec3cac5be65983a6d93ba80c"
+      }
+    ],
+    "sha256": "9327328342c696f598b7c125be1de8ffd1f682b7547c8434f0de0c3a9177c835"
+  },
+  {
+    "datei": "EB-AVO-GOBAK/2023-09-01.md",
+    "kuerzel": "EB-AVO-GOBAK",
+    "dokumentdatum": "2023-09-01",
+    "prueftag": "2023-09-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/EB-AVO-GOBAK/2023-09-01.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-AVO-GOBAK",
+        "datei": "EB-AVO-GOBAK/2023-09-01.md",
+        "dokumentdatum": "2023-09-01",
+        "stand_ab": "2023-09-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "64008"
+        ],
+        "hinweis": "Stand laut Kopf. Schlussbestimmung nennt 01.08.2018.",
+        "pfad": "referenzen-nds/html/EB-AVO-GOBAK/2023-09-01.md",
+        "portalexport": false,
+        "sha256": "e04e52a1e47ed42b4e8579cbc8bee0cac3b2233710edbb58fbdf6ae2682c7d0c"
+      }
+    ],
+    "sha256": "390f5f8159f73a31519f080b99fd81bcf3d096222ee85a5ea9f08da2173a5a94"
+  },
+  {
+    "datei": "EB-AVO-GOBAK/2025-02-23.md",
+    "kuerzel": "EB-AVO-GOBAK",
+    "dokumentdatum": "2025-02-23",
+    "prueftag": "2025-03-15",
+    "grund": "SVBl. 4/2025",
+    "basis": "referenzen-nds/html/EB-AVO-GOBAK/2025-02-23.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-AVO-GOBAK",
+        "datei": "EB-AVO-GOBAK/2025-02-23.html",
+        "dokumentdatum": "2025-02-23",
+        "vergleichstag": "2025-03-15",
+        "hinweis": "Datumsangabe in der gemeinsamen Lesefassung des Landes widersprüchlich.",
+        "pfad": "referenzen-extern/html/EB-AVO-GOBAK/2025-02-23.html",
+        "portalexport": false,
+        "sha256": "f318fc1be08bf6eaf7289297a928168e1ed1b104aa1946b2a6187c689db1a2ab",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/EB-AVO-GOBAK/2025-02-23.md",
+          "sha256": "fb91cb4724530650b44edf033ed5845e42ee17d29e6ae06baae923f5c5f96565"
+        }
+      },
+      {
+        "kuerzel": "EB-AVO-GOBAK",
+        "datei": "EB-AVO-GOBAK/2025-02-23.md",
+        "dokumentdatum": "2025-02-23",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "110382"
+        ],
+        "hinweis": "Kopf nennt 15.03.2023, Schlussbestimmung 15.03.2025. Rechtsstand prüfen.",
+        "pfad": "referenzen-nds/html/EB-AVO-GOBAK/2025-02-23.md",
+        "portalexport": false,
+        "sha256": "26e51d94f836be66000fa9e34aead0a10cf13aecf0beb401da87f6349ef64c9b"
+      }
+    ],
+    "beleg": "https://www.mk.niedersachsen.de/download/216676/MK_SVBl_4_25_Amtl._Teil_S.209-218_.pdf",
+    "sha256": "8cea2e8794010849cfbd7cd17899af7eab78ea64f7902a4478f3d871188cdeb8"
+  },
+  {
+    "datei": "EB-BbS/2014-05-20.md",
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2014-05-20",
+    "prueftag": "2015-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/EB-BbS/2014-05-20.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2014-05-20.md",
+        "dokumentdatum": "2014-05-20",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "89924"
+        ],
+        "hinweis": "Ausgangsfassung für 2015. Geltung prüfen.",
+        "pfad": "referenzen-nds/html/EB-BbS/2014-05-20.md",
+        "portalexport": false,
+        "sha256": "a6c332462b13b721dbb310d2daef6ddabb3ff2ad5044ea1d2a8c82f30bdd7069"
+      }
+    ],
+    "sha256": "a6c332462b13b721dbb310d2daef6ddabb3ff2ad5044ea1d2a8c82f30bdd7069"
+  },
+  {
+    "datei": "EB-BbS/2017-01-14.md",
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2017-01-14",
+    "prueftag": "2017-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/EB-BbS/2017-01-14.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2017-01-14.md",
+        "dokumentdatum": "2017-01-14",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "118796"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-BbS/2017-01-14.md",
+        "portalexport": false,
+        "sha256": "6f566f422a7dd0ca739e51ac32a4418a68f7155d945d1892a9dea2d2a83cdcdd"
+      }
+    ],
+    "sha256": "6f566f422a7dd0ca739e51ac32a4418a68f7155d945d1892a9dea2d2a83cdcdd"
+  },
+  {
+    "datei": "EB-BbS/2019-01-25.md",
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2019-01-25",
+    "prueftag": "2019-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/EB-BbS/2019-01-25.html",
+    "quellen": [
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2019-01-25.html",
+        "dokumentdatum": "2019-01-25",
+        "vergleichstag": "2019-08-01",
+        "hinweis": "Bis 31.07.2022 laut Kopf. Beginn der Änderung gesondert prüfen.",
+        "pfad": "referenzen-extern/html/EB-BbS/2019-01-25.html",
+        "portalexport": false,
+        "sha256": "f89ec61b7f44f5f264a928c62d80d2249cad8f33fda71d7127cbece6f31d5fbb",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/EB-BbS/2019-01-25.md",
+          "sha256": "351500c18c63493ae74fa48e60e90251a2aae68c303a311daf0ecf2021731222"
+        }
+      },
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2019-01-25.md",
+        "dokumentdatum": "2019-01-25",
+        "stand_ab": "2018-08-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "162476"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-BbS/2019-01-25.md",
+        "portalexport": true,
+        "sha256": "abc72a123e2ab8f7faaa69fe490886d45d55eb566dc5d1bd772a2e04696102f9"
+      }
+    ],
+    "listenpositionen": 16,
+    "sha256": "383c8371f592f7a63e4704431e8299b5f07b120ba31dc7f781bd8f74da505917"
+  },
+  {
+    "datei": "EB-BbS/2022-08-01.md",
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2022-08-01",
+    "prueftag": "2022-08-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-extern/html/EB-BbS/2022-08-01.html",
+    "quellen": [
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2022-08-01.html",
+        "dokumentdatum": "2022-08-01",
+        "vergleichstag": "2022-08-01",
+        "hinweis": "Änderung vom 27.05.2025 im Kopf nicht genannt. Vergleich vor der rückwirkenden Änderung.",
+        "pfad": "referenzen-extern/html/EB-BbS/2022-08-01.html",
+        "portalexport": false,
+        "sha256": "e9d367ec4d5315981cfe8fda589ef34062a65b85fad030960c6305a05b264d0c",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/EB-BbS/2022-08-01.md",
+          "sha256": "f9e0816c2e07df84763ecfc6ff8fa682aeb8202afb2481d5d362f75ec09bda6e"
+        }
+      },
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2022-08-01.md",
+        "dokumentdatum": "2022-08-01",
+        "stand_ab": "2022-08-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "187026"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-BbS/2022-08-01.md",
+        "portalexport": true,
+        "sha256": "c1e4a1aa002b1cb7db9ad4fd14495a5556ac9f892e3d9b76f925b4094a995b40"
+      }
+    ],
+    "listenpositionen": 9,
+    "korrektur": "Lernfeld 4, 160 statt 180 nach Landes-PDF 187026",
+    "sha256": "322b63678fcda5ef0d421608255481aece204c7f9ebe87a09ac3954bcb88225a"
+  },
+  {
+    "datei": "EB-BbS/2025-05-27.md",
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2025-05-27",
+    "prueftag": "2025-08-18",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/EB-BbS/2025-05-27.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-BbS",
+        "datei": "EB-BbS/2025-05-27.md",
+        "dokumentdatum": "2025-05-27",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "220432"
+        ],
+        "hinweis": "Portalexport vom 18.08.2025.",
+        "pfad": "referenzen-nds/html/EB-BbS/2025-05-27.md",
+        "portalexport": true,
+        "sha256": "a3e6be2275a7d130a8fbde751edd99611596e30d427df567b9cb25128f65e051"
+      }
+    ],
+    "sha256": "a3e6be2275a7d130a8fbde751edd99611596e30d427df567b9cb25128f65e051"
+  },
+  {
+    "datei": "EB-SchPflRdErl/2025-12-08.md",
+    "kuerzel": "EB-SchPflRdErl",
+    "dokumentdatum": "2025-12-08",
+    "prueftag": "2026-01-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/EB-SchPflRdErl/2025-12-08.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-SchPflRdErl",
+        "datei": "EB-SchPflRdErl/2025-12-08.html",
+        "dokumentdatum": "2025-12-08",
+        "vergleichstag": "2026-01-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/EB-SchPflRdErl/2025-12-08.html",
+        "portalexport": false,
+        "sha256": "82926330c7c403572f3702830da8aa0dff93d501cbd114df2b34b23bf01b1bc7",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/EB-SchPflRdErl/2025-12-08.md",
+          "sha256": "7849eb03bee6a8fcf533a82a94fa3590fecd2098f68e44e565ef73f891b28625"
+        }
+      },
+      {
+        "kuerzel": "EB-SchPflRdErl",
+        "datei": "EB-SchPflRdErl/2025-12-08.md",
+        "dokumentdatum": "2025-12-08",
+        "stand_ab": "2026-01-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "226234"
+        ],
+        "hinweis": "Schulverwaltungsblatt, Seiten 9–14. Ende vor dem nächsten Erlass.",
+        "pfad": "referenzen-nds/html/EB-SchPflRdErl/2025-12-08.md",
+        "portalexport": false,
+        "sha256": "75eaa596c78cc216073dc8b162bde9e22b0553d786b16e31eaaf93aff1b2a460"
+      }
+    ],
+    "sha256": "c48e8d383052a21f50f56cb27d8744a9f95db1d7edb7d7bf2ac705d9bdb67797"
+  },
+  {
+    "datei": "EB-VO-GO/2018-09-04.md",
+    "kuerzel": "EB-VO-GO",
+    "dokumentdatum": "2018-09-04",
+    "prueftag": "2018-08-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/EB-VO-GO/2018-09-04.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-VO-GO",
+        "datei": "EB-VO-GO/2018-09-04.md",
+        "dokumentdatum": "2018-09-04",
+        "stand_ab": "2018-08-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "136513"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-VO-GO/2018-09-04.md",
+        "portalexport": false,
+        "sha256": "fcbc6ebfa9fd8851e6627bcc90317d991af3fc6b2a212dd59ee0cc8932503271"
+      }
+    ],
+    "sha256": "fcbc6ebfa9fd8851e6627bcc90317d991af3fc6b2a212dd59ee0cc8932503271"
+  },
+  {
+    "datei": "EB-VO-GO/2023-09-01.md",
+    "kuerzel": "EB-VO-GO",
+    "dokumentdatum": "2023-09-01",
+    "prueftag": "2023-09-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/EB-VO-GO/2023-09-01.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-VO-GO",
+        "datei": "EB-VO-GO/2023-09-01.md",
+        "dokumentdatum": "2023-09-01",
+        "stand_ab": "2023-09-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "64007"
+        ],
+        "hinweis": "Stand laut Kopf. Schlussbestimmung nennt 01.08.2018.",
+        "pfad": "referenzen-nds/html/EB-VO-GO/2023-09-01.md",
+        "portalexport": false,
+        "sha256": "d3f62d0d8a4d9ea5dbd7504ed5ae2d9b3ca9a0754438ddeeab9e340038b2057a"
+      }
+    ],
+    "sha256": "d3f62d0d8a4d9ea5dbd7504ed5ae2d9b3ca9a0754438ddeeab9e340038b2057a"
+  },
+  {
+    "datei": "EB-VO-GO/2025-02-23.md",
+    "kuerzel": "EB-VO-GO",
+    "dokumentdatum": "2025-02-23",
+    "prueftag": "2025-03-15",
+    "grund": "SVBl. 4/2025",
+    "basis": "referenzen-nds/html/EB-VO-GO/2025-02-23.md",
+    "quellen": [
+      {
+        "kuerzel": "EB-VO-GO",
+        "datei": "EB-VO-GO/2025-02-23.html",
+        "dokumentdatum": "2025-02-23",
+        "vergleichstag": "2025-03-15",
+        "hinweis": "Anlagen 3 bis 5 aus separater PDF. Stand der Muster einzeln prüfen.",
+        "pfad": "referenzen-extern/html/EB-VO-GO/2025-02-23.html",
+        "portalexport": false,
+        "sha256": "d26be58be2d6255f0532a38643ce18b52147e835e195dd73a6a620edea1547af",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/EB-VO-GO/2025-02-23.md",
+          "sha256": "16f4a9d4d528ca1633c6203ef0fc71676252f9c59b33fbf137a8e6641a627eb0"
+        }
+      },
+      {
+        "kuerzel": "EB-VO-GO",
+        "datei": "EB-VO-GO/2025-02-23.md",
+        "dokumentdatum": "2025-02-23",
+        "stand_ab": "2025-03-15",
+        "stand_bis": null,
+        "pdf_ids": [
+          "110377"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/EB-VO-GO/2025-02-23.md",
+        "portalexport": false,
+        "sha256": "6c1d07887132d18120dd586d84d629f1c8638d10c16d2d58ea4fe3d56b0e2e3c"
+      }
+    ],
+    "beleg": "https://www.mk.niedersachsen.de/download/216676/MK_SVBl_4_25_Amtl._Teil_S.209-218_.pdf",
+    "sha256": "6c1d07887132d18120dd586d84d629f1c8638d10c16d2d58ea4fe3d56b0e2e3c"
+  },
+  {
+    "datei": "KAM-BBSRdErl/2022-02-16.md",
+    "kuerzel": "KAM-BBSRdErl",
+    "dokumentdatum": "2022-02-16",
+    "prueftag": "2022-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/KAM-BBSRdErl/2022-02-16.html",
+    "quellen": [
+      {
+        "kuerzel": "KAM-BBSRdErl",
+        "datei": "KAM-BBSRdErl/2022-02-16.html",
+        "dokumentdatum": "2022-02-16",
+        "vergleichstag": "2022-08-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/KAM-BBSRdErl/2022-02-16.html",
+        "portalexport": false,
+        "sha256": "c1c5ff3a631a1612c751770171fd5e808a6c1ac0bbb655f599eb0dbafea66dd0",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/KAM-BBSRdErl/2022-02-16.md",
+          "sha256": "6591d6583d8927a0d6a5ca0b6b84582355eeb67740c64d953bbb11756d253ce2"
+        }
+      }
+    ],
+    "korrektur": "Tabellenköpfe R und E laut Anlage, SVBl. 7/2022, S. 403–408",
+    "sha256": "7b83086673ec9a7a0551f3a5d818a02ddc260853218d1d805645b8bc49df5131"
+  },
+  {
+    "datei": "NBG/2024-11-06.md",
+    "kuerzel": "NBG",
+    "dokumentdatum": "2024-11-06",
+    "prueftag": "2025-02-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/NBG/2024-11-06.html",
+    "quellen": [
+      {
+        "kuerzel": "NBG",
+        "datei": "NBG/2024-11-06.html",
+        "dokumentdatum": "2024-11-06",
+        "vergleichstag": "2025-02-01",
+        "hinweis": "§ 131 ist im Text enthalten. Der Hinweis zur Streichung betrifft die Inhaltsübersicht. Übergangsregelung gesondert prüfen.",
+        "pfad": "referenzen-extern/html/NBG/2024-11-06.html",
+        "portalexport": false,
+        "sha256": "dc3ee081fc71aa0c2e4041e0025e22f59b9dc42f33ced881793f1067b46188d1",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/NBG/2024-11-06.md",
+          "sha256": "115dbdac1ece04a12f497913edc4d8e6e4f5fc124fc4a5de17bfc9717b107c45"
+        }
+      }
+    ],
+    "listenpositionen": 256,
+    "beleg": "https://www.verkuendung-niedersachsen.de/api/ndsgvbl/2024/93/0/nds-gvbl-2024-93.pdf",
+    "korrektur": "Nds. GVBl. 2024 Nr. 93, Art. 1 und 2, Stand 01.02.2025",
+    "archivteile": [
+      "19a",
+      "25",
+      "80",
+      "108",
+      "117",
+      "118",
+      "120b",
+      "133"
+    ],
+    "absatzhinweis": "Absatzmarke (1) anhand der Gliederung und der lokalen Lesefassung ergänzt",
+    "sha256": "08ef682a403a2a65a92b7dec8d494b65be10d9e87da448d09b9b7bf3d2a8975b"
+  },
+  {
+    "datei": "NDSG/2024-02-08.md",
+    "kuerzel": "NDSG",
+    "dokumentdatum": "2024-02-08",
+    "prueftag": "2024-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/NDSG/2024-02-08.html",
+    "quellen": [
+      {
+        "kuerzel": "NDSG",
+        "datei": "NDSG/2024-02-08.html",
+        "dokumentdatum": "2024-02-08",
+        "vergleichstag": "2024-08-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/NDSG/2024-02-08.html",
+        "portalexport": false,
+        "sha256": "79469d4c402150d1035df7d17a4c187a0833b1c7e3d8885d56fb281ff82423d0",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/NDSG/2024-02-08.md",
+          "sha256": "d95aa5faacce62d0567437042a1dfb806660de8f22538bd21ab0d4cd163e1703"
+        }
+      }
+    ],
+    "listenpositionen": 162,
+    "sha256": "a21672d482b1a22d1db28ddc64c6e72bfb0c7787a7d8ad78bc449540f5cd1414"
+  },
+  {
+    "datei": "NPersVG/2023-06-21.md",
+    "kuerzel": "NPersVG",
+    "dokumentdatum": "2023-06-21",
+    "prueftag": "2023-07-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/NPersVG/2023-06-21.html",
+    "quellen": [
+      {
+        "kuerzel": "NPersVG",
+        "datei": "NPersVG/2023-06-21.html",
+        "dokumentdatum": "2023-06-21",
+        "vergleichstag": "2023-07-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/NPersVG/2023-06-21.html",
+        "portalexport": false,
+        "sha256": "81d854a12a50b84a12429c8b7dd551cdc2bbed2b93cd4d65f6c54043d7040790",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/NPersVG/2023-06-21.md",
+          "sha256": "81971e3fce18cc00b34ac1f2fb01f0d9d6566c799f66b847a90f413ce0a97085"
+        }
+      }
+    ],
+    "listenpositionen": 290,
+    "absatzhinweis": "Absatzmarke (1) anhand der Gliederung und der lokalen Lesefassung ergänzt",
+    "korrektur": "Satznummern in § 31 Abs. 2 laut örtlicher Lesefassung",
+    "sha256": "c3a907338d41d824309917d78504eb5d0b08a500dc65cae9f5a95f30993620a0"
+  },
+  {
+    "datei": "NSchG/2025-06-25.md",
+    "kuerzel": "NSchG",
+    "dokumentdatum": "2025-06-25",
+    "prueftag": "2025-09-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/NSchG/2025-06-25.html",
+    "quellen": [
+      {
+        "kuerzel": "NSchG",
+        "datei": "NSchG/2025-06-25.html",
+        "dokumentdatum": "2025-06-25",
+        "vergleichstag": "2025-09-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/NSchG/2025-06-25.html",
+        "portalexport": false,
+        "sha256": "e283eeda44e7ce8c6bff36768e5e14a5f00a1859a4448ea1cecdc32b213765af",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/NSchG/2025-06-25.md",
+          "sha256": "066033b121b289f85bea7847707bdc8105a0a40f858d3a276834f644c0046e57"
+        }
+      }
+    ],
+    "listenpositionen": 366,
+    "absatzhinweis": "Absatzmarke (1) anhand der Gliederung und der lokalen Lesefassung ergänzt",
+    "korrektur": "§ 61 Abs. 2, und durch oder ersetzt",
+    "beleg": "https://www.mk.niedersachsen.de/download/151500/Nds._Schulgesetz_Lesefassung_zuletzt_geaendert_durch_Gesetz_vom_25.06.2025.pdf#page=53",
+    "sha256": "71453471ef0d54d8beb173ebb1606b6fd2413c2b179688ebd1bee98bc0ebe550"
+  },
+  {
+    "datei": "NSchG/2026-06-23.md",
+    "kuerzel": "NSchG",
+    "dokumentdatum": "2026-06-23",
+    "prueftag": "2026-08-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/NSchG/2026-06-23.md",
+    "quellen": [
+      {
+        "kuerzel": "NSchG",
+        "datei": "NSchG/2026-06-23.md",
+        "dokumentdatum": "2026-06-23",
+        "stand_ab": "2026-08-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "151500"
+        ],
+        "hinweis": "Einzelne Änderungen gelten erst ab 01.01.2027.",
+        "pfad": "referenzen-nds/html/NSchG/2026-06-23.md",
+        "portalexport": false,
+        "sha256": "c04a0b29a35aaad7a133c743c83fd51843789199a4bca3b1f32315fbbead03ae"
+      }
+    ],
+    "beleg": "https://www.verkuendung-niedersachsen.de/api/ndsgvbl/2026/48/0/nds-gvbl-2026-48.pdf",
+    "folgetag": "2027-01-01",
+    "folge_sha256": "f57086d7f7bf9c6d8357798e18ac390712a7786304415791d60a9e2eec0bf42e",
+    "korrektur": "Art. 4, sieben Änderungen getrennt, Vorwortlaut in §§ 1 und 16 aus der Fassung 2025",
+    "sha256": "6d0e3129312f95b869c6332b73d9935f011f78e78544fde25835bb1ff9e93c24"
+  },
+  {
+    "datei": "NVwVfG/2009-09-24.md",
+    "kuerzel": "NVwVfG",
+    "dokumentdatum": "2009-09-24",
+    "prueftag": "2015-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/NVwVfG/2009-09-24.html",
+    "quellen": [
+      {
+        "kuerzel": "NVwVfG",
+        "datei": "NVwVfG/2009-09-24.html",
+        "dokumentdatum": "2009-09-24",
+        "vergleichstag": "2015-08-01",
+        "hinweis": "Fassung vor der Änderung 2022. Vergleich für 2015.",
+        "pfad": "referenzen-extern/html/NVwVfG/2009-09-24.html",
+        "portalexport": false,
+        "sha256": "df1368af8a831489aedef4d81b634d5352ff9fe3d7a26c4daafe536e8e2b4c9c",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/NVwVfG/2009-09-24.md",
+          "sha256": "0a5482d144e9a5fa571b8edca598477905b147fc92f0dc1da990173ed0483ae6"
+        }
+      }
+    ],
+    "listenpositionen": 14,
+    "archivteile": [
+      "5a",
+      "5b",
+      "5c"
+    ],
+    "korrektur": "Wegfallvermerke laut Lesefassung 01.08.2015",
+    "sha256": "aa070802e2d217eafcbe7d5f468f50700dfc1026ff8ca4955f32c025dab881fe"
+  },
+  {
+    "datei": "Nds-ArbZVO-Schule/2017-07-06.md",
+    "kuerzel": "Nds. ArbZVO-Schule",
+    "dokumentdatum": "2017-07-06",
+    "prueftag": "2017-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/Nds-ArbZVO-Schule/2017-07-06.html",
+    "quellen": [
+      {
+        "kuerzel": "Nds. ArbZVO-Schule",
+        "datei": "Nds-ArbZVO-Schule/2017-07-06.html",
+        "dokumentdatum": "2017-07-06",
+        "vergleichstag": "2017-08-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/Nds-ArbZVO-Schule/2017-07-06.html",
+        "portalexport": false,
+        "sha256": "e2bb6af43c77ff4eee7f8fcca3cdc4265b87ff07f469be7fd18c324080a7d2ba",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/Nds-ArbZVO-Schule/2017-07-06.md",
+          "sha256": "c6b054265405f06a45aed7e615ae09326b2708a5d11607bb3c91636740c90698"
+        }
+      }
+    ],
+    "listenpositionen": 9,
+    "korrektur": "Eingangsformel aus der lokalen HTML-Fassung vor der Inhaltsübersicht",
+    "sha256": "e5d0f6b617014f32f591bd6d815c42b4d8ed8d9fc7e809c50decb35eea82bb67"
+  },
+  {
+    "datei": "SchFRdErl/2015-11-01.md",
+    "kuerzel": "SchFRdErl",
+    "dokumentdatum": "2015-11-01",
+    "prueftag": "2015-11-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/SchFRdErl/2015-11-01.md",
+    "quellen": [
+      {
+        "kuerzel": "SchFRdErl",
+        "datei": "SchFRdErl/2015-11-01.md",
+        "dokumentdatum": "2015-11-01",
+        "stand_ab": "2015-11-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "101996"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/SchFRdErl/2015-11-01.md",
+        "portalexport": false,
+        "sha256": "3997d5d6616d0e958fa4bfb29c1dd6ef4fbf836c0f277be49607937ac04fd402"
+      }
+    ],
+    "sha256": "3997d5d6616d0e958fa4bfb29c1dd6ef4fbf836c0f277be49607937ac04fd402"
+  },
+  {
+    "datei": "SchFRdErl/2023-01-01.md",
+    "kuerzel": "SchFRdErl",
+    "dokumentdatum": "2023-01-01",
+    "prueftag": "2023-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/SchFRdErl/2023-01-01.md",
+    "quellen": [
+      {
+        "kuerzel": "SchFRdErl",
+        "datei": "SchFRdErl/2023-01-01.md",
+        "dokumentdatum": "2023-01-01",
+        "stand_ab": null,
+        "stand_bis": null,
+        "pdf_ids": [
+          "176979"
+        ],
+        "hinweis": "Texterkennung aus Scan. Wortlaut am Original prüfen.",
+        "pfad": "referenzen-nds/html/SchFRdErl/2023-01-01.md",
+        "portalexport": false,
+        "sha256": "d15f51a4a29200cbc626b74ffe3f50b1c46096069c63bdf1865b3636ae568d16"
+      }
+    ],
+    "korrektur": "OCR-Zeichen und Nummerierung nach Scan, Parallelstellen 2024 und Lesefassung 2023",
+    "sha256": "a0c7fc47bf291ed492da57d83efb57ddb77352270ab6b8887ebdc9a4b0cac40b"
+  },
+  {
+    "datei": "SchFRdErl/2024-04-01.md",
+    "kuerzel": "SchFRdErl",
+    "dokumentdatum": "2024-04-01",
+    "prueftag": "2024-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/SchFRdErl/2024-04-01.html",
+    "quellen": [
+      {
+        "kuerzel": "SchFRdErl",
+        "datei": "SchFRdErl/2024-04-01.html",
+        "dokumentdatum": "2024-04-01",
+        "vergleichstag": "2024-08-01",
+        "hinweis": "Änderung vom 01.04.2024 laut Kopf. Inkrafttreten prüfen.",
+        "pfad": "referenzen-extern/html/SchFRdErl/2024-04-01.html",
+        "portalexport": false,
+        "sha256": "3e6932174d18b82e4ba3aa0dbae7df47bc3babd82c17d489191ee2b74afd568a",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/SchFRdErl/2024-04-01.md",
+          "sha256": "9e58118b2ed5064b106497d1531b96d6ee23a35696f8feb399d48471f59e8252"
+        }
+      }
+    ],
+    "korrektur": "Nr. 15 laut Landesfassung 2023 und Lesefassung 2024, doppelte 14 berichtigt",
+    "sha256": "6213551a936eb36656a1da914e21b5700ee08bef1dc0696a9b051584c0a90e97"
+  },
+  {
+    "datei": "SchrARdErl/2020-05-29.md",
+    "kuerzel": "SchrARdErl",
+    "dokumentdatum": "2020-05-29",
+    "prueftag": "2020-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/SchrARdErl/2020-05-29.html",
+    "quellen": [
+      {
+        "kuerzel": "SchrARdErl",
+        "datei": "SchrARdErl/2020-05-29.html",
+        "dokumentdatum": "2020-05-29",
+        "vergleichstag": "2020-08-01",
+        "hinweis": "Rückwirkend ab 01.01.2020. Vor der Änderung Ende 2025 vergleichen.",
+        "pfad": "referenzen-extern/html/SchrARdErl/2020-05-29.html",
+        "portalexport": false,
+        "sha256": "0be6b94f33674d1c82cf69a0c30308e109d672d7db039aaa4036e48fcc19f20c",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/SchrARdErl/2020-05-29.md",
+          "sha256": "c7c950577149fe0d9060b4240af415e484c30fc0324f0aff732d4e5a306432ff"
+        }
+      }
+    ],
+    "sha256": "c7c950577149fe0d9060b4240af415e484c30fc0324f0aff732d4e5a306432ff"
+  },
+  {
+    "datei": "VO-GO/2020-09-23.md",
+    "kuerzel": "VO-GO",
+    "dokumentdatum": "2020-09-23",
+    "prueftag": "2020-03-16",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/VO-GO/2020-09-23.md",
+    "quellen": [
+      {
+        "kuerzel": "VO-GO",
+        "datei": "VO-GO/2020-09-23.md",
+        "dokumentdatum": "2020-09-23",
+        "stand_ab": "2020-03-16",
+        "stand_bis": null,
+        "pdf_ids": [
+          "136513"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/VO-GO/2020-09-23.md",
+        "portalexport": false,
+        "sha256": "6a126a2bb84e5a690e6912a872bb0f3595e2f338a652304241f0ab76b6c899fc"
+      }
+    ],
+    "korrektur": "§ 7 Abs. 2, sechs Tabellenzeilen anhand der HTML-Parallelfassung 2022 wiederhergestellt",
+    "sha256": "a762bd0c302b2c05c350e890bfc516c5e38d99b0c6f1172b159e029734f187af"
+  },
+  {
+    "datei": "VO-GO/2022-01-25.md",
+    "kuerzel": "VO-GO",
+    "dokumentdatum": "2022-01-25",
+    "prueftag": "2022-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-nds/html/VO-GO/2022-01-25.md",
+    "quellen": [
+      {
+        "kuerzel": "VO-GO",
+        "datei": "VO-GO/2022-01-25.html",
+        "dokumentdatum": "2022-01-25",
+        "vergleichstag": "2022-08-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/VO-GO/2022-01-25.html",
+        "portalexport": false,
+        "sha256": "92ddf371d2201c8763d1e6028b3c1fd82a63195dafa09ebed8e222141cea4d28",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/VO-GO/2022-01-25.md",
+          "sha256": "7f3b95d09dc0343ec991fac669c6e0475c1e9230907aa1ccd342584efe28fac8"
+        }
+      },
+      {
+        "kuerzel": "VO-GO",
+        "datei": "VO-GO/2022-01-25.md",
+        "dokumentdatum": "2022-01-25",
+        "stand_ab": "2021-02-25",
+        "stand_bis": null,
+        "pdf_ids": [
+          "110377",
+          "64007"
+        ],
+        "hinweis": "Gleicher Verordnungstext und gleiche Anlagen. Das ältere Titelblatt endet mit einem zusätzlichen „und“.",
+        "pfad": "referenzen-nds/html/VO-GO/2022-01-25.md",
+        "portalexport": false,
+        "sha256": "276400644469f2abe595f160cd9a77316d796ffa5782dd88668c25a95fd1c264"
+      }
+    ],
+    "korrektur": "§ 7 Abs. 2, sechs Tabellenzeilen anhand der HTML-Parallelfassung 2022 wiederhergestellt",
+    "sha256": "3219adff9647eaed43665d981023b4901c6313af737d48ccad739a3439457c73"
+  },
+  {
+    "datei": "VerKultRdErl/2010-04-29.md",
+    "kuerzel": "VerKultRdErl",
+    "dokumentdatum": "2010-04-29",
+    "prueftag": "2015-08-01",
+    "grund": "Stichprobe",
+    "basis": "referenzen-extern/html/VerKultRdErl/2010-04-29.html",
+    "quellen": [
+      {
+        "kuerzel": "VerKultRdErl",
+        "datei": "VerKultRdErl/2010-04-29.html",
+        "dokumentdatum": "2010-04-29",
+        "vergleichstag": "2015-08-01",
+        "hinweis": "Ältere Änderung, als Vergleich für 2015. Einzelne Vereinbarungen und Anlagen prüfen.",
+        "pfad": "referenzen-extern/html/VerKultRdErl/2010-04-29.html",
+        "portalexport": false,
+        "sha256": "89281983c13347261ff47c2b9ce63dcff1a6bd7ab3562566008b43f12299709c",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/VerKultRdErl/2010-04-29.md",
+          "sha256": "bcb34be4b41a736da15ee2ecb09f2b9c00fd0184f33b058711f5649206751a77"
+        }
+      }
+    ],
+    "listenpositionen": 11,
+    "beleg": "https://www.niedersachsen.de/download/66550/Nds._MBl._Nr._28_2011_vom_10.08.2011_S._517-540.pdf#page=7",
+    "pdf_sha256": "419f9fda4a9eb218450f7c470f84655dccb083d0f194e14e97694632baeec94a",
+    "korrektur": "Erlass vom 22.06.2011, Nds. MBl. S. 523–529, Nr. 2 und 3 und Anlagen 2 und 3 ab 01.08.2011",
+    "sha256": "156d9fa43aa53e766bf8f7f194c6a77d04607fb8646bc065a2daa7b850c972e0"
+  },
+  {
+    "datei": "WaffVRdErl/2021-10-27.md",
+    "kuerzel": "WaffVRdErl",
+    "dokumentdatum": "2021-10-27",
+    "prueftag": "2022-01-01",
+    "grund": "Stand laut Land",
+    "basis": "referenzen-nds/html/WaffVRdErl/2021-10-27.md",
+    "quellen": [
+      {
+        "kuerzel": "WaffVRdErl",
+        "datei": "WaffVRdErl/2021-10-27.html",
+        "dokumentdatum": "2021-10-27",
+        "vergleichstag": "2022-01-01",
+        "hinweis": "",
+        "pfad": "referenzen-extern/html/WaffVRdErl/2021-10-27.html",
+        "portalexport": false,
+        "sha256": "877a1b027a594496c4c0adf2de8d02f1cf4ac15cfe54b9cd4fecdc1a31516e94",
+        "vorlage_md": {
+          "pfad": "referenzen-extern/WaffVRdErl/2021-10-27.md",
+          "sha256": "aff69a41f513b84ba19b97211e35c24e37a0efed2e3fb1d020b9f44416c7dcef"
+        }
+      },
+      {
+        "kuerzel": "WaffVRdErl",
+        "datei": "WaffVRdErl/2021-10-27.md",
+        "dokumentdatum": "2021-10-27",
+        "stand_ab": "2022-01-01",
+        "stand_bis": null,
+        "pdf_ids": [
+          "91534"
+        ],
+        "hinweis": "",
+        "pfad": "referenzen-nds/html/WaffVRdErl/2021-10-27.md",
+        "portalexport": false,
+        "sha256": "0b154f3ae300a29132e7b6b1d9447da623e04327b6f3071dca185b11c3121e52"
+      }
+    ],
+    "sha256": "0b154f3ae300a29132e7b6b1d9447da623e04327b6f3071dca185b11c3121e52"
+  }
+]

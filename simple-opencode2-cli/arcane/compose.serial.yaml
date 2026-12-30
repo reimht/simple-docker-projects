@@ -1,0 +1,7 @@
+# Optional: serial REPL, only when the device is connected.
+services:
+  opencode:
+    devices:
+      - "${PYBADGE_SERIAL_DEVICE:-/dev/ttyACM0}:/dev/ttyACM0"
+    group_add:
+      - "${SERIAL_GID:?Set SERIAL_GID to the serial device group ID}"

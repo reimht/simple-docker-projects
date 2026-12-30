@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "vllm/qwen#normal",
+  "providers": {
+    "vllm": {
+      "settings": {
+        "baseURL": "{env:VLLM_BASE_URL}"
+      },
+      "models": {
+        "qwen": {
+          "name": "Qwen",
+          "modelID": "{env:VLLM_MODEL_ID}",
+          "capabilities": { "tools": true },
+          "variants": [
+            {
+              "id": "fast",
+              "body": { "chat_template_kwargs": { "enable_thinking": false } }
+            },
+            {
+              "id": "normal",
+              "body": {
+                "chat_template_kwargs": { "enable_thinking": true },
+                "thinking_token_budget": 2048
+              }
+            },
+            {
+              "id": "deep",
+              "body": {
+                "chat_template_kwargs": { "enable_thinking": true },
+                "thinking_token_budget": 8192
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

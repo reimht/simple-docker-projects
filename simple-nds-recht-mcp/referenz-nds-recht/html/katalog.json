@@ -1,0 +1,763 @@
+{
+  "dokumente": [
+    {
+      "kuerzel": "AVO-Sek-I",
+      "datei": "AVO-Sek-I/2023-09-13.html",
+      "dokumentdatum": "2023-09-13",
+      "export": "29.12.2026, 13:03 Uhr",
+      "original_sha256": "06a8f5cb7d5d524bcd065d5bee196abd53349abbe598e8a53e9494e7c85c8f28",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 248,
+        "nicht_verfolgt": 1
+      }
+    },
+    {
+      "kuerzel": "AVO-GOBAK",
+      "datei": "AVO-GOBAK/2025-03-03.html",
+      "dokumentdatum": "2025-03-03",
+      "export": "29.12.2026, 12:05 Uhr",
+      "original_sha256": "294d491e46f835ccc3d844df0f8074a288749d5d3570876c064ee40e9f55bfb4",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 277,
+        "quer": 18
+      }
+    },
+    {
+      "kuerzel": "AllGO",
+      "datei": "AllGO/2026-06-24.html",
+      "dokumentdatum": "2026-06-24",
+      "export": "29.12.2026, 13:32 Uhr",
+      "original_sha256": "4e76ff14db7f462e6dc81c42efa5db9f10f721b76a19b81d835272036b2f0d89",
+      "pdf": [
+        {
+          "datei": "anlagen/anlage.pdf",
+          "sha256": "495072825eaeef5bb4bd41678ecd039cf3eca6a6140d25e1e3f35d0c002310b4"
+        }
+      ],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 6,
+        "nicht_verfolgt": 5
+      }
+    },
+    {
+      "kuerzel": "BB-GVO",
+      "datei": "BB-GVO/2017-01-13.html",
+      "dokumentdatum": "2017-01-13",
+      "export": "29.12.2026, 12:59 Uhr",
+      "original_sha256": "cfa477be8a0de5f77169828385f579358f3039eb2679ac3ea88c199e30491cd0",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 23,
+        "quer": 15
+      }
+    },
+    {
+      "kuerzel": "BbSFStRdErl",
+      "datei": "BbSFStRdErl/2024-11-01.html",
+      "dokumentdatum": "2024-11-01",
+      "export": "29.12.2026, 12:07 Uhr",
+      "original_sha256": "a117eceeef1b4ae2a3d4792fbfb88735438324ac27a14eb4248ad293f650ba03",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 9,
+        "quer": 2
+      }
+    },
+    {
+      "kuerzel": "BbSZVRdErl",
+      "datei": "BbSZVRdErl/2022-05-23.html",
+      "dokumentdatum": "2022-05-23",
+      "export": "29.12.2026, 12:09 Uhr",
+      "original_sha256": "68fd688086d920699708d35268a8950d0a42d1425d08d7c606dfaf05b43ef8f1",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 7
+      }
+    },
+    {
+      "kuerzel": "EB-AVO-GOBAK",
+      "datei": "EB-AVO-GOBAK/2025-02-23.html",
+      "dokumentdatum": "2025-02-23",
+      "export": "29.12.2026, 12:05 Uhr",
+      "original_sha256": "240d260d689a8c799383a191d08577f53f91d4698ad2405f3212d6b8c60ace19",
+      "pdf": [
+        {
+          "datei": "anlagen/1a.pdf",
+          "sha256": "2faddc6760190019e1abb7b86780302e88c79a9cb278cd45a09469c343f48af9"
+        },
+        {
+          "datei": "anlagen/1b.pdf",
+          "sha256": "456ed2b7d350e9420d844390e62bb4eafa05f4c69fc1d009b0f4b27822073af1"
+        },
+        {
+          "datei": "anlagen/1c.pdf",
+          "sha256": "f96dc68efe67eb6bad72a7d577814fe4ad9913ac4ac80a2924136b9fd35d46b7"
+        },
+        {
+          "datei": "anlagen/1d.pdf",
+          "sha256": "5d90125c14d9d4101f9f00871ed5ab9829d61229a885f54748e9d83fce8ec349"
+        },
+        {
+          "datei": "anlagen/2.pdf",
+          "sha256": "78cd90803d28433c6161440942353633fd03f0ed7754c50282398f9e4d9a3c02"
+        },
+        {
+          "datei": "anlagen/3.pdf",
+          "sha256": "0d6b93dd703dabae8ef03f112c6c9375ac41c29dd95f73b2bcf065c177ed746f"
+        },
+        {
+          "datei": "anlagen/5a.pdf",
+          "sha256": "0972a8c8ea00bab7ff071e77e1cdf474ca53ddb6e5e809f9929ff95fa34a4d81"
+        },
+        {
+          "datei": "anlagen/5b.pdf",
+          "sha256": "e8f2d81e9aa20ca1a0a1388f60d53e5bdba3341d06ece3782aef5539fadb46f4"
+        },
+        {
+          "datei": "anlagen/5c.pdf",
+          "sha256": "675aa372eb42420dbf98fcc6251d21d369d406b3aafcd792ebc5c4af76cc9dc8"
+        },
+        {
+          "datei": "anlagen/5d.pdf",
+          "sha256": "125a31b5a7397b4aed0723a21812e0d2232d0878beffce7dcb97f690d9b56f53"
+        },
+        {
+          "datei": "anlagen/6.pdf",
+          "sha256": "47d7a3f0c78525adc37366cb308ca7c04de00beb43637ed0d1261f414fcf4214"
+        },
+        {
+          "datei": "anlagen/7.pdf",
+          "sha256": "2fcc68798c4c35f8f19ca8b82d308a107e2369a675de1b26be4bde246e7a035d"
+        },
+        {
+          "datei": "anlagen/8.pdf",
+          "sha256": "961106d4d26b2e9a98628b70042380f12eaaf271434d309ce5c213c516b295de"
+        }
+      ],
+      "offen": [
+        {
+          "teil": "abschnitt-11",
+          "text": "Anlage 1",
+          "ziel": "94ec8725-02ee-3588-ad8b-f03c4f089b28"
+        },
+        {
+          "teil": "abschnitt-18",
+          "text": "Anlage 5",
+          "ziel": "fa3da775-e148-369f-bec0-1119b0825445"
+        }
+      ],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 148,
+        "quer": 93
+      }
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2025-05-27.html",
+      "dokumentdatum": "2025-05-27",
+      "export": "29.12.2026, 12:10 Uhr",
+      "original_sha256": "39bb19b9177ad62aa85c5bf6acf771660b9a2fd98df7207641bf9c1b0e80db3c",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 348,
+        "quer": 60
+      }
+    },
+    {
+      "kuerzel": "EB-SchPflRdErl",
+      "datei": "EB-SchPflRdErl/2025-12-08.html",
+      "dokumentdatum": "2025-12-08",
+      "export": "29.12.2026, 12:11 Uhr",
+      "original_sha256": "8d27394e3f4cd156981a653c58c43e6a3b7bc19752b8626f2c8000ddca13ede2",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 15
+      }
+    },
+    {
+      "kuerzel": "EB-VO-AK",
+      "datei": "EB-VO-AK/2025-04-03.html",
+      "dokumentdatum": "2025-04-03",
+      "export": "29.12.2026, 13:02 Uhr",
+      "original_sha256": "f0272c50fb5c8f9915a0d1ff2248cbea590ea5509b2e25f92fa3e5f2f88d01cd",
+      "pdf": [
+        {
+          "datei": "anlagen/1.pdf",
+          "sha256": "2ec924bd15e3fc24ef60724887454a83c0791b28b91657fb4298f200cddad6c6"
+        },
+        {
+          "datei": "anlagen/2.pdf",
+          "sha256": "87a891b492dd4741b804569eca12c52f49179973b47c180b260e4aaf069a2bb0"
+        }
+      ],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 25,
+        "nicht_verfolgt": 31
+      }
+    },
+    {
+      "kuerzel": "EB-VO-GO",
+      "datei": "EB-VO-GO/2025-02-23.html",
+      "dokumentdatum": "2025-02-23",
+      "export": "29.12.2026, 12:53 Uhr",
+      "original_sha256": "7fb4acd2f4b492768da9a1baa08394a298bb3e3e398c3d347e872ae08e0c0df0",
+      "pdf": [
+        {
+          "datei": "anlagen/3.pdf",
+          "sha256": "764009252ddcb5f7c4309e2a034eaf770eda52fc12fb4213d93d39af7b2a2f26"
+        },
+        {
+          "datei": "anlagen/4.pdf",
+          "sha256": "fdf1b05706105fbac129b9bf93398e06d2b322c1e3877a1339ae8ca0670fdd93"
+        },
+        {
+          "datei": "anlagen/5.pdf",
+          "sha256": "7bb8703861f73bbd607883e6cb2ce7489f168beba581c03ff5da19d2c7053815"
+        }
+      ],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 62,
+        "nicht_verfolgt": 63
+      }
+    },
+    {
+      "kuerzel": "KAM-BBSRdErl",
+      "datei": "KAM-BBSRdErl/2022-02-16.html",
+      "dokumentdatum": "2022-02-16",
+      "export": "29.12.2026, 12:11 Uhr",
+      "original_sha256": "41eb804ffde4255f4567d64600614c64f9be38db3bf52845c9b9ff27bddd2d8a",
+      "pdf": [
+        {
+          "datei": "anlagen/anlage.pdf",
+          "sha256": "6cdad41cea779e245d50337263413dee1899cbf8c2d1da1b2eab456a5755e9eb"
+        }
+      ],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 14
+      }
+    },
+    {
+      "kuerzel": "LForstAnstG",
+      "datei": "LForstAnstG/2013-12-16.html",
+      "dokumentdatum": "2013-12-16",
+      "export": "29.12.2026, 13:58 Uhr",
+      "original_sha256": "47b29bb1b7fbaa65bc3c7f8e3fa7a2ef08d2fa96742f1b3d193461492eecd0fb",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 23
+      }
+    },
+    {
+      "kuerzel": "LHO",
+      "datei": "LHO/2025-11-18.html",
+      "dokumentdatum": "2025-11-18",
+      "export": "29.12.2026, 13:33 Uhr",
+      "original_sha256": "da2388876e116ca6c68106ee10d3cdfb188a60f0fdb61d0d70906e8768da9662",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 350,
+        "nicht_verfolgt": 11
+      }
+    },
+    {
+      "kuerzel": "NArchG",
+      "datei": "NArchG/2025-03-27.html",
+      "dokumentdatum": "2025-03-27",
+      "export": "29.12.2026, 13:37 Uhr",
+      "original_sha256": "f05c95fe888353bb762f20173e82cdb37416b1ab1d45cc4c6b1a4272e31a9119",
+      "pdf": [],
+      "offen": [
+        {
+          "teil": "uebersicht",
+          "text": "Artikel 3 des Gesetzes vom 27. März 2025",
+          "ziel": "1fc5c975-ff9f-35ff-841d-c136db204c19"
+        }
+      ],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 49
+      }
+    },
+    {
+      "kuerzel": "NBG",
+      "datei": "NBG/2026-12-14.html",
+      "dokumentdatum": "2026-12-14",
+      "export": "29.12.2026, 12:12 Uhr",
+      "original_sha256": "2b5671f85b179a9e9112a3a5fc829ba6f4bec147eb75e5b2d7b4eb12fa30cb10",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 483,
+        "quer": 29
+      }
+    },
+    {
+      "kuerzel": "NBQFG",
+      "datei": "NBQFG/2022-03-23.html",
+      "dokumentdatum": "2022-03-23",
+      "export": "29.12.2026, 13:28 Uhr",
+      "original_sha256": "e7da68b6c4a4adc52ce3ee30bd132a35b2ea262b11c0f666897c206ec37a96fd",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 96,
+        "nicht_verfolgt": 3
+      }
+    },
+    {
+      "kuerzel": "NBeamtVG",
+      "datei": "NBeamtVG/2026-05-27.html",
+      "dokumentdatum": "2026-05-27",
+      "export": "29.12.2026, 13:28 Uhr",
+      "original_sha256": "43592ea07b87125d4107ea84b61648c2d034342a379716c45049620b70c13385",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 743,
+        "nicht_verfolgt": 76
+      }
+    },
+    {
+      "kuerzel": "NBesG",
+      "datei": "NBesG/2026-05-27.html",
+      "dokumentdatum": "2026-05-27",
+      "export": "29.12.2026, 13:27 Uhr",
+      "original_sha256": "f0abe91da673a5a9f028ba9c4d0be6d1e0438bcb87a8c0ecdcc99478ddb6843d",
+      "pdf": [
+        {
+          "datei": "anlagen/5.pdf",
+          "sha256": "c9ce868cc5fd8df698aece8a97be92cf464b7574b9a2bf37bba3dd9dd72dccc1"
+        },
+        {
+          "datei": "anlagen/7.pdf",
+          "sha256": "487da47b029ec586af0a570b65ec14c1ec008a1ca04eea7575cb897a5700e726"
+        },
+        {
+          "datei": "anlagen/8.pdf",
+          "sha256": "18b2bf50027c3a2f8c3eb0c4bb8aabe95c7d87b0107685985a06e2d82f56024c"
+        },
+        {
+          "datei": "anlagen/10.pdf",
+          "sha256": "a8183abf3f6e279a256d2b95e0802fcaf05a1b887507e8d3e88defcf1dafc765"
+        },
+        {
+          "datei": "anlagen/12.pdf",
+          "sha256": "19df9684dc68fa1a7c9afa242dd2912f06796f905a6be056237dda4fbc82bcfa"
+        },
+        {
+          "datei": "anlagen/13.pdf",
+          "sha256": "5710791bfc9e1f3f76386707e0a3d3284c0708dd560a25c5bce7b028ac5f5abe"
+        },
+        {
+          "datei": "anlagen/14.pdf",
+          "sha256": "0814cfb72523f256d7d9a9217d0e873335516b3df5f2f542f1510da025dba8c6"
+        },
+        {
+          "datei": "anlagen/15.pdf",
+          "sha256": "7a58d25605a56a019770274e280f01dd78a647138b632e8d703265b8ca69a164"
+        },
+        {
+          "datei": "anlagen/16.pdf",
+          "sha256": "f08e580779eb005de8acef97006889365c4fa094c7a2e39a88e7822f52822707"
+        },
+        {
+          "datei": "anlagen/17.pdf",
+          "sha256": "32fcb98dc018459c958badb672b2739c37801a509ef33bd51ba4e0b5d99adf6f"
+        },
+        {
+          "datei": "anlagen/19.pdf",
+          "sha256": "ae9ed1c5dfa37f45fc11c98d5d649e57c491d8a95a6657f96e24fa07c2ea4072"
+        }
+      ],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 1050,
+        "nicht_verfolgt": 21
+      }
+    },
+    {
+      "kuerzel": "NBildUG",
+      "datei": "NBildUG/1999-12-17.html",
+      "dokumentdatum": "1999-12-17",
+      "export": "29.12.2026, 13:29 Uhr",
+      "original_sha256": "078ae08ccac718b7818b48c0799bb8f0e579b45fd2fc46acd81d4499ebf1a9c8",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 25,
+        "nicht_verfolgt": 1
+      }
+    },
+    {
+      "kuerzel": "NDSG",
+      "datei": "NDSG/2026-05-27.html",
+      "dokumentdatum": "2026-05-27",
+      "export": "29.12.2026, 12:13 Uhr",
+      "original_sha256": "6533c629636de1af5abb0f79b8cc1f485d495069e193028326e4100a9bf0313e",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 247,
+        "quer": 4
+      }
+    },
+    {
+      "kuerzel": "NDiszG",
+      "datei": "NDiszG/2026-05-27.html",
+      "dokumentdatum": "2026-05-27",
+      "export": "29.12.2026, 13:35 Uhr",
+      "original_sha256": "08f2e73f011739d27cd195a26f7b3badcb471cce548e72d0a6b6530a039d32bf",
+      "pdf": [],
+      "offen": [
+        {
+          "teil": "uebersicht",
+          "text": "Artikel 1 des Gesetzes zur Neuordnung des niedersächsischen Disziplinarrechts",
+          "ziel": "f7ebf4f6-d8ed-35cf-9252-2c83ca1e6c30"
+        },
+        {
+          "teil": "uebersicht",
+          "text": "Artikel 1 des Gesetzes zur Neuordnung des niedersächsischen Disziplinarrechts",
+          "ziel": "f7ebf4f6-d8ed-35cf-9252-2c83ca1e6c30"
+        }
+      ],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 224,
+        "quer": 33
+      }
+    },
+    {
+      "kuerzel": "NGöGD",
+      "datei": "NGöGD/2024-12-13.html",
+      "dokumentdatum": "2024-12-13",
+      "export": "29.12.2026, 13:30 Uhr",
+      "original_sha256": "0d292bbe1de5e43395f3a10b883a1c98ebf0e841dc8730da7b1a482a872b2811",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 35,
+        "nicht_verfolgt": 3
+      }
+    },
+    {
+      "kuerzel": "NHG",
+      "datei": "NHG/2026-09-10.html",
+      "dokumentdatum": "2026-09-10",
+      "export": "29.12.2026, 13:31 Uhr",
+      "original_sha256": "31c440cdd0d3331eb2c33f10c38e3a1a79343f23c48dac6e572fc1733e0d7a99",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 517,
+        "nicht_verfolgt": 66
+      }
+    },
+    {
+      "kuerzel": "NKomVG",
+      "datei": "NKomVG/2026-10-07.html",
+      "dokumentdatum": "2026-10-07",
+      "export": "29.12.2026, 13:56 Uhr",
+      "original_sha256": "7d7f4bead95e27db93546355ddbd77c9dcb17f773cf205b6521f7c53a3af3431",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 592,
+        "nicht_verfolgt": 91
+      }
+    },
+    {
+      "kuerzel": "NPersVG",
+      "datei": "NPersVG/2023-06-21.html",
+      "dokumentdatum": "2023-06-21",
+      "export": "29.12.2026, 12:13 Uhr",
+      "original_sha256": "d6c5bbdfbe67a167060dc07b3575752ed7d1da4642937bc2f2f36cb8d3e4526e",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 598,
+        "quer": 11
+      }
+    },
+    {
+      "kuerzel": "NRKVO",
+      "datei": "NRKVO/2024-12-09.html",
+      "dokumentdatum": "2024-12-09",
+      "export": "29.12.2026, 13:36 Uhr",
+      "original_sha256": "a47f9d743fc02ab4aba0bd5d071d051b108bacd23bd3c12315d4f80649a995ce",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 79,
+        "quer": 7
+      }
+    },
+    {
+      "kuerzel": "NRiG",
+      "datei": "NRiG/2026-05-27.html",
+      "dokumentdatum": "2026-05-27",
+      "export": "29.12.2026, 13:55 Uhr",
+      "original_sha256": "7fa64359787455a9831f59d7062c6596584f37bb34fc43e4ec2fd5898869416c",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 394,
+        "nicht_verfolgt": 33
+      }
+    },
+    {
+      "kuerzel": "NVerfSchG",
+      "datei": "NVerfSchG/2025-12-16.html",
+      "dokumentdatum": "2025-12-16",
+      "export": "29.12.2026, 13:57 Uhr",
+      "original_sha256": "84128209e9aeee705872ba6f4cbb4e838761aacd2d214a4107bb098f6c2e4c92",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 324,
+        "nicht_verfolgt": 15
+      }
+    },
+    {
+      "kuerzel": "NVwKostG",
+      "datei": "NVwKostG/2016-12-15.html",
+      "dokumentdatum": "2016-12-15",
+      "export": "29.12.2026, 13:32 Uhr",
+      "original_sha256": "5eb36697dd05fbf509b942f51bd733865d3927d2b6a2df5bdda96bf687208412",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 56,
+        "nicht_verfolgt": 9
+      }
+    },
+    {
+      "kuerzel": "NVwVG",
+      "datei": "NVwVG/2025-01-29.html",
+      "dokumentdatum": "2025-01-29",
+      "export": "29.12.2026, 13:57 Uhr",
+      "original_sha256": "24aa34b2839f0917a2090b19aa4a63728f5ce727b6f56fb59145c5fdf568f195",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 206,
+        "nicht_verfolgt": 72
+      }
+    },
+    {
+      "kuerzel": "NVwVfG",
+      "datei": "NVwVfG/2022-09-22.html",
+      "dokumentdatum": "2022-09-22",
+      "export": "29.12.2026, 13:01 Uhr",
+      "original_sha256": "fff7ab2fb6ec0b7d9930cc4e28b59c2b8d17e5d72ab5893371b2c5d69a004e9c",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 15,
+        "quer": 1
+      }
+    },
+    {
+      "kuerzel": "Nds-ArbZVO",
+      "datei": "Nds-ArbZVO/2026-11-17.html",
+      "dokumentdatum": "2026-11-17",
+      "export": "29.12.2026, 13:36 Uhr",
+      "original_sha256": "3b53428047b8b3ade351d2a5c286abcb7a535ede4193ea27b97df24e269a2928",
+      "pdf": [],
+      "offen": [
+        {
+          "teil": "uebersicht",
+          "text": "Artikel 2 des Gesetzes vom 17. November 2026",
+          "ziel": "d07159bf-7b17-353a-89c2-a9347f1d175f"
+        }
+      ],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 49,
+        "quer": 9
+      }
+    },
+    {
+      "kuerzel": "Nds-ArbZVO-Schule",
+      "datei": "Nds-ArbZVO-Schule/2017-07-06.html",
+      "dokumentdatum": "2017-07-06",
+      "export": "29.12.2026, 12:16 Uhr",
+      "original_sha256": "2a28299c63355ce70b2761c356d85551c2055cc81d4c961ac582dcb502d9a3e8",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 252,
+        "quer": 16
+      }
+    },
+    {
+      "kuerzel": "NSchG",
+      "datei": "NSchG/2026-06-23.html",
+      "dokumentdatum": "2026-06-23",
+      "export": "29.12.2026, 10:48 Uhr",
+      "original_sha256": "7a26ba02d0af2c81527970e3719d1326140478cec25c322bf36f801fe78462c5",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 906,
+        "quer": 20
+      }
+    },
+    {
+      "kuerzel": "SchFRdErl",
+      "datei": "SchFRdErl/2024-04-01.html",
+      "dokumentdatum": "2024-04-01",
+      "export": "29.12.2026, 12:52 Uhr",
+      "original_sha256": "254e105d756a5cf3b4dd0097ce3e47cfbd5c258d7fc9da3c50b733047cd94c50",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 32,
+        "quer": 12
+      }
+    },
+    {
+      "kuerzel": "SchrARdErl",
+      "datei": "SchrARdErl/2025-11-20.html",
+      "dokumentdatum": "2025-11-20",
+      "export": "29.12.2026, 13:00 Uhr",
+      "original_sha256": "12714da6777ca4831e6a8d752755a71e254b7a3e0dc55227f6863f55e83a97bf",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 14,
+        "quer": 8
+      }
+    },
+    {
+      "kuerzel": "VO-AK",
+      "datei": "VO-AK/2025-04-03.html",
+      "dokumentdatum": "2025-04-03",
+      "export": "29.12.2026, 13:01 Uhr",
+      "original_sha256": "35d3601349eca63dff6527391f9070f58809be1fb74ce779c58f9ce2bf47d684",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 265,
+        "nicht_verfolgt": 13
+      }
+    },
+    {
+      "kuerzel": "VO-GO",
+      "datei": "VO-GO/2022-01-25.html",
+      "dokumentdatum": "2022-01-25",
+      "export": "29.12.2026, 12:47 Uhr",
+      "original_sha256": "748994ac833d709f7892172b82e69ace0bb5d9d035deaa32a104d252126943bf",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 227,
+        "nicht_verfolgt": 16
+      }
+    },
+    {
+      "kuerzel": "VerKultRdErl",
+      "datei": "VerKultRdErl/2011-06-22.html",
+      "dokumentdatum": "2011-06-22",
+      "export": "29.12.2026, 12:17 Uhr",
+      "original_sha256": "79d2a4e02e156f84bd907224cec9097c04581d8cb896f5c76a488c623b3ccdcf",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 118
+      }
+    },
+    {
+      "kuerzel": "Verf",
+      "datei": "Verf/2026-12-14.html",
+      "dokumentdatum": "2026-12-14",
+      "export": "29.12.2026, 13:54 Uhr",
+      "original_sha256": "4ec5664b07957535c2d6eac2ffa1c3b49c0d011e5d6a6fbc8b3f8f5c547e9e66",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Nebenverordnung",
+      "links": {
+        "intern": 197,
+        "nicht_verfolgt": 1
+      }
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2025-05-26.html",
+      "dokumentdatum": "2025-05-26",
+      "export": "29.12.2026, 10:49 Uhr",
+      "original_sha256": "e522ab183b789db6594c4c86ee4106a7d1ccb24ad6757443c571a378ae4d9225",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 377,
+        "quer": 32
+      }
+    },
+    {
+      "kuerzel": "WaffVRdErl",
+      "datei": "WaffVRdErl/2021-10-27.html",
+      "dokumentdatum": "2021-10-27",
+      "export": "29.12.2026, 12:17 Uhr",
+      "original_sha256": "18c384090f09cacaa80d91bc1bcb79aea92a34a787dc2d5b7d7d311304f235ba",
+      "pdf": [],
+      "offen": [],
+      "klasse": "Schwerpunktverordnung",
+      "links": {
+        "intern": 12
+      }
+    }
+  ]
+}

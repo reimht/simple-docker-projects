@@ -1,0 +1,43 @@
+name: Build and publish simple-nds-recht-mcp
+
+on:
+  schedule:
+    - cron: '51 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: simple-nds-recht-mcp-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and test the image
+        working-directory: simple-nds-recht-mcp
+        env:
+          CONTAINER_ENGINE: docker
+        run: ./build-test.sh
+      - name: Publish tested image to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -eu
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+          image="ghcr.io/${OWNER,,}/simple-nds-recht-mcp"
+          tag="sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker tag localhost/ni-recht-mcp:latest "$image:$tag"
+          docker tag localhost/ni-recht-mcp:latest "$image:latest"
+          docker push "$image:$tag"
+          docker push "$image:latest"

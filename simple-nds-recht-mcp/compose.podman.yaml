@@ -1,0 +1,7 @@
+x-podman:
+  in_pod: false
+services:
+  ni-recht-mcp:
+    userns_mode: "keep-id:uid=1000,gid=1000"
+    user: "1000:1000"
+    network_mode: slirp4netns

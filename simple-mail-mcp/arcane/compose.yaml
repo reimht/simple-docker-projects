@@ -1,10 +1,25 @@
 services:
   smtp-mcp:
-    image: ghcr.io/reimht/simple-mail-mcp:latest
+    image: "ghcr.io/${GHCR_OWNER:?GHCR_OWNER fehlt}/simple-mail-mcp:${IMAGE_TAG:-latest}"
     restart: unless-stopped
     env_file:
       - .env
     environment:
-      MCP_PORT: ${MCP_PORT:-8000}
+      MCP_PORT: "${MCP_PORT:-8002}"
+      MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN:?Eigenes MCP_AUTH_TOKEN setzen}"
+      SMTP_HOST: "${SMTP_HOST:?SMTP_HOST fehlt}"
+      MAIL_FROM: "${MAIL_FROM:?MAIL_FROM fehlt}"
+      ALLOWED_TO: "${ALLOWED_TO:?Empfängerliste fehlt}"
     ports:
-      - "127.0.0.1:${MCP_PORT:-8000}:${MCP_PORT:-8000}"
+      - "127.0.0.1:${MCP_PORT:-8002}:${MCP_PORT:-8002}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:${MCP_PORT:-8002}/skill.md"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

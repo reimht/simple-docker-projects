@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-!.env.test
 
 # Lokale Werkzeuge und Python-Artefakte
 .agents/
@@ -11,3 +10,26 @@
 !.codex/config.toml
 __pycache__/
 *.py[cod]
+
+# Persönliche Arbeitsumgebungen, Sitzungen und Sicherungen
+/resume.sh
+/* (Kopie *)/
+/simple-opencode2-cli/opencode-home/
+/simple-opencode2-cli/projects/
+/simple-opencode2-cli/p/
+**/.ssh/
+**/.gnupg/
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+*.log
+*.zip
+*.bak
+*.swp
+.env.test
+!/simple-mail-mcp/.env.test
+
+# Private Suchbegriffe für die Upload-Prüfung
+.github-ausschluss.txt

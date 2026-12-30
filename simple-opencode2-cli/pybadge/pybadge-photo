@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+if [ "$#" -gt 2 ] || [ "${1:-}" = --help ]; then
+  echo 'Usage: pybadge-photo [OUTPUT.jpg] [VIDEO_DEVICE]' >&2
+  exit 2
+fi
+output=${1:-/projects/pybadge-photo.jpg}
+device=${2:-/dev/video0}
+if [ ! -c "$device" ]; then
+  echo "Camera device not found: $device" >&2
+  exit 1
+fi
+exec ffmpeg -hide_banner -loglevel error -f video4linux2 -i "$device" -frames:v 1 -update 1 -y "$output"

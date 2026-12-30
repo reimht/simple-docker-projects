@@ -1,0 +1,37 @@
+services:
+  ni-recht-mcp:
+    image: "ghcr.io/${GHCR_OWNER:?GHCR_OWNER fehlt}/simple-nds-recht-mcp:${IMAGE_TAG:-latest}"
+    restart: unless-stopped
+    user: "${NI_RECHT_UID:-1000}:${NI_RECHT_GID:-1000}"
+    env_file:
+      - .env
+    environment:
+      TOKEN: "${TOKEN:?Eigenes TOKEN setzen}"
+      NI_RECHT_BASIS_URL: "${NI_RECHT_BASIS_URL:?Quelladresse fehlt}"
+      DATEN: /daten/recht
+      NI_RECHT_SAMMLUNG: /daten/lesefassungen
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8000}:8000"
+    volumes:
+      - type: bind
+        source: "${NI_RECHT_DATEN:?Absoluten Archivpfad setzen}"
+        target: /daten/recht
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${NI_RECHT_HTML:?Absoluten HTML-Pfad setzen}"
+        target: /daten/lesefassungen
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/gesund', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

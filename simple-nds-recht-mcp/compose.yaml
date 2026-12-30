@@ -1,0 +1,29 @@
+# Für "docker compose" und "podman-compose"
+services:
+  ni-recht-mcp:
+    build: .
+    image: localhost/ni-recht-mcp:latest
+    container_name: ni-recht-mcp
+    user: "${NI_RECHT_UID:-1000}:${NI_RECHT_GID:-1000}"
+    restart: unless-stopped
+    env_file:
+      - ./data/config/.env
+    ports:
+      - "127.0.0.1:8000:8000"   # nur lokal, nach außen geht es über den Proxy mit HTTPS
+    environment:
+      NI_RECHT_SAMMLUNG: /daten/lesefassungen
+    volumes:
+      - "./data/lesefassungen:/daten/lesefassungen"
+      - "${NI_RECHT_DATEN:-./data/nds-recht}:/daten/recht"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/gesund', timeout=4)"]
+      interval: 60s
+      timeout: 5s

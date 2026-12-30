@@ -1,0 +1,929 @@
+{
+  "dokumente": [
+    {
+      "kuerzel": "AVO-GOBAK",
+      "datei": "AVO-GOBAK/2020-09-23.md",
+      "dokumentdatum": "2020-09-23",
+      "stand_ab": "2020-03-16",
+      "stand_bis": null,
+      "pdf_ids": [
+        "136515"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "AVO-GOBAK",
+      "datei": "AVO-GOBAK/2022-01-25.md",
+      "dokumentdatum": "2022-01-25",
+      "stand_ab": "2021-02-25",
+      "stand_bis": null,
+      "pdf_ids": [
+        "64008"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "AVO-GOBAK",
+      "datei": "AVO-GOBAK/2025-03-03.md",
+      "dokumentdatum": "2025-03-03",
+      "stand_ab": "2025-03-05",
+      "stand_bis": null,
+      "pdf_ids": [
+        "110382"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "BB-GVO",
+      "datei": "BB-GVO/2017-01-13.md",
+      "dokumentdatum": "2017-01-13",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "114633"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2014-06-23.md",
+      "dokumentdatum": "2014-06-23",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "89923"
+      ],
+      "hinweis": "Ausgangsfassung für 2015. Geltung prüfen."
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2017-01-13.md",
+      "dokumentdatum": "2017-01-13",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "118369"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2019-01-11.md",
+      "dokumentdatum": "2019-01-11",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "139917"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2020-08-31.md",
+      "dokumentdatum": "2020-08-31",
+      "stand_ab": "2020-06-01",
+      "stand_bis": "2021-07-31",
+      "pdf_ids": [
+        "162477"
+      ],
+      "hinweis": "Auf der Downloadseite als 2019 bezeichnet."
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2021-09-02.md",
+      "dokumentdatum": "2021-09-02",
+      "stand_ab": "2021-08-01",
+      "stand_bis": "2022-07-31",
+      "pdf_ids": [
+        "182741"
+      ],
+      "hinweis": "Gleicher extrahierter Text wie Download 175316."
+    },
+    {
+      "kuerzel": "BbS-VO",
+      "datei": "BbS-VO/2025-05-26.md",
+      "dokumentdatum": "2025-05-26",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "220431"
+      ],
+      "hinweis": "Portalexport vom 18.08.2025."
+    },
+    {
+      "kuerzel": "EB-AVO-GOBAK",
+      "datei": "EB-AVO-GOBAK/2018-09-04.md",
+      "dokumentdatum": "2018-09-04",
+      "stand_ab": "2018-08-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "136515"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "EB-AVO-GOBAK",
+      "datei": "EB-AVO-GOBAK/2023-09-01.md",
+      "dokumentdatum": "2023-09-01",
+      "stand_ab": "2023-09-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "64008"
+      ],
+      "hinweis": "Stand laut Kopf. Schlussbestimmung nennt 01.08.2018."
+    },
+    {
+      "kuerzel": "EB-AVO-GOBAK",
+      "datei": "EB-AVO-GOBAK/2025-02-23.md",
+      "dokumentdatum": "2025-02-23",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "110382"
+      ],
+      "hinweis": "Kopf nennt 15.03.2023, Schlussbestimmung 15.03.2025. Rechtsstand prüfen."
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2014-05-20.md",
+      "dokumentdatum": "2014-05-20",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "89924"
+      ],
+      "hinweis": "Ausgangsfassung für 2015. Geltung prüfen."
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2017-01-14.md",
+      "dokumentdatum": "2017-01-14",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "118796"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2019-01-25.md",
+      "dokumentdatum": "2019-01-25",
+      "stand_ab": "2018-08-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "162476"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2022-08-01.md",
+      "dokumentdatum": "2022-08-01",
+      "stand_ab": "2022-08-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "187026"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "EB-BbS",
+      "datei": "EB-BbS/2025-05-27.md",
+      "dokumentdatum": "2025-05-27",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "220432"
+      ],
+      "hinweis": "Portalexport vom 18.08.2025."
+    },
+    {
+      "kuerzel": "EB-SchPflRdErl",
+      "datei": "EB-SchPflRdErl/2025-12-08.md",
+      "dokumentdatum": "2025-12-08",
+      "stand_ab": "2026-01-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "226234"
+      ],
+      "hinweis": "Schulverwaltungsblatt, Seiten 9–14. Ende vor dem nächsten Erlass."
+    },
+    {
+      "kuerzel": "EB-VO-GO",
+      "datei": "EB-VO-GO/2018-09-04.md",
+      "dokumentdatum": "2018-09-04",
+      "stand_ab": "2018-08-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "136513"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "EB-VO-GO",
+      "datei": "EB-VO-GO/2023-09-01.md",
+      "dokumentdatum": "2023-09-01",
+      "stand_ab": "2023-09-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "64007"
+      ],
+      "hinweis": "Stand laut Kopf. Schlussbestimmung nennt 01.08.2018."
+    },
+    {
+      "kuerzel": "EB-VO-GO",
+      "datei": "EB-VO-GO/2025-02-23.md",
+      "dokumentdatum": "2025-02-23",
+      "stand_ab": "2025-03-15",
+      "stand_bis": null,
+      "pdf_ids": [
+        "110377"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "NSchG",
+      "datei": "NSchG/2026-06-23.md",
+      "dokumentdatum": "2026-06-23",
+      "stand_ab": "2026-08-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "151500"
+      ],
+      "hinweis": "Einzelne Änderungen gelten erst ab 01.01.2027."
+    },
+    {
+      "kuerzel": "SchFRdErl",
+      "datei": "SchFRdErl/2015-11-01.md",
+      "dokumentdatum": "2015-11-01",
+      "stand_ab": "2015-11-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "101996"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "SchFRdErl",
+      "datei": "SchFRdErl/2023-01-01.md",
+      "dokumentdatum": "2023-01-01",
+      "stand_ab": null,
+      "stand_bis": null,
+      "pdf_ids": [
+        "176979"
+      ],
+      "hinweis": "Texterkennung aus Scan. Wortlaut am Original prüfen."
+    },
+    {
+      "kuerzel": "VO-GO",
+      "datei": "VO-GO/2020-09-23.md",
+      "dokumentdatum": "2020-09-23",
+      "stand_ab": "2020-03-16",
+      "stand_bis": null,
+      "pdf_ids": [
+        "136513"
+      ],
+      "hinweis": ""
+    },
+    {
+      "kuerzel": "VO-GO",
+      "datei": "VO-GO/2022-01-25.md",
+      "dokumentdatum": "2022-01-25",
+      "stand_ab": "2021-02-25",
+      "stand_bis": null,
+      "pdf_ids": [
+        "110377",
+        "64007"
+      ],
+      "hinweis": "Gleicher Verordnungstext und gleiche Anlagen. Das ältere Titelblatt endet mit einem zusätzlichen „und“."
+    },
+    {
+      "kuerzel": "WaffVRdErl",
+      "datei": "WaffVRdErl/2021-10-27.md",
+      "dokumentdatum": "2021-10-27",
+      "stand_ab": "2022-01-01",
+      "stand_bis": null,
+      "pdf_ids": [
+        "91534"
+      ],
+      "hinweis": ""
+    }
+  ],
+  "pdfs": {
+    "151500": {
+      "id": "151500",
+      "sha256": "e3f803a6ff4373ffc0ec1635e2bc76c27c68271d10c43fb9642352dec6bd6870",
+      "seiten": 158,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "NSchG"
+      ],
+      "bisher": "151500.pdf",
+      "datei": "NSchG/151500_NSchG_2026-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/151500"
+        }
+      ]
+    },
+    "89923": {
+      "id": "89923",
+      "sha256": "e8cd76b1c1ab261b3748ba9e6dcfc3bfbf517239fdd3b8978e050b983f82ff66",
+      "seiten": 71,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "89923_BbS-VO_2013-08-01.pdf",
+      "datei": "BbS-VO/89923_BbS-VO_2013-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/89923"
+        }
+      ]
+    },
+    "118369": {
+      "id": "118369",
+      "sha256": "42b2764c5d97a6c8643636399e4521fc81afbdf3b4ad531249bfa38c7867965c",
+      "seiten": 67,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "118369_BbS-VO_2016-08-01.pdf",
+      "datei": "BbS-VO/118369_BbS-VO_2016-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/118369"
+        }
+      ]
+    },
+    "139917": {
+      "id": "139917",
+      "sha256": "15ab8200accd60ce754d6a2a29ec71c1a82005f1f768aabe42f9372dfc6611fc",
+      "seiten": 69,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "139917_BbS-VO_2018-08-01.pdf",
+      "datei": "BbS-VO/139917_BbS-VO_2018-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/139917"
+        }
+      ]
+    },
+    "162477": {
+      "id": "162477",
+      "sha256": "9b8eaa3c95976463f3424742f4d0b0afc57997b1e664210b7ad0b172db9df831",
+      "seiten": 86,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "162477_BbS-VO_2020-06-01.pdf",
+      "datei": "BbS-VO/162477_BbS-VO_2020-06-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/162477"
+        }
+      ]
+    },
+    "182741": {
+      "id": "182741",
+      "sha256": "fc9aa45cfe4035835325d45b6047d5a007d5d08503e93be69832921a222c2ce8",
+      "seiten": 90,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "182741_BbS-VO_2021-08-01.pdf",
+      "datei": "BbS-VO/182741_BbS-VO_2021-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/182741"
+        }
+      ]
+    },
+    "220431": {
+      "id": "220431",
+      "sha256": "9d5d444f87e8c0e3b6b81efdfae9b7da0c0e3624984c89cf52732ed0557b4051",
+      "seiten": 79,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "BbS-VO"
+      ],
+      "bisher": "220431_BbS-VO_2025-05-28.pdf",
+      "datei": "BbS-VO/220431_BbS-VO_2025-05-28.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/220431"
+        }
+      ]
+    },
+    "89924": {
+      "id": "89924",
+      "sha256": "bd90d9cc0d99aa4b17f43c93b349cdad529b3b83bf534a4aadc83352da38b0ea",
+      "seiten": 81,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "EB-BbS"
+      ],
+      "bisher": "89924_EB-BbS_2013-08-01.pdf",
+      "datei": "EB-BbS/89924_EB-BbS_2013-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/89924"
+        }
+      ]
+    },
+    "118796": {
+      "id": "118796",
+      "sha256": "4931e77048dfbb322f0251e6f86abea9b8a559edf8f74f7f78c2e9fcff845b6c",
+      "seiten": 86,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "EB-BbS"
+      ],
+      "bisher": "118796_EB-BbS_2016-08-01.pdf",
+      "datei": "EB-BbS/118796_EB-BbS_2016-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/118796"
+        }
+      ]
+    },
+    "162476": {
+      "id": "162476",
+      "sha256": "b31fd39eb260bbb0d7b3e5e000843702cc0463b3b128ebf4f421bada58daf043",
+      "seiten": 86,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "EB-BbS"
+      ],
+      "bisher": "162476_EB-BbS_2018-08-01.pdf",
+      "datei": "EB-BbS/162476_EB-BbS_2018-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/162476"
+        }
+      ]
+    },
+    "187026": {
+      "id": "187026",
+      "sha256": "8ef60b62af6c5c93e05f8fdee7448a6b54824c27fa9750ccea337e579595e5df",
+      "seiten": 98,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "EB-BbS"
+      ],
+      "bisher": "187026_EB-BbS_2022-08-01.pdf",
+      "datei": "EB-BbS/187026_EB-BbS_2022-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/187026"
+        }
+      ]
+    },
+    "220432": {
+      "id": "220432",
+      "sha256": "d3f10eb743c92cc5e79f26a76492228964821b54281f11e7e889ceb72430c5d3",
+      "seiten": 87,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": true,
+      "vorschriften": [
+        "EB-BbS"
+      ],
+      "bisher": "220432_EB-BbS_2024-08-01.pdf",
+      "datei": "EB-BbS/220432_EB-BbS_2024-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/220432"
+        }
+      ]
+    },
+    "114633": {
+      "id": "114633",
+      "sha256": "364ab039063a38d569ad0379c5eefa2c47cb205b2b79ac923fa8098dd57bbf2e",
+      "seiten": 5,
+      "art": "Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "BB-GVO"
+      ],
+      "bisher": "114633.pdf",
+      "datei": "BB-GVO/114633_BB-GVO_Dokument-2017-01-13.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/114633"
+        }
+      ]
+    },
+    "136513": {
+      "id": "136513",
+      "sha256": "e7d0cee273c2199953a2925d53ab2eecd098c6ac83a54f10f19599fc3f4040fa",
+      "seiten": 44,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "VO-GO",
+        "EB-VO-GO"
+      ],
+      "bisher": "136513.pdf",
+      "datei": "VO-GO/136513_VO-GO_2020-03-16_EB-VO-GO_2018-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/136513"
+        }
+      ]
+    },
+    "64007": {
+      "id": "64007",
+      "sha256": "8514150995fa74e609589a2337130e128538d5e679e05229fc27a1704078f8df",
+      "seiten": 46,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "VO-GO",
+        "EB-VO-GO"
+      ],
+      "bisher": "64007.pdf",
+      "datei": "VO-GO/64007_VO-GO_2021-02-25_EB-VO-GO_2023-09-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/64007"
+        }
+      ]
+    },
+    "110377": {
+      "id": "110377",
+      "sha256": "53219b0636220ade640be8e39b5098315a7134b05e89be8daa6f69de761bb98a",
+      "seiten": 46,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "VO-GO",
+        "EB-VO-GO"
+      ],
+      "bisher": "110377.pdf",
+      "datei": "VO-GO/110377_VO-GO_2021-02-25_EB-VO-GO_2025-03-15.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/110377"
+        }
+      ]
+    },
+    "136515": {
+      "id": "136515",
+      "sha256": "76c87721113516696c96e09f08ce7cf10a2d0db5ace1a988b2221f18932a852e",
+      "seiten": 94,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "AVO-GOBAK",
+        "EB-AVO-GOBAK"
+      ],
+      "bisher": "136515.pdf",
+      "datei": "AVO-GOBAK/136515_AVO-GOBAK_2020-03-16_EB-AVO-GOBAK_2018-08-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/136515"
+        }
+      ]
+    },
+    "64008": {
+      "id": "64008",
+      "sha256": "a0d927cfcbd4b78a695230368382976d648469cdf62f06879d998529fb67be61",
+      "seiten": 94,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "AVO-GOBAK",
+        "EB-AVO-GOBAK"
+      ],
+      "bisher": "64008.pdf",
+      "datei": "AVO-GOBAK/64008_AVO-GOBAK_2021-02-25_EB-AVO-GOBAK_2023-09-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/64008"
+        }
+      ]
+    },
+    "110382": {
+      "id": "110382",
+      "sha256": "215a99b7b267b75e3f90126da5d237d830725ba9dd0aed62f59e57d490ca9cd5",
+      "seiten": 95,
+      "art": "Gemeinsame Lesefassung",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "AVO-GOBAK",
+        "EB-AVO-GOBAK"
+      ],
+      "bisher": "110382.pdf",
+      "datei": "AVO-GOBAK/110382_AVO-GOBAK_2025-03-05_EB-AVO-GOBAK_Dokument-2025-02-23.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/110382"
+        }
+      ]
+    },
+    "101996": {
+      "id": "101996",
+      "sha256": "6213960b4cb6913b62cba17510842082f3d65a2289ee789603a2acefa9354397",
+      "seiten": 6,
+      "art": "Erlass",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "SchFRdErl"
+      ],
+      "bisher": "101996.pdf",
+      "datei": "SchFRdErl/101996_SchFRdErl_2015-11-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/101996"
+        }
+      ]
+    },
+    "176979": {
+      "id": "176979",
+      "sha256": "b11d9734e3f1e49ccfdbfe96250a0d0214de5b993b25c694ab451f9f95fa4f90",
+      "seiten": 4,
+      "art": "Scan",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "SchFRdErl"
+      ],
+      "bisher": "176979.pdf",
+      "datei": "SchFRdErl/176979_SchFRdErl_Dokument-2023-01-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/176979"
+        }
+      ]
+    },
+    "226234": {
+      "id": "226234",
+      "sha256": "8aa634bf01e02609953389ec72766dac406e0e1847e72fe753d52c7e4b3f90b8",
+      "seiten": 6,
+      "art": "Schulverwaltungsblatt",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "EB-SchPflRdErl"
+      ],
+      "bisher": "226234.pdf",
+      "datei": "EB-SchPflRdErl/226234_EB-SchPflRdErl_2026-01-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/226234"
+        }
+      ]
+    },
+    "91534": {
+      "id": "91534",
+      "sha256": "0e0ab0ab3e4fe0070fa0656455eaff1eeb5915c366f5afb31daba45f1811ed9a",
+      "seiten": 2,
+      "art": "Erlass",
+      "portalexport_erkennbar": false,
+      "vorschriften": [
+        "WaffVRdErl"
+      ],
+      "bisher": "91534.pdf",
+      "datei": "WaffVRdErl/91534_WaffVRdErl_2022-01-01.pdf",
+      "quellen": [
+        {
+          "herkunft": "mk",
+          "anbieter": "Niedersächsisches Kultusministerium",
+          "abgerufen": "2026-12-28",
+          "url": "https://www.mk.niedersachsen.de/download/91534"
+        },
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/foerderschule-ammerland/files/2025/05/Waffenerlass_Schule.pdf",
+          "art": "Schulabdruck",
+          "datum": "2021-10-27",
+          "hinweis": "Erlass vom 27.10.2021. Nr. 9 nennt den 01.01.2022 als Beginn.",
+          "bytes": 101170
+        }
+      ]
+    },
+    "nibis-NSchG-2020-09-24": {
+      "id": "nibis-NSchG-2020-09-24",
+      "art": "Gesamtausgabe",
+      "sha256": "9c68b46065cdfbf3e99c6354e965f0993939ba3b18663f6f3c9ea39e39fafa54",
+      "seiten": 89,
+      "datei": "NSchG/NiBiS_NSchG_2020-09-24.pdf",
+      "vorschriften": [
+        "NSchG"
+      ],
+      "portalexport_erkennbar": true,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/stsghrver/files/2020/09/NSchG.pdf",
+          "art": "Gesamtausgabe",
+          "datum": "2020-09-24",
+          "hinweis": "Abrufstand 24.09.2020. Als letzte Änderung nennt der Kopf den 17.12.2019.",
+          "bytes": 427143
+        }
+      ]
+    },
+    "nibis-NSchG-2020-12-10": {
+      "id": "nibis-NSchG-2020-12-10",
+      "art": "Lesefassung",
+      "sha256": "0da37131a205339ebfeed306915906d413de05a526dbf3b4623a1fc96eedb39b",
+      "seiten": 143,
+      "datei": "NSchG/NiBiS_NSchG_2020-12-10.pdf",
+      "vorschriften": [
+        "NSchG"
+      ],
+      "portalexport_erkennbar": false,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/stsghrver/files/2021/02/Nds._Schulgesetz_Lesefassung__zuletzt_gendert_durch_Artikel_1_des_Gesetzes_vom_10._Dezember_2020.pdf",
+          "art": "Lesefassung",
+          "datum": "2020-12-10",
+          "hinweis": "Änderung vom 10.12.2020 mit Wirkung vom 01.12.2020 laut Titelblatt.",
+          "bytes": 740770
+        }
+      ]
+    },
+    "nibis-NSchG-2021-12-16": {
+      "id": "nibis-NSchG-2021-12-16",
+      "art": "Lesefassung",
+      "sha256": "0837bf245d49a6a7de94de4a598fae2c3478f0dcb1347169fcd5bd46c68e8fca",
+      "seiten": 145,
+      "datei": "NSchG/NiBiS_NSchG_2021-12-16.pdf",
+      "vorschriften": [
+        "NSchG"
+      ],
+      "portalexport_erkennbar": false,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/stsghrver/files/2022/01/Nds._Schulgesetz_Lesefassung__zuletzt_gendert_durch_Artikel_12_des_Gesetzes_vom_16._Dezember_2021.pdf",
+          "art": "Lesefassung",
+          "datum": "2021-12-16",
+          "hinweis": "Änderung vom 16.12.2021, Inkrafttreten laut Titelblatt am 01.01.2022.",
+          "bytes": 735984
+        }
+      ]
+    },
+    "nibis-NSchG-2023-05-03": {
+      "id": "nibis-NSchG-2023-05-03",
+      "art": "Lesefassung",
+      "sha256": "341e8e7f4c62a220a1db61f713e204b27a8f0bb9c9399f73dd68f086fe9951f3",
+      "seiten": 145,
+      "datei": "NSchG/NiBiS_NSchG_2023-05-03.pdf",
+      "vorschriften": [
+        "NSchG"
+      ],
+      "portalexport_erkennbar": false,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/stsghrver/files/2023/08/Nds._Schulgesetz_zuletzt_gendert_durch_Artikel_8_des_Gesetzes_vom_3._Mai_2023.pdf",
+          "art": "Lesefassung",
+          "datum": "2023-05-03",
+          "hinweis": "Änderung vom 03.05.2023, Inkrafttreten laut Titelblatt am 01.08.2023.",
+          "bytes": 735522
+        }
+      ]
+    },
+    "nibis-SchFRdErl-2023-01-01": {
+      "id": "nibis-SchFRdErl-2023-01-01",
+      "art": "Amtsblatt",
+      "sha256": "2369cd5eaa51aaa9b7813212a78bec70c5707d3473dfca9d08f0e581c8e93173",
+      "seiten": 4,
+      "datei": "SchFRdErl/NiBiS_SchFRdErl_2023-01-01.pdf",
+      "vorschriften": [
+        "SchFRdErl"
+      ],
+      "portalexport_erkennbar": false,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/bes/files/2025/08/Schulfahrten.pdf",
+          "art": "Amtsblatt",
+          "datum": "2023-01-01",
+          "hinweis": "Schulfahrten, SVBl. 1/2023, S. 9–12 mit Anlage. Zweispaltige Erstveröffentlichung ohne spätere Änderungen.",
+          "bytes": 77579
+        }
+      ]
+    },
+    "nibis-WaffVRdErl-2019-07-26": {
+      "id": "nibis-WaffVRdErl-2019-07-26",
+      "art": "Schulabdruck",
+      "sha256": "84461f08baa39dbe267d365ce2344a40139cea7fa0498bacb57143077ff63579",
+      "seiten": 1,
+      "datei": "WaffVRdErl/NiBiS_WaffVRdErl_2019-07-26.pdf",
+      "vorschriften": [
+        "WaffVRdErl"
+      ],
+      "portalexport_erkennbar": false,
+      "quellen": [
+        {
+          "herkunft": "nibis",
+          "anbieter": "NiBiS",
+          "abgerufen": "2026-12-29",
+          "url": "https://wordpress.nibis.de/rsvechelde/files/2023/02/Verbot-des-Mitbringens-von-Waffen.pdf",
+          "art": "Schulabdruck",
+          "datum": "2019-07-26",
+          "hinweis": "Erlass vom 06.08.2014 mit Änderung vom 26.07.2019. Nr. 9 nennt den 31.12.2021 als Enddatum.",
+          "bytes": 109942
+        }
+      ]
+    }
+  }
+}

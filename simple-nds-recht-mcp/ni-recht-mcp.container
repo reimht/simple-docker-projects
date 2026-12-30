@@ -1,0 +1,30 @@
+# Podman-Quadlet: systemd startet den Container, auch nach einem Neustart.
+# Ablage ohne root: ~/.config/containers/systemd/   mit root: /etc/containers/systemd/
+[Unit]
+Description=Schulrecht zum Stichtag (MCP-Server)
+
+[Container]
+Image=localhost/ni-recht-mcp:latest
+ContainerName=ni-recht-mcp
+# Enthält TOKEN=... (lokale Konfiguration)
+EnvironmentFile=@PROJEKT@/data/config/.env
+UserNS=keep-id:uid=1000,gid=1000
+Network=slirp4netns
+# Nur lokal, nach außen geht es über den Proxy mit HTTPS
+PublishPort=127.0.0.1:8000:8000
+Environment=NI_RECHT_SAMMLUNG=/daten/lesefassungen
+Volume=@PROJEKT@/data/lesefassungen:/daten/lesefassungen
+Volume=@ARCHIV@:/daten/recht
+ReadOnly=true
+DropCapability=all
+NoNewPrivileges=true
+PodmanArgs=--memory=512m
+HealthCmd=python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/gesund', timeout=4)"
+HealthInterval=60s
+HealthTimeout=5s
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

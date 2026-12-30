@@ -1,0 +1,4 @@
+# Rootless Podman: map the invoking host user to the same UID/GID in the container.
+services:
+  opencode:
+    userns_mode: keep-id

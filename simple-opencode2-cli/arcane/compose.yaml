@@ -1,0 +1,21 @@
+services:
+  opencode:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER to the lowercase repository owner}/simple-opencode2-cli:latest
+    user: "${PUID:-1000}:${PGID:-1000}"
+    init: true
+    stdin_open: true
+    tty: true
+    working_dir: /projects
+    environment:
+      HOME: /home/opencode
+    volumes:
+      - type: bind
+        source: ${PROJECTS_PATH:?Set PROJECTS_PATH to an existing absolute directory}
+        target: /projects
+      - type: bind
+        source: ${OPENCODE_HOME_PATH:?Set OPENCODE_HOME_PATH to an existing absolute directory}
+        target: /home/opencode
+      - type: bind
+        source: ${SSH_PATH:?Set SSH_PATH to an existing absolute directory}
+        target: /home/opencode/.ssh
+    restart: unless-stopped

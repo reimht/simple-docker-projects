@@ -1,0 +1,24 @@
+[Unit]
+Description=OpenCode CLI – interaktive Arbeitsumgebung
+
+[Container]
+Image=localhost/simple-opencode2-cli:latest
+Pull=never
+ContainerName=simple-opencode2-cli
+UserNS=keep-id:uid=1000,gid=1000
+User=1000:1000
+EnvironmentFile=@ENV@
+Environment=HOME=/home/opencode
+Volume=@PROJECTS_PATH@:/projects
+Volume=@OPENCODE_HOME_PATH@:/home/opencode
+WorkingDir=/projects
+DropCapability=all
+NoNewPrivileges=true
+Exec=/bin/sh -c "trap 'exit 0' TERM INT; sleep infinity & wait"
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

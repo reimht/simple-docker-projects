@@ -1,0 +1,7 @@
+/lokal/
+# Originale und Textauszüge bleiben lokal.
+*.pdf
+*.txt
+/html/*/*.html
+/html/*/*.json
+/html/index.html

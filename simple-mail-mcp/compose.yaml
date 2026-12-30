@@ -1,5 +1,6 @@
 services:
   smtp-mcp:
+    image: ${SMTP_TEST_IMAGE:-simple-mail-mcp:latest}
     build:
       context: ./image
       dockerfile: Dockerfile
@@ -12,7 +13,7 @@ services:
     volumes:
       - ./tests/fixtures/public:/test-ca:ro
   smtp-test:
-    image: python:3.13-alpine
+    image: docker.io/library/python:3.13-alpine
     profiles: [test]
     command: ["python", "/test/smtp_server.py"]
     volumes:

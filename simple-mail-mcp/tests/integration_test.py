@@ -8,6 +8,8 @@ import urllib.request
 from email import policy
 from email.parser import BytesParser
 
+ENGINE = os.environ.get('CONTAINER_ENGINE', 'podman')
+
 PORT = int(os.environ.get('MCP_PORT', '8000'))
 URL = f'http://127.0.0.1:{PORT}/mcp'
 TOKEN = 'fictional-test-value'
@@ -53,7 +55,7 @@ class Integration(unittest.TestCase):
         message = self.message(cc=['copy@example.test'], bcc=['hidden@example.test'], htmlBody='<p>html</p>', attachments=[{'filename':'test.txt','content':base64.b64encode(b'hello').decode(), 'mimeType':'text/plain'}, {'filename':'data.bin','content':base64.b64encode(b'\x00\x01').decode(), 'inline':True}])
         result = send(message)
         self.assertFalse(result['isError'])
-        raw = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
+        raw = subprocess.check_output([ENGINE,'compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
         mail = BytesParser(policy=policy.default).parsebytes(raw)
         self.assertIsNone(mail['Bcc'])
         self.assertEqual(mail.get_body(preferencelist=('plain',)).get_content().strip(), 'fixture-body')
@@ -69,7 +71,7 @@ class Integration(unittest.TestCase):
             with self.subTest(content=content):
                 message = {'to':['test@example.invalid'], 'subject':'fixture-subject', **content}
                 self.assertFalse(send(message)['isError'])
-                raw = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
+                raw = subprocess.check_output([ENGINE,'compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
                 mail = BytesParser(policy=policy.default).parsebytes(raw)
                 kind = 'plain' if 'body' in content else 'html'
                 self.assertEqual(mail.get_body(preferencelist=(kind,)).get_content().strip(), next(iter(content.values())))
@@ -81,7 +83,7 @@ class Integration(unittest.TestCase):
                 if name is not None:
                     message['fromName'] = name
                 self.assertFalse(send(message)['isError'])
-                raw = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
+                raw = subprocess.check_output([ENGINE,'compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'])
                 mail = BytesParser(policy=policy.default).parsebytes(raw)
                 self.assertEqual(mail['From'].addresses[0].display_name, expected)
                 self.assertEqual(mail['From'].addresses[0].addr_spec, 'sender@example.invalid')

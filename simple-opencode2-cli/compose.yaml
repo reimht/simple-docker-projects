@@ -1,0 +1,24 @@
+x-podman:
+  in_pod: false
+
+services:
+  opencode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: simple-opencode2-cli:local
+    userns_mode: keep-id:uid=1000,gid=1000
+    stdin_open: true
+    tty: true
+    working_dir: /projects
+    environment:
+      HOME: /home/opencode
+      QWEN_API_KEY: ${QWEN_API_KEY:?QWEN_API_KEY in .env setzen}
+    volumes:
+      - type: bind
+        source: ${PROJECTS_PATH:?Set PROJECTS_PATH to an existing absolute host directory}
+        target: /projects
+      - type: bind
+        source: ${OPENCODE_HOME_PATH:?Set OPENCODE_HOME_PATH to an existing absolute host directory}
+        target: /home/opencode
+    restart: unless-stopped

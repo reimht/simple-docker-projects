@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build and test the image
         working-directory: simple-mail-mcp
+        env:
+          CONTAINER_ENGINE: docker
         run: ./build-test.sh
       - name: Log in to GHCR
         env:

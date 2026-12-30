@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Lokale Prüfung des Git-Index, der Arbeitskopie oder ausgehender Commits."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+LISTE = ".github-ausschluss.txt"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], stdin=subprocess.DEVNULL)
+
+
+def begriffe():
+    pfad = Path(LISTE)
+    if git("ls-files", "-z", "--", LISTE):
+        sys.exit("Abbruch. Die private Liste ist im Git-Index!")
+    if not git("check-ignore", "--no-index", "--", LISTE):
+        sys.exit("Abbruch. Git ignoriert die private Liste nicht.")
+    if pfad.is_symlink():
+        sys.exit("Abbruch. Die private Liste darf kein symbolischer Link sein.")
+    try:
+        zeilen = pfad.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        zeilen = []
+    muster = {s.casefold() for z in zeilen if (s := z.strip()) and not s.startswith("#")}
+    if not muster:
+        print(f"WARNUNG! {LISTE} fehlt oder ist leer. Keine private Begriffssuche möglich.",
+              file=sys.stderr, flush=True)
+        try:
+            with open("/dev/tty", "r", encoding="utf-8") as terminal:
+                print("Wirklich ohne Liste fortfahren? Zum Bestätigen WEITER eingeben: ",
+                      end="", file=sys.stderr, flush=True)
+                if terminal.readline().strip() == "WEITER":
+                    return set()
+        except OSError:
+            pass
+        sys.exit("Abbruch. Manuelle Bestätigung fehlt.")
+    return muster
+
+
+def main():
+    os.chdir(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
+    vorschau = sys.argv[1:] == ["--vorschau"]
+    push = len(sys.argv) == 3
+    if not (vorschau or push or len(sys.argv) == 1):
+        sys.exit("Aufruf: python3 .githooks/pre-push [--vorschau]")
+    updates = []
+    if push:
+        for line in sys.stdin.buffer:
+            ref, neu, ziel, alt = line.split()
+            if neu.strip(b"0"):
+                updates.append((ref, neu, ziel, alt))
+        if not updates:
+            return
+    muster = begriffe()
+    gesehen = set()
+    commits = set()
+    funde = 0
+
+    def pruefe(text, ort, *, pfad=False):
+        nonlocal funde
+        klein = text.casefold()
+        if (pfad and LISTE in klein) or any(w in klein for w in muster):
+            funde += 1
+            if funde <= 15:
+                print("Treffer –", ort, file=sys.stderr)
+
+    def datei(name, oid, stand):
+        pfad = os.fsdecode(name)
+        pruefe(pfad, f"Pfad in {stand} (Dateiname ausgeblendet)", pfad=True)
+        if oid is not None:
+            if oid in gesehen:
+                return
+            gesehen.add(oid)
+            daten = git("cat-file", "blob", oid)
+        else:
+            p = Path(pfad)
+            if p.is_symlink():
+                daten = os.fsencode(os.readlink(p))
+            elif p.is_file():
+                daten = p.read_bytes()
+            else:
+                sys.exit("Vorschau unvollständig. Fehlende Dateien oder Unterprojekte prüfen.")
+        label = "<privater Dateiname>" if any(w in pfad.casefold() for w in muster) else ascii(pfad)
+        pruefe(daten.decode("utf-8", "replace"), f"{stand} in {label}")
+
+    if push:
+        for ref, neu, ziel, alt in updates:
+            pruefe(os.fsdecode(ref + b" " + ziel), "Branch- oder Tagname")
+            tag = neu
+            while git("cat-file", "-t", tag).strip() == b"tag":
+                raw = git("cat-file", "tag", tag)
+                pruefe(raw.decode("utf-8", "replace"), "Tag")
+                tag = raw.splitlines()[0].split()[1]
+            if git("cat-file", "-t", tag).strip() != b"commit":
+                sys.exit("Abbruch. Ziel ist kein Commit.")
+            bereich = neu if not alt.strip(b"0") else alt + b".." + neu
+            for oid in git("rev-list", bereich).splitlines():
+                if oid in commits:
+                    continue
+                commits.add(oid)
+                stand = oid[:10].decode()
+                pruefe(git("cat-file", "commit", oid).decode("utf-8", "replace"), "Commit " + stand)
+                for eintrag in git("ls-tree", "-rz", oid).split(b"\0")[:-1]:
+                    meta, name = eintrag.split(b"\t", 1)
+                    _, typ, blob = meta.split()
+                    if typ != b"blob":
+                        sys.exit("Abbruch. Untermodul separat prüfen.")
+                    datei(name, blob, stand)
+    elif vorschau:
+        for name in git("ls-files", "-co", "--exclude-standard", "-z").split(b"\0")[:-1]:
+            datei(name, None, "Arbeitskopie")
+    else:
+        for eintrag in git("ls-files", "--stage", "-z").split(b"\0")[:-1]:
+            meta, name = eintrag.split(b"\t", 1)
+            modus, oid, stufe = meta.split()
+            if stufe != b"0" or modus == b"160000":
+                sys.exit("Abbruch. Konflikt oder Untermodul im Index.")
+            datei(name, oid, "Index")
+    if funde:
+        sys.exit(f"Abbruch. {funde} Treffer. Inhalte und Historie vor dem Push prüfen.")
+    print("Upload-Prüfung abgeschlossen." if muster else "WARNUNG! Ohne Begriffsliste bestätigt.",
+          file=sys.stderr)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, UnicodeError, subprocess.CalledProcessError, ValueError):
+        sys.exit("Abbruch. Git-Daten, Dateirechte und UTF-8 der Suchliste prüfen.")

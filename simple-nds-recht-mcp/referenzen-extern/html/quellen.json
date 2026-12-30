@@ -1,0 +1,188 @@
+[
+  {
+    "kuerzel": "NSchG",
+    "dokumentdatum": "2025-06-25",
+    "vergleichstag": "2025-09-01",
+    "hinweis": "",
+    "original": "2241001_nschg.htm",
+    "original_sha256": "eea3d110a9fac96efae6a40b658304b05a67b6601de4fc3c9665c945766c7dc8"
+  },
+  {
+    "kuerzel": "BbS-VO",
+    "dokumentdatum": "2025-05-26",
+    "vergleichstag": "2025-06-01",
+    "hinweis": "",
+    "original": "22410_bbsvo.htm",
+    "original_sha256": "fc60ff3a1dccc6b2f9da79c94d654935bbec546258f67102a5491fa165a94d5f"
+  },
+  {
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2019-01-25",
+    "vergleichstag": "2019-08-01",
+    "hinweis": "Bis 31.07.2022 laut Kopf. Beginn der Änderung gesondert prüfen.",
+    "original": "22410_eb-bbs-alt.htm",
+    "original_sha256": "08482a68ffcb9cd7ac3c933eadeb79c0b2b424c34ef937f59eeda19ef5a588ea"
+  },
+  {
+    "kuerzel": "EB-BbS",
+    "dokumentdatum": "2022-08-01",
+    "vergleichstag": "2022-08-01",
+    "hinweis": "Änderung vom 27.05.2025 im Kopf nicht genannt. Vergleich vor der rückwirkenden Änderung.",
+    "original": "22410_eb-bbs.htm",
+    "original_sha256": "9088b97a6adb19721cc52d300a73f05e8636233084c3271dd407bebc283a919b"
+  },
+  {
+    "kuerzel": "EB-SchPflRdErl",
+    "dokumentdatum": "2025-12-08",
+    "vergleichstag": "2026-01-01",
+    "hinweis": "",
+    "original": "22410_21-83100.htm",
+    "original_sha256": "be6e613af168412c25498f5f263fe83d8710ba4c1140869709b6f7ba406edbc6"
+  },
+  {
+    "kuerzel": "BbSFStRdErl",
+    "dokumentdatum": "2024-11-01",
+    "vergleichstag": "2024-11-01",
+    "hinweis": "",
+    "original": "22410_funktionsstellen-bbs.htm",
+    "original_sha256": "4ad97113dcb53e2fda59af8e08c00d3406d8ff10dd744872c1891b875d3fedd4"
+  },
+  {
+    "kuerzel": "BbSZVRdErl",
+    "dokumentdatum": "2022-05-23",
+    "vergleichstag": "2022-08-01",
+    "hinweis": "",
+    "original": "22410_42-81825.htm",
+    "original_sha256": "4761b44e74d9f59b685ce68fa7ee4789c9342ee23b6b1a9ca1275926441a7a38"
+  },
+  {
+    "kuerzel": "KAM-BBSRdErl",
+    "dokumentdatum": "2022-02-16",
+    "vergleichstag": "2022-08-01",
+    "hinweis": "",
+    "original": "22410_42-81821.htm",
+    "original_sha256": "4c63686a6cacd530344164dfcec54b05247eb5f3d8ed6e53e7bf6e44c2d16bed"
+  },
+  {
+    "kuerzel": "BB-GVO",
+    "dokumentdatum": "2017-01-13",
+    "vergleichstag": "2017-08-01",
+    "hinweis": "Änderung vom 13.01.2017 im Kopf. Abweichenden Stand im Archiv prüfen.",
+    "original": "22410_bb-gvo.htm",
+    "original_sha256": "c644dd2e3a8e2f804ffb73895f82a4940db67cb0383efab983412e9b92c66bdf"
+  },
+  {
+    "kuerzel": "VerKultRdErl",
+    "dokumentdatum": "2010-04-29",
+    "vergleichstag": "2015-08-01",
+    "hinweis": "Ältere Änderung, als Vergleich für 2015. Einzelne Vereinbarungen und Anlagen prüfen.",
+    "original": "2241001_8250002.htm",
+    "original_sha256": "db828112409d373d522b08b0d5f22418271eb72ee8c0e6138eccf295f5b124f3"
+  },
+  {
+    "kuerzel": "VO-GO",
+    "dokumentdatum": "2022-01-25",
+    "vergleichstag": "2022-08-01",
+    "hinweis": "",
+    "original": "22410_vo-go.htm",
+    "original_sha256": "49527493f3fd328e895dba2995e9984aa2554a1ec4f96f95e37fd315b2546603"
+  },
+  {
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2016-08-12",
+    "vergleichstag": "2017-08-01",
+    "hinweis": "Übergangsregelungen. Laut Kopf teilweise bis 2020/21. Keine pauschale Zuordnung.",
+    "original": "22410_avogobak_2018.htm",
+    "original_sha256": "7a838d999a349a6f79146a8c3b1efae4eb26e2e4389df8d97e4a217d59d56351"
+  },
+  {
+    "kuerzel": "AVO-GOBAK",
+    "dokumentdatum": "2025-03-03",
+    "vergleichstag": "2025-03-05",
+    "hinweis": "",
+    "original": "22410_avogobak.htm",
+    "original_sha256": "408db65847c24bbd81cba63292904b953e64183c9f2ee9519a27c70138ceaaf8"
+  },
+  {
+    "kuerzel": "SchFRdErl",
+    "dokumentdatum": "2024-04-01",
+    "vergleichstag": "2024-08-01",
+    "hinweis": "Änderung vom 01.04.2024 laut Kopf. Inkrafttreten prüfen.",
+    "original": "22410_21-82021.htm",
+    "original_sha256": "1810c19d2d10ca239a6ae08eae715ace8ed0a150ce09fd73bb44e007eb0499da"
+  },
+  {
+    "kuerzel": "WaffVRdErl",
+    "dokumentdatum": "2021-10-27",
+    "vergleichstag": "2022-01-01",
+    "hinweis": "",
+    "original": "22410_36-3-81704-03.htm",
+    "original_sha256": "e529cff8e0226841fa5d58a26184fddb35d01740321b0fc4a95f217526966cd0"
+  },
+  {
+    "kuerzel": "SchrARdErl",
+    "dokumentdatum": "2020-05-29",
+    "vergleichstag": "2020-08-01",
+    "hinweis": "Rückwirkend ab 01.01.2020. Vor der Änderung Ende 2025 vergleichen.",
+    "original": "22560_15-05410-1-2.htm",
+    "original_sha256": "a72d45b6b8932bb6e59d94049b58f559dfcfb9a142d5218d850e374117c21a09"
+  },
+  {
+    "kuerzel": "NBG",
+    "dokumentdatum": "2024-11-06",
+    "vergleichstag": "2025-02-01",
+    "hinweis": "§ 131 ist im Text enthalten. Der Hinweis zur Streichung betrifft die Inhaltsübersicht. Übergangsregelung gesondert prüfen.",
+    "original": "20411_nbg.htm",
+    "original_sha256": "4a90670fbb2a4c8bf264cb396d0c7225c85bd742cd76636088e8cc16e846a276"
+  },
+  {
+    "kuerzel": "NDSG",
+    "dokumentdatum": "2024-02-08",
+    "vergleichstag": "2024-08-01",
+    "hinweis": "",
+    "original": "20600_ndsg.htm",
+    "original_sha256": "457f906fcfd676a19abcba50ffdebd801f2f3dfbf4d6980ec8ddbbea071d3289"
+  },
+  {
+    "kuerzel": "Nds. ArbZVO-Schule",
+    "dokumentdatum": "2017-07-06",
+    "vergleichstag": "2017-08-01",
+    "hinweis": "",
+    "original": "20411_ndsarbzvo-schule.htm",
+    "original_sha256": "05e2567e7555c86cf92340d9bbb53402b146badad289b1050949970b33972c08"
+  },
+  {
+    "kuerzel": "NPersVG",
+    "dokumentdatum": "2023-06-21",
+    "vergleichstag": "2023-07-01",
+    "hinweis": "",
+    "original": "2047002_npersvg.htm",
+    "original_sha256": "b0aaf2bbc088497236438b6c989a8fd64473e235c34e7349855bfeacec7381a1"
+  },
+  {
+    "kuerzel": "NVwVfG",
+    "dokumentdatum": "2009-09-24",
+    "vergleichstag": "2015-08-01",
+    "hinweis": "Fassung vor der Änderung 2022. Vergleich für 2015.",
+    "original": "2021002_nvwvfg.htm",
+    "original_sha256": "6f719f8fc6331a6c84624cb7616e30f82c9eb844dd18c815dab3411e955a3303"
+  },
+  {
+    "kuerzel": "EB-VO-GO",
+    "dokumentdatum": "2025-02-23",
+    "vergleichstag": "2025-03-15",
+    "hinweis": "Anlagen 3 bis 5 aus separater PDF. Stand der Muster einzeln prüfen.",
+    "original": "22410_eb-vo-go.htm",
+    "original_sha256": "18a4611c49984597b68f38e7c97acdfa0eb0b1886078f219fddeb59822f1075a",
+    "anlage": "22410_EB-VO-GO-Anl3a.pdf",
+    "pdf_sha256": "862470994d0788f28a0ac16d713f741a17fada7114d5a162f2b3bf39f2d0c1f9"
+  },
+  {
+    "kuerzel": "EB-AVO-GOBAK",
+    "dokumentdatum": "2025-02-23",
+    "vergleichstag": "2025-03-15",
+    "hinweis": "Datumsangabe in der gemeinsamen Lesefassung des Landes widersprüchlich.",
+    "original": "22410_33,83213.htm",
+    "original_sha256": "91b8d469f4b6ba004e8b200736d204f51d52d4e2da6b6aa17dcde42cdf953c34"
+  }
+]

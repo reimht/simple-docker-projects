@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!entrypoint.sh
+!pybadge/
+!pybadge/example/
+!pybadge/example/*.py
+!pybadge/pybadge-photo
+!pybadge/README.md

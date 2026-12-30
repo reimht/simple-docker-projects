@@ -1,0 +1,7 @@
+# Optional: mount an already mounted CIRCUITPY drive from the Docker host.
+services:
+  opencode:
+    volumes:
+      - type: bind
+        source: ${CIRCUITPY_PATH:?Set CIRCUITPY_PATH to the mounted CIRCUITPY drive}
+        target: /pybadge/CIRCUITPY

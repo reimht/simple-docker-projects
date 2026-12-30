@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+ENGINE = os.environ.get('CONTAINER_ENGINE', 'podman')
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = os.environ.get('COMPOSE_PROJECT_NAME', 'simple-mail-mcp')
 IMAGE = os.environ.get('SMTP_TEST_IMAGE', 'simple-mail-mcp-smtp-mcp')
@@ -23,11 +25,19 @@ TOKEN = 'fictional-test-value'
 
 
 def docker(*args):
-    return subprocess.check_output(['docker', *args], cwd=ROOT, text=True, stderr=subprocess.PIPE).strip()
+    return subprocess.check_output([ENGINE, *args], cwd=ROOT, text=True, stderr=subprocess.PIPE).strip()
+
+
+def service_id(service):
+    ids = docker('ps', '-q', '--filter', f'label=com.docker.compose.project={PROJECT}',
+                 '--filter', f'label=com.docker.compose.service={service}').splitlines()
+    if len(ids) != 1:
+        raise RuntimeError(f'Expected one running {service} test container')
+    return ids[0]
 
 
 @contextlib.contextmanager
-def app(**config):
+def app(*, with_id=False, **config):
     args = ['run', '-d', '--rm', '--network', f'{PROJECT}_default', '--env-file', str(ROOT / '.env.test'), '-p', '127.0.0.1::8000', '-v', f'{ROOT}/tests/fixtures/public/smtp-cert.pem:/test-ca/smtp-cert.pem:ro']
     for key, value in config.items():
         args.extend(['-e', f'{key}={value}'])
@@ -42,9 +52,9 @@ def app(**config):
                 time.sleep(.1)
         else:
             raise RuntimeError('Test container did not start')
-        yield port
+        yield (port, ident) if with_id else port
     finally:
-        subprocess.run(['docker', 'stop', '-t', '1', ident], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        subprocess.run([ENGINE, 'stop', '-t', '1', ident], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
 def rpc(port, method, params, headers=None):
@@ -62,7 +72,7 @@ def send(port, **overrides):
 
 
 def connections(port):
-    result = subprocess.run(['docker','compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat',f'/messages/connections-{port}'], cwd=ROOT, text=True, capture_output=True)
+    result = subprocess.run([ENGINE,'compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat',f'/messages/connections-{port}'], cwd=ROOT, text=True, capture_output=True)
     return len(result.stdout.splitlines())
 
 
@@ -72,12 +82,11 @@ class Extended(unittest.TestCase):
         for smtp_port, expected in cases:
             with self.subTest(smtp_port=smtp_port):
                 before = connections(smtp_port)
-                with app(SMTP_PORT=smtp_port, SMTP_TIMEOUT=2) as port:
+                with app(with_id=True, SMTP_PORT=smtp_port, SMTP_TIMEOUT=2) as (port, ident):
                     message = {'cc':['reject@example.test']} if smtp_port == 2528 else {}
                     result = send(port, **message)
                     if smtp_port in (2527, 2528, 2531):
-                        ident = docker('ps', '-q', '--filter', f'publish={port}')
-                        logs = subprocess.check_output(['docker','logs',ident], stderr=subprocess.STDOUT, text=True)
+                        logs = subprocess.check_output([ENGINE,'logs',ident], stderr=subprocess.STDOUT, text=True)
                         status = '535' if smtp_port == 2527 else '550'
                         self.assertIn('smtp_status='+status, logs)
                         self.assertNotIn('Authentication failed', logs)
@@ -88,7 +97,7 @@ class Extended(unittest.TestCase):
                 self.assertEqual(connections(smtp_port) - before, 1)
 
     def test_tls_validation_and_ssl(self):
-        smtp_container = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','ps','-q','smtp-test'], cwd=ROOT, text=True).strip()
+        smtp_container = service_id('smtp-test')
         smtp_ip = docker('inspect', '-f', '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}', smtp_container)
         for config in ({'SMTP_CA_FILE':''}, {'SMTP_HOST':smtp_ip}):
             with self.subTest(config=config), app(**config) as port:
@@ -134,14 +143,14 @@ class Extended(unittest.TestCase):
             conn.close()
 
     def test_empty_token_blocks_start(self):
-        result = subprocess.run(['docker','run','--rm','--env-file',str(ROOT / '.env.test'),'-e','MCP_AUTH_TOKEN=',IMAGE], cwd=ROOT, capture_output=True, timeout=15)
+        result = subprocess.run([ENGINE,'run','--rm','--env-file',str(ROOT / '.env.test'),'-e','MCP_AUTH_TOKEN=',IMAGE], cwd=ROOT, capture_output=True, timeout=15)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(b'INVALID_CONFIG', result.stderr)
 
     def test_no_message_content_in_server_logs(self):
         result = send(MCP_PORT, subject='private-subject-831', body='private-body-831', attachments=[{'filename':'fixture.txt','content':'c2VjcmV0LWF0dGFjaG1lbnQtODMx'}])
         self.assertFalse(result['isError'])
-        logs = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','logs','--no-color','smtp-mcp'], cwd=ROOT)
+        logs = subprocess.check_output([ENGINE, 'logs', service_id('smtp-mcp')], cwd=ROOT, stderr=subprocess.STDOUT)
         for secret in (b'private-subject-831', b'private-body-831', b'c2VjcmV0LWF0dGFjaG1lbnQtODMx', TOKEN.encode()):
             self.assertNotIn(secret, logs)
 
@@ -186,7 +195,7 @@ class Extended(unittest.TestCase):
                 subprocess.run(['python3',script,'--to','test@example.invalid','--subject','test','--body','test','--attach',str(one),'--attach',str(two),'--mime-type','application/custom'], env=env, check=True, stdout=subprocess.DEVNULL)
                 from email import policy
                 from email.parser import BytesParser
-                raw = subprocess.check_output(['docker','compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'], cwd=ROOT)
+                raw = subprocess.check_output([ENGINE,'compose','--env-file','.env.test','--profile','test','exec','-T','smtp-test','cat','/messages/latest.eml'], cwd=ROOT)
                 mail = BytesParser(policy=policy.default).parsebytes(raw)
                 parts = {p.get_filename(): p for p in mail.walk() if p.get_filename()}
                 self.assertEqual(parts['one.txt'].get_payload(decode=True), b'one')

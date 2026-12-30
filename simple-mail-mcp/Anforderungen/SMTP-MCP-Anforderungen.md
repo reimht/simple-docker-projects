@@ -41,7 +41,7 @@ Beispiel für einen Toolaufruf (Argumente):
 
 ```json
 {
-  "to": ["ich@meinedomain.de"],
+  "to": ["ich@example.org"],
   "cc": [],
   "bcc": [],
   "subject": "Bericht",
@@ -240,7 +240,7 @@ MAIL_FROM=ki@example.com
 MAIL_FROM_NAME=KI-Assistent
 
 # Empfänger-Allowlist
-ALLOWED_TO=ich@example.com,*@meinedomain.de
+ALLOWED_TO=ich@example.com,*@example.org
 
 # MCP-Endpunkt
 MCP_PORT=8000

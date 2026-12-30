@@ -1,0 +1,24 @@
+/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+/referenz-nds-recht/lokal/
+
+# Referenztexte und Fremdmaterial bleiben lokal. Werkzeuge und Quellenlisten bleiben sichtbar.
+/referenz-nds-recht/0_EINSORTIEREN/
+/referenz-nds-recht/html/**/*.html
+/referenz-nds-recht/html/**/anlagen/
+/referenz-nds-recht/html/recht.css
+/referenzen-extern/html/**/*.html
+/referenzen-extern/html/**/anlagen/
+/referenzen-nds/html/*/*.md
+/referenz-git/html/
+/referenz-git/*/*.md
+/referenz-git/verkult-2011.txt
+/referenz-git/nbg-aenderungen.json
+/referenz-git/nschg-2027.json
+/referenz-git/index.md
+/referenz-git/vollstaendigkeit.md
+/referenzen-extern/vergleich.md
+/referenzen-extern/stand.md
