@@ -1,5 +1,7 @@
 # ni-recht-mcp
 
+[Optionale portable Windows-Version mit Tray-Symbol](windows/README.md)
+
 Niedersächsisches Schulrecht zu einem Stichtag, als MCP-Server und als Webseite zum Gegenlesen.
 
 Das Projekt ist unabhängig und kein amtliches Angebot.

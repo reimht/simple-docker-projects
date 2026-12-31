@@ -1,0 +1,44 @@
+name: NDS-Recht Windows x64
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'simple-nds-recht-mcp/windows/**'
+      - 'simple-nds-recht-mcp/*.py'
+      - 'simple-nds-recht-mcp/requirements.txt'
+      - 'simple-nds-recht-mcp/.env.example'
+      - 'simple-nds-recht-mcp/LIESMICH.md'
+      - 'windows/tray_windows.go'
+      - '.github/workflows/nds-recht-windows.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 1 * *'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: simple-nds-recht-mcp
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python windows/build.py
+      - run: python windows/smoke.py
+        timeout-minutes: 2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nds-recht-windows-amd64
+          path: dist/simple-nds-recht-mcp-windows-amd64.zip*
+          if-no-files-found: error
+          retention-days: 14
