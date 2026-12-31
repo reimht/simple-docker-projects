@@ -1,0 +1,15 @@
+services:
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    networks: [proxy]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - ./data:/data:Z
+      - ./config:/config:Z
+networks:
+  proxy:
+    external: true

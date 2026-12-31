@@ -1,5 +1,7 @@
 # simple-mail-sender
 
+[Podman Compose mit Caddy im gemeinsamen Netzwerk](CADDY.md)
+
 [Kurzanleitung für vServer und Claude Web](CLAUDE-WEB.md)
 
 [Architektur, OpenSpec und Prüfprotokoll](docs/README.md)

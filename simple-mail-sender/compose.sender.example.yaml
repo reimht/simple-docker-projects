@@ -1,0 +1,35 @@
+services:
+  simple-mail-sender:
+    image: ghcr.io/${GHCR_OWNER}/simple-mail-sender:latest
+    restart: unless-stopped
+    networks: [proxy]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /run/secrets:rw,mode=0755
+    env_file: [.env]
+    environment:
+      MCP_PORT: "8002"
+      SMTP_PASSWORD_FILE: /run/secrets/sender_password
+      MCP_AUTH_TOKEN_FILE: /run/secrets/sender_token
+    secrets:
+      - source: sender_password
+        uid: "65532"
+        gid: "65532"
+        mode: "0400"
+      - source: sender_token
+        uid: "65532"
+        gid: "65532"
+        mode: "0400"
+secrets:
+  sender_password:
+    external: true
+  sender_token:
+    external: true
+networks:
+  proxy:
+    external: true

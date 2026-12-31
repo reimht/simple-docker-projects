@@ -12,6 +12,19 @@ services:
       SMTP_HOST: "${SMTP_HOST:?SMTP_HOST fehlt}"
       MAIL_FROM: "${MAIL_FROM:?MAIL_FROM fehlt}"
       ALLOWED_TO: "${ALLOWED_TO:?Empfängerliste fehlt}"
+    # Traefik optional (1/2). Auch den Netzwerkblock am Dateiende aktivieren.
+    # networks: [default, proxy]
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.docker.network=proxy"
+    #   - "traefik.http.routers.mail-sender.rule=Host(`mail.example.org`) && Path(`/mcp`)"
+    #   - "traefik.http.routers.mail-sender.entrypoints=websecure"
+    #   - "traefik.http.routers.mail-sender.tls=true"
+    #   - "traefik.http.routers.mail-sender.tls.certresolver=letsencrypt"
+    #   - "traefik.http.routers.mail-sender.middlewares=mail-sender-size"
+    #   - "traefik.http.middlewares.mail-sender-size.buffering.maxRequestBodyBytes=33554432"
+    #   - "traefik.http.routers.mail-sender.service=mail-sender"
+    #   - "traefik.http.services.mail-sender.loadbalancer.server.port=${MCP_PORT:-8002}"
     ports:
       - "127.0.0.1:${MCP_PORT:-8002}:${MCP_PORT:-8002}"
     read_only: true
@@ -25,3 +38,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+
+# Traefik optional (2/2). Das externe Netzwerk muss bereits existieren.
+# networks:
+#   proxy:
+#     external: true

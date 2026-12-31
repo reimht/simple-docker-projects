@@ -1,0 +1,12 @@
+# Caddy im gemeinsamen Podman-Netz proxy. Domain anpassen.
+mail.example.org {
+    handle /mcp {
+        request_body {
+            max_size 32MiB
+        }
+        reverse_proxy simple-mail-sender:8002
+    }
+    handle {
+        respond 404
+    }
+}
