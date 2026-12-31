@@ -1,0 +1,77 @@
+name: Build and publish simple-mail-receiver
+
+on:
+  push:
+    paths:
+      - 'simple-mail-receiver/**'
+      - 'simple-mail-sender/image/**'
+      - '.github/workflows/simple-mail-receiver.yml'
+  schedule:
+    - cron: '5 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: simple-mail-receiver-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and test the image
+        working-directory: simple-mail-receiver
+        env:
+          CONTAINER_ENGINE: docker
+        run: ./build-test.sh
+      - name: Scan tested receiver before publication
+        run: |
+          set -eu
+          docker save -o "$RUNNER_TEMP/receiver.tar" localhost/simple-mail-receiver:latest
+          docker run --rm -v "$RUNNER_TEMP/receiver.tar:/scan.tar:ro" \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --input /scan.tar --scanners vuln,secret \
+            --severity HIGH,CRITICAL --exit-code 1 --no-progress
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+      - name: Tag tested image
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -eu
+          image="ghcr.io/${OWNER,,}/simple-mail-receiver"
+          version="$image:sha-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker tag localhost/simple-mail-receiver:latest "$version"
+          docker tag localhost/simple-mail-receiver:latest "$image:latest"
+          echo "VERSION_IMAGE=$version" >> "$GITHUB_ENV"
+          echo "LATEST_IMAGE=$image:latest" >> "$GITHUB_ENV"
+      - name: Publish tested image to GHCR
+        shell: bash
+        run: |
+          set -euo pipefail
+          for image in "$VERSION_IMAGE" "$LATEST_IMAGE"; do
+            for attempt in 1 2 3; do
+              if docker push "$image" 2>&1 | tee "$RUNNER_TEMP/push.log"; then
+                break
+              fi
+              if grep -Eqi 'denied|unauthorized|forbidden' "$RUNNER_TEMP/push.log"; then
+                echo "::error::GHCR denied access to $image. Check package access for this repository."
+                exit 1
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::GHCR push failed for $image after three attempts."
+                exit 1
+              fi
+              sleep "$((attempt * 10))"
+            done
+          done

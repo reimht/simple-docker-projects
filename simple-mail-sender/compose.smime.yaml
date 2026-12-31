@@ -1,0 +1,4 @@
+services:
+  smtp-mcp:
+    volumes:
+      - ./data:/data:ro

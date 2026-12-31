@@ -1,0 +1,58 @@
+name: Mail Windows x64
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'simple-mail-sender/**'
+      - 'simple-mail-receiver/**'
+      - 'windows/**'
+      - '.github/workflows/mail-windows.yml'
+  schedule:
+    - cron: '35 4 1 * *'
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'mail-v')
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26.x'
+          cache-dependency-path: simple-mail-receiver/image/go.sum
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python windows/build.py sender
+      - run: python windows/build.py receiver
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mail-windows-amd64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mail-windows-amd64
+      - run: sha256sum --check *.sha256
+      - run: gh release upload "$TAG" *.zip *.sha256 --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

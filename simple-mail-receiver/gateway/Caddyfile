@@ -1,0 +1,12 @@
+{
+ admin off
+ auto_https disable_redirects
+}
+{$MCP_DOMAIN} {
+ @internal path /health* /metrics* /debug* /mcp/*
+ respond @internal 404
+ request_body {
+  max_size 128KB
+ }
+ reverse_proxy proxy:8080
+}

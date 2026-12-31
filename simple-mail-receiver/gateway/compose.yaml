@@ -1,0 +1,72 @@
+# Eigenständiger Stack. Keinesfalls mit der lokalen Compose-Vorlage kombinieren.
+services:
+  receiver:
+    image: ${RECEIVER_IMAGE:-localhost/simple-mail-receiver:latest}
+    env_file: ../.env
+    environment:
+      API_PORT: "8003"
+      OUTPUT_MODE: mcp
+      DATA_DIR: /data
+      API_TOKEN: ${RECEIVER_TOKEN:?Internes Token fehlt}
+      API_TOKEN_FILE: ""
+    volumes:
+      - ../data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    networks: [backend]
+    restart: unless-stopped
+  proxy:
+    # babs/mcp-auth-proxy 2.10.0
+    image: ghcr.io/babs/mcp-auth-proxy@sha256:845c8a667b9c2fc4438e6449f5370ca118a474cbd5e240cf5b7a72cf52ab7ac7
+    environment:
+      PROD_MODE: "true"
+      PROXY_BASE_URL: https://${MCP_DOMAIN:?Domain fehlt}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?OIDC fehlt}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?Client fehlt}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?Client Secret fehlt}
+      TOKEN_SIGNING_SECRET: ${TOKEN_SIGNING_SECRET:?Signierschlüssel fehlt}
+      ALLOWED_GROUPS: ${ALLOWED_GROUPS:?Freigegebene Gruppe fehlt}
+      REDIRECT_URIS_ALLOWLIST: ${REDIRECT_URIS_ALLOWLIST:?Callback-Liste fehlt}
+      UPSTREAM_MCP_URL: http://receiver:8003/mcp
+      UPSTREAM_AUTHORIZATION_HEADER: "Bearer ${RECEIVER_TOKEN:?Internes Token fehlt}"
+      REDIS_URL: redis://cache:6379/0
+      REDIS_REQUIRED: "true"
+      RATE_LIMIT_ENABLED: "true"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: [cache, receiver]
+    networks: [edge, backend, replay]
+    restart: unless-stopped
+  cache:
+    image: docker.io/library/redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    volumes: [replay_data:/data]
+    networks: [replay]
+    restart: unless-stopped
+  tls:
+    image: docker.io/library/caddy:2-alpine
+    ports:
+      - "${HTTPS_BIND:-127.0.0.1:8443}:443"
+    environment:
+      MCP_DOMAIN: ${MCP_DOMAIN:?Domain fehlt}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    networks: [edge]
+    restart: unless-stopped
+networks:
+  edge: {}
+  backend: {}
+  replay:
+    internal: true
+volumes:
+  replay_data: {}
+  tls_data: {}
+  tls_config: {}

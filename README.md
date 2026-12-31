@@ -1,5 +1,9 @@
 # Simple Container Projects
 
+[Aufgaben für Versand und Empfang](MAIL-TODO.md)
+
+[Portable Windows-Versionen für Sender und Receiver](windows/README.md)
+
 Eine Sammlung eigener Container-Images für Podman und Docker. Jedes Projekt liegt in einem eigenen Verzeichnis und enthält seine Dokumentation, Konfiguration und Dateien zum Bauen des Images.
 
 ## Projekte
@@ -7,7 +11,8 @@ Eine Sammlung eigener Container-Images für Podman und Docker. Jedes Projekt lie
 | Projekt | Beschreibung |
 | --- | --- |
 | [simple-nds-recht-mcp](simple-nds-recht-mcp/LIESMICH.md) | MCP-Server für niedersächsisches Schulrecht mit lokalen Lesefassungen. |
-| [simple-mail-mcp](simple-mail-mcp/) | MCP-Server zum kontrollierten Versand von E-Mails über SMTP. |
+| [simple-mail-receiver](simple-mail-receiver/) | IMAP-Empfang mit S/MIME, HTTP, MCP und Webhook. |
+| [simple-mail-sender](simple-mail-sender/) | MCP-Server zum kontrollierten Versand von E-Mails über SMTP. |
 | [simple-opencode2-cli](simple-opencode2-cli/) | OpenCode 2 und Entwicklungswerkzeuge für mehrere Projekte. |
 
 ## Öffentlicher Umfang
@@ -24,11 +29,11 @@ Die Voraussetzungen sowie Anleitungen zum Bauen, Konfigurieren, Starten und Test
 
 Lokale Konfigurationen und Zugangsdaten gehören nicht ins Repository. Für den Einstieg dienen die jeweiligen `.env.example`-Dateien; `.env.test` enthält ausschließlich öffentlich unkritische Testwerte.
 
-Die [Arcane-Anleitung](ARCANE.md) zeigt die Einrichtung von [Mail-MCP](simple-mail-mcp/arcane/README.md) und [Schulrechts-MCP](simple-nds-recht-mcp/arcane/README.md) als getrennte Projekte mit eigenen Variablen, Healthchecks und Updates.
+Die [Arcane-Anleitung](ARCANE.md) zeigt die Einrichtung von [Mail-Empfang](simple-mail-receiver/arcane/README.md), [Mail-Versand](simple-mail-sender/arcane/README.md) und [Schulrechts-MCP](simple-nds-recht-mcp/arcane/README.md) als getrennte Projekte mit eigenen Variablen, Healthchecks und Updates.
 
 ## Rootlose Quadlets
 
-[OpenCode](simple-opencode2-cli/README.md#rootloser-betrieb-mit-podman-quadlet) und [Mail-MCP](simple-mail-mcp/README.md#rootloser-betrieb-mit-podman-quadlet) haben eigene Quadlet-Vorlagen. Für [Schulrecht](simple-nds-recht-mcp/LIESMICH.md) gilt die dort beschriebene Installation. Compose bleibt verfügbar. Für dieselbe Instanz nur eine Betriebsart verwenden.
+[OpenCode](simple-opencode2-cli/README.md#rootloser-betrieb-mit-podman-quadlet), [Mail-Empfang](simple-mail-receiver/) und [Mail-Versand](simple-mail-sender/README.md#rootloser-betrieb-mit-podman-quadlet) haben eigene Quadlet-Vorlagen. Für [Schulrecht](simple-nds-recht-mcp/LIESMICH.md) gilt die dort beschriebene Installation. Compose bleibt verfügbar. Für dieselbe Instanz nur eine Betriebsart verwenden.
 
 Der [Installer](quadlet.py) für OpenCode und Mail benötigt Python ab 3.8, rootloses Podman mit Quadlet und eine systemd-Benutzersitzung. Er liest die jeweilige Projektdatei `.env` als einfache Zeilen `NAME=WERT` ohne Shell-Auswertung oder Anführungszeichen. Die generierte Datei enthält den Pfad zur privaten Konfiguration. Podman übergibt deren Variablen beim Start an den Container. Dort nur die für das jeweilige Projekt benötigten Werte speichern.
 
@@ -39,7 +44,7 @@ Die Dienste starten über `WantedBy=default.target` mit dem Benutzermanager. Fü
 Beispiel für Protokolle, Stoppen und Entfernen eines Dienstes
 
 ```sh
-dienst=simple-opencode2-cli   # oder simple-mail-mcp
+dienst=simple-opencode2-cli   # oder simple-mail-sender oder simple-mail-receiver
 journalctl --user -u "$dienst" -n 50
 systemctl --user stop "$dienst"
 # Nur zur Deinstallation

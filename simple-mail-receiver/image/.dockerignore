@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!*.go
+!go.mod
+!go.sum
+!skill.md

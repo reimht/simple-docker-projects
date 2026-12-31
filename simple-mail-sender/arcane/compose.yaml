@@ -1,0 +1,27 @@
+services:
+  smtp-mcp:
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    image: "ghcr.io/${GHCR_OWNER:?GHCR_OWNER fehlt}/simple-mail-sender:${IMAGE_TAG:-latest}"
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MCP_PORT: "${MCP_PORT:-8002}"
+      SMTP_HOST: "${SMTP_HOST:?SMTP_HOST fehlt}"
+      MAIL_FROM: "${MAIL_FROM:?MAIL_FROM fehlt}"
+      ALLOWED_TO: "${ALLOWED_TO:?Empfängerliste fehlt}"
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8002}:${MCP_PORT:-8002}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:${MCP_PORT:-8002}/skill.md"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,3 @@
+services:
+  smtp-mcp:
+    userns_mode: keep-id:uid=65532,gid=65532

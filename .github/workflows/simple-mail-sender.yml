@@ -1,0 +1,70 @@
+name: Build and publish simple-mail-sender
+
+on:
+  push:
+    paths:
+      - 'simple-mail-sender/**'
+      - '.github/workflows/simple-mail-sender.yml'
+  schedule:
+    - cron: '23 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: simple-mail-sender-publish
+  cancel-in-progress: false
+
+jobs:
+  build-test-publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test the image
+        working-directory: simple-mail-sender
+        env:
+          CONTAINER_ENGINE: docker
+        run: ./build-test.sh
+      - name: Scan tested sender before publication
+        run: |
+          set -eu
+          docker save -o "$RUNNER_TEMP/sender.tar" simple-mail-sender:latest
+          docker run --rm -v "$RUNNER_TEMP/sender.tar:/scan.tar:ro" \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --input /scan.tar --scanners vuln,secret \
+            --severity HIGH,CRITICAL --exit-code 1 --no-progress
+      - name: Test sender against isolated receiver
+        working-directory: simple-mail-receiver
+        run: |
+          docker build -t local-receiver-test ./image
+          python3 -B tests/pipeline.py docker local-receiver-test simple-mail-sender:latest
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+      - name: Tag tested image
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          image="ghcr.io/$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/simple-mail-sender"
+          docker tag simple-mail-sender:latest "$image:latest"
+          docker tag simple-mail-sender:latest "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
+      - name: Publish tested image to GHCR
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          image="ghcr.io/$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/simple-mail-sender"
+          docker push "$image:sha-$COMMIT_SHA-$RUN_ID-$RUN_ATTEMPT"
+          docker push "$image:latest"

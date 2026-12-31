@@ -1,0 +1,31 @@
+[Unit]
+Description=IMAP-Empfang mit S/MIME
+
+[Container]
+Image=localhost/simple-mail-receiver:latest
+Pull=never
+ContainerName=simple-mail-receiver
+EnvironmentFile=@ENV@
+Environment=DATA_DIR=/data
+UserNS=keep-id:uid=1000,gid=1000
+User=1000:1000
+Volume=@RECEIVER_DATA@:/data
+PublishPort=127.0.0.1:@API_PORT@:@API_PORT@
+ReadOnly=true
+DropCapability=all
+NoNewPrivileges=true
+Tmpfs=/tmp
+Tmpfs=/run/secrets:rw,mode=0755
+HealthCmd=wget -q -T 4 -O /dev/null http://127.0.0.1:@API_PORT@/health
+HealthInterval=30s
+HealthTimeout=5s
+
+[Service]
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=64
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

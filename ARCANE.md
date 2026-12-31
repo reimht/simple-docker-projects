@@ -1,22 +1,24 @@
-# Zwei MCP-Server in Arcane
+# Drei MCP-Server in Arcane
 
-Ein Git-Repository, zwei unabhängig aktualisierbare Arcane-Projekte. Jede Zeile verwendet eine eigene Konfiguration und ein eigenes Bearer-Token.
+Ein Git-Repository, drei unabhängig aktualisierbare Arcane-Projekte. Jede Zeile verwendet eine eigene Konfiguration und ein eigenes Bearer-Token.
 
 | Projekt und Anleitung | Compose File Path | Environment Variables | MCP auf dem Host |
 |---|---|---|---|
-| [Mail](simple-mail-mcp/arcane/README.md) | `simple-mail-mcp/arcane/compose.yaml` | [Vorlage](simple-mail-mcp/arcane/.env.example) | `http://127.0.0.1:8002/mcp` |
+| [Empfang](simple-mail-receiver/arcane/README.md) | `simple-mail-receiver/arcane/compose.yaml` | [Vorlage](simple-mail-receiver/arcane/.env.example) | `http://127.0.0.1:8003/mcp` |
+| [Mail-Versand](simple-mail-sender/arcane/README.md) | `simple-mail-sender/arcane/compose.yaml` | [Vorlage](simple-mail-sender/arcane/.env.example) | `http://127.0.0.1:8002/mcp` |
 | [Schulrecht](simple-nds-recht-mcp/arcane/README.md) | `simple-nds-recht-mcp/arcane/compose.yaml` | [Vorlage](simple-nds-recht-mcp/arcane/.env.example) | `http://127.0.0.1:8000/mcp` |
 
 ## 1. Images bereitstellen
 
 Die Beispiele verwenden GHCR-Images für Linux auf x86-64. Der Host benötigt keine lokale Kopie des Quellcodes. Vor dem ersten Deployment auf dem Standardbranch unter **GitHub → Actions** den jeweiligen Workflow starten und das Ergebnis unter **Packages** prüfen.
 
-- [Build and publish simple-mail-mcp](.github/workflows/simple-mail-mcp.yml) läuft außerdem bei passenden Änderungen und planmäßig.
+- [Mail-Empfang](.github/workflows/simple-mail-receiver.yml) baut und testet bei Änderungen, monatlich und manuell.
+- [Build and publish simple-mail-sender](.github/workflows/simple-mail-sender.yml) läuft außerdem bei passenden Änderungen und planmäßig.
 - [Build and publish simple-nds-recht-mcp](.github/workflows/simple-nds-recht-mcp.yml) startet bei einem Push auf den Standardbranch mit Änderungen unter `simple-nds-recht-mcp/` oder an der Workflow-Datei. Er läuft außerdem am ersten Tag jedes Monats um 03:51 Uhr UTC und kann zusätzlich manuell über **Run workflow** gestartet werden. Die Tests müssen erfolgreich sein, bevor das Image veröffentlicht wird.
 
 `GHCR_OWNER` ist der GitHub-Konto- oder Organisationsname in Kleinbuchstaben, ohne URL. Private Pakete benötigen in Arcane einen Registry-Zugang für `ghcr.io` mit Leserecht. Registry-Zugangsdaten ausschließlich in der Registry-Verwaltung hinterlegen.
 
-## 2. Zwei Pull-Projekte anlegen
+## 2. Drei Pull-Projekte anlegen
 
 1. Das Git-Repository in Arcane eintragen. Im Ziel-Environment **Projects → From Git Repo** wählen. Die [Arcane-Anleitung zu Git Sync](https://getarcane.app/docs/docker/git-sync) beschreibt die Felder.
 2. **Pull** und **Project** auswählen. Für jede Tabellenzeile ein neues Projekt mit eigenem Namen anlegen. Branch `main` und den vollständigen relativen Compose-Pfad aus der Tabelle eintragen.

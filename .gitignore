@@ -29,7 +29,12 @@ __pycache__/
 *.bak
 *.swp
 .env.test
-!/simple-mail-mcp/.env.test
+!/simple-mail-sender/.env.test
 
 # Private Suchbegriffe für die Upload-Prüfung
 .github-ausschluss.txt
+
+/dist/
+/windows/__pycache__/
+*.exe
+*.dll
