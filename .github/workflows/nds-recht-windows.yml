@@ -11,8 +11,7 @@ on:
       - 'windows/tray_windows.go'
       - '.github/workflows/nds-recht-windows.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '21 5 1 * *'
+  workflow_call:
 permissions:
   contents: read
 jobs:

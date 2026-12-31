@@ -75,3 +75,8 @@ jobs:
               sleep "$((attempt * 10))"
             done
           done
+
+      - name: Check public latest manifest without credentials
+        run: |
+          config=$(mktemp -d)
+          docker --config "$config" manifest inspect "$LATEST_IMAGE" >/dev/null

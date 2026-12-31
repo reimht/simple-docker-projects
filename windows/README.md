@@ -28,3 +28,9 @@ Der Build kombiniert den jeweiligen Dienst mit den gemeinsamen Windows-Dateien i
 GitHub Actions baut bei Änderungen auf main, monatlich und manuell. Der Windows-Runner prüft Win32-Strukturgrößen, Speicherabfrage, OpenSSL und die S/MIME-Tests beider Programme. Bei veröffentlichten Releases mit dem Tag-Präfix mail-v werden ZIPs und Prüfsummen angehängt. Die Container haben eigene Workflows.
 
 Manueller Test am Desktop vor produktivem Einsatz: Ersteinrichtung, Symbol nach Explorer-Neustart, Status, Editor und Beenden prüfen. Danach den Port erneut verwenden und mit einem Testpostfach senden und abrufen.
+
+## Gemeinsames Windows-Release
+
+Am Ersten jedes Monats ab 05:35 UTC baut „Windows Monatsrelease“ Sender, Receiver und NDS-Recht aus demselben Commit. Erst nach den Windows-Tests und der Prüfung der drei ZIPs samt Prüfsummen veröffentlicht GitHub die Dateien unter **Releases**. Die separaten Builds bei Änderungen bleiben als kurzlebige Testartefakte verfügbar.
+
+Für einen erneuten Versuch im laufenden Monat unter Actions den Workflow „Windows Monatsrelease“ auf main starten. Ein bereits veröffentlichtes Monatsrelease bleibt erhalten. Auch bei Änderungen am Release-Workflow auf main wird eine noch fehlende Monatsausgabe gebaut. Für den Release-Job genügt das automatische GitHub-Token. Die Container werden unabhängig davon veröffentlicht.

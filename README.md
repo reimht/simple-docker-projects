@@ -1,5 +1,7 @@
 # Simple Container Projects
 
+Die drei portablen Windows-Programme und ihre SHA-256-Prüfsummen stehen auf GitHub unter **Releases**.
+
 [Aufgaben für Versand und Empfang](MAIL-TODO.md)
 
 [Portable Windows-Versionen für Sender und Receiver](windows/README.md)

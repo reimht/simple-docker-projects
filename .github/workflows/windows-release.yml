@@ -1,0 +1,77 @@
+name: Windows Monatsrelease
+on:
+  schedule:
+    - cron: '35 5 1 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-release.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-monthly
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      month: ${{ steps.version.outputs.month }}
+    steps:
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          month=$(date -u +%Y.%m)
+          [[ "$month" =~ ^[0-9]{4}\.(0[1-9]|1[0-2])$ ]]
+          if gh release view "windows-$month" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $month bereits vorhanden."
+            exit 0
+          fi
+          echo "month=$month" >> "$GITHUB_OUTPUT"
+
+  mail:
+    permissions:
+      contents: write
+    needs: version
+    if: needs.version.outputs.month != ''
+    uses: ./.github/workflows/mail-windows.yml
+
+  recht:
+    needs: version
+    if: needs.version.outputs.month != ''
+    uses: ./.github/workflows/nds-recht-windows.yml
+
+  publish:
+    needs: [version, mail, recht]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '*-windows-amd64'
+          merge-multiple: true
+      - name: ZIPs und SHA-256 prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(simple-{mail-sender,mail-receiver,nds-recht-mcp}-windows-amd64.zip)
+          for file in "${files[@]}"; do
+            unzip -tq "$file"
+            sha256sum "$file" | diff -u <(tr -d '\r' < "$file.sha256") -
+          done
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+      - name: Gemeinsames Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ needs.version.outputs.month }}
+        run: |
+          gh release create "windows-$MONTH" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Windows $MONTH" \
+            --notes "Portable Windows-Programme für x64. Das gewünschte ZIP vollständig in einen eigenen Ordner entpacken. Die Programme sind unsigniert. Anleitung und Lizenzhinweise der Komponenten liegen bei." \
+            simple-{mail-sender,mail-receiver,nds-recht-mcp}-windows-amd64.zip SHA256SUMS.txt
