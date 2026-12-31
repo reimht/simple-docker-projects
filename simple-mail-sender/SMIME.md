@@ -73,7 +73,7 @@ sender_admin recipient remove bob@example.org SHA256
 
 Der Sender prüft beim Import und beim Versand die Laufzeit, E-Mail-Adresse im Subject Alternative Name, Verwendungszweck und RSA-Eignung zur Schlüsselverschlüsselung (mindestens 2048 Bit). Jedes hinterlegte Empfängerzertifikat muss verwendbar sein. Bei einem abgelaufenen Gerät zuerst die Zuordnung bereinigen. Die SMTP-Allowlist ist zusätzlich erforderlich.
 
-Bei Verschlüsselung bilden To und CC eine Gruppe. Jeder BCC-Empfänger bekommt eine eigene verschlüsselte Kopie. Alle Kopien werden vor der ersten SMTP-Verbindung vorbereitet. Das Größenlimit gilt pro MIME-Nachricht, zusätzlich maximal 64 MiB über alle geschützten Kopien pro Auftrag. Das Stundenlimit zählt Aufträge. Bei Fehler nach einer erfolgreichen Kopie wird Teilannahme gemeldet. Keine automatische Wiederholung.
+Bei Verschlüsselung bilden To und CC eine Gruppe. Jeder BCC-Empfänger bekommt eine eigene verschlüsselte Kopie. Alle Kopien werden vor der ersten SMTP-Verbindung vorbereitet. Das Größenlimit gilt pro MIME-Nachricht, zusätzlich maximal 64 MiB über alle geschützten Kopien pro Auftrag. Das Stundenlimit zählt Aufträge vor Beginn der kryptografischen Verarbeitung, auch wenn sie danach fehlschlagen. Bei Fehler nach einer erfolgreichen Kopie wird Teilannahme gemeldet. Keine automatische Wiederholung.
 
 ## Öffentlicher Schlüssel
 

@@ -185,3 +185,20 @@ func TestOnlyRequestedAttachment(t *testing.T) {
 		t.Fatal(w.Code)
 	}
 }
+
+func TestUnauthenticatedRateLimit(t *testing.T) {
+	r, _ := setup(t)
+	r.rpm, r.burst = 1, 1
+	h := r.handler()
+	for _, tc := range []struct {
+		path string
+		want int
+	}{{"/status", 401}, {"/status", 429}, {"/health", 200}} {
+		q := httptest.NewRequest("GET", tc.path, nil)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, q)
+		if w.Code != tc.want || (w.Code == 429 && w.Header().Get("Retry-After") == "") {
+			t.Fatal(tc, w.Code)
+		}
+	}
+}

@@ -464,20 +464,20 @@ func (s *server) http(w http.ResponseWriter, r *http.Request) {
 		} else {
 			data, recipients, problem := s.prepare(msg)
 			code = problem
+			// Reserve before S/MIME so failed protection attempts also consume quota.
+			if code == "" && !s.reserve() {
+				code = "RATE_LIMIT_EXCEEDED"
+			}
 			if code == "" {
 				batch, problem := s.c.protect(msg, data, recipients)
 				code = problem
 				if code == "" {
-					if !s.reserve() {
-						code = "RATE_LIMIT_EXCEEDED"
-					} else {
-						for n, d := range batch {
-							if code = s.send(d.raw, d.recipients); code != "" {
-								if n > 0 {
-									code = "SMTP_PARTIAL_ACCEPTANCE"
-								}
-								break
+					for n, d := range batch {
+						if code = s.send(d.raw, d.recipients); code != "" {
+							if n > 0 {
+								code = "SMTP_PARTIAL_ACCEPTANCE"
 							}
+							break
 						}
 					}
 				}

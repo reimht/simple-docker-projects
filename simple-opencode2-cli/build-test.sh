@@ -33,6 +33,9 @@ make test
   python3 -c "import ast; ast.parse(open(\"/opt/pybadge/example/code.py\").read()); ast.parse(open(\"/opt/pybadge/example/game.py\").read())"
   ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=red:s=32x32 -frames:v 1 -threads 1 -update 1 -y /tmp/camera-test.jpg
   test -s /tmp/camera-test.jpg
-  opencode --version
-  opencode2 --version
+  for cli in opencode opencode2; do
+    version=$("$cli" --version)
+    echo "$version"
+    test "$version" = "opencode v$OPENCODE_VERSION"
+  done
 '

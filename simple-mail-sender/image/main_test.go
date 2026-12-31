@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 )
@@ -54,13 +56,41 @@ func TestMissingAttachmentContent(t *testing.T) {
 }
 
 func TestMessageLimits(t *testing.T) {
- subject, body, content := "s", "b", "YWFhYQ=="
- base := message{To: []string{"test@example.test"}, Subject: &subject, Body: &body}
- c := config{allowed: []string{"*@example.test"}, recipients: 1, attachments: 1, individual: 3, total: 3, message: 4096}
- tests := []struct{name string; message message; config config; want string}{
-  {"too many recipients", message{To: []string{"test@example.test", "other@example.test"}, Subject:&subject, Body:&body}, c, "TOO_MANY_RECIPIENTS"},
-  {"large attachment", message{To:base.To, Subject:&subject, Body:&body, Attachments:[]attachment{{Filename:"a", Content:&content}}}, c, "ATTACHMENT_TOO_LARGE"},
-  {"too many attachments", message{To:base.To, Subject:&subject, Body:&body, Attachments:[]attachment{{Filename:"a",Content:&content},{Filename:"b",Content:&content}}}, c, "ATTACHMENTS_LIMIT_EXCEEDED"},
- }
- for _, test := range tests { t.Run(test.name, func(t *testing.T) { s := server{c:test.config}; _,_,got := s.prepare(test.message); if got!=test.want { t.Fatalf("got %s, want %s",got,test.want) } }) }
+	subject, body, content := "s", "b", "YWFhYQ=="
+	base := message{To: []string{"test@example.test"}, Subject: &subject, Body: &body}
+	c := config{allowed: []string{"*@example.test"}, recipients: 1, attachments: 1, individual: 3, total: 3, message: 4096}
+	tests := []struct {
+		name    string
+		message message
+		config  config
+		want    string
+	}{
+		{"too many recipients", message{To: []string{"test@example.test", "other@example.test"}, Subject: &subject, Body: &body}, c, "TOO_MANY_RECIPIENTS"},
+		{"large attachment", message{To: base.To, Subject: &subject, Body: &body, Attachments: []attachment{{Filename: "a", Content: &content}}}, c, "ATTACHMENT_TOO_LARGE"},
+		{"too many attachments", message{To: base.To, Subject: &subject, Body: &body, Attachments: []attachment{{Filename: "a", Content: &content}, {Filename: "b", Content: &content}}}, c, "ATTACHMENTS_LIMIT_EXCEEDED"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			s := server{c: test.config}
+			_, _, got := s.prepare(test.message)
+			if got != test.want {
+				t.Fatalf("got %s, want %s", got, test.want)
+			}
+		})
+	}
+}
+
+func TestRateBeforeSMIME(t *testing.T) {
+	t.Setenv("DATA_DIR", t.TempDir())
+	s := server{c: config{token: "test", rate: 1, signMode: "required", allowed: []string{"ok@example.test"}, recipients: 1, message: 4096, request: 4096}}
+	for _, want := range []string{"SMIME_SIGNER_INVALID", "RATE_LIMIT_EXCEEDED"} {
+		q := httptest.NewRequest("POST", "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"send_message","arguments":{"to":["ok@example.test"],"subject":"test","body":"test"}}}`))
+		q.Header.Set("Authorization", "Bearer test")
+		q.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		s.http(w, q)
+		if !strings.Contains(w.Body.String(), want) {
+			t.Fatalf("expected %s, got %s", want, w.Body.String())
+		}
+	}
 }

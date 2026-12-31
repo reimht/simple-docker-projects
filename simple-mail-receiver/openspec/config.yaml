@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Language: German
+  Behalte die OpenSpec-Struktur und die Schlüsselwörter SHALL, WHEN und THEN bei.
+  Projekt simple-mail-receiver. Jede Instanz verwendet ein IMAP-Postfach, einen gemeinsamen API-Token und eine persistente Zustandsdatenbank. Im Abrufmodus bestätigt der Client die Verarbeitung ausdrücklich.
+  Berücksichtige docs/adr und die Projektanleitung. Podman ist die primäre Betriebsart.
+  Beschreibe nur Änderungen dieses Projekts. Verwende ausschließlich fiktive Testdaten.

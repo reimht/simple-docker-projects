@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Language: German
+  Behalte die OpenSpec-Struktur und die Schlüsselwörter SHALL, WHEN und THEN bei.
+  Projekt simple-opencode2-cli. Die Standardinstallation verwendet getrennte Host-Verzeichnisse für Projekte und das CLI-Home. Der Prozess läuft ohne Root-Rechte. Hardware wird über optionale Compose-Erweiterungen eingebunden.
+  Berücksichtige docs/adr und die Projektanleitung. Podman ist die primäre Betriebsart.
+  Beschreibe nur Änderungen dieses Projekts. Verwende ausschließlich fiktive Testdaten.

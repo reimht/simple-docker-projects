@@ -1,5 +1,9 @@
 # simple-mail-sender
 
+[Kurzanleitung für vServer und Claude Web](CLAUDE-WEB.md)
+
+[Architektur, OpenSpec und Prüfprotokoll](docs/README.md)
+
 Für Arcane gibt es eine [eigene Einrichtung](arcane/README.md) und eine [Variablenvorlage](arcane/.env.example) mit Port 8002.
 
 Der Dienst stellt das MCP-Tool `send_message` unter `/mcp` bereit. SMTP-Absender, Zugangsdaten, Allowlist und Limits werden serverseitig konfiguriert. Der Go-Code verwendet ausschließlich die Standardbibliothek. Für die optionale S/MIME-Verarbeitung enthält das Image OpenSSL. Die Implementierung unterstützt die in `Anforderungen/skill.md` beschriebene zustandslose Schnittstelle und den klassischen Initialisierungsablauf.
@@ -89,7 +93,7 @@ Die Datei `.env.example` enthält eine Vorlage für die Serverkonfiguration. Wer
 | `ALLOWED_TO` | leer | Kommagetrennte Freigabe für einzelne Adressen und Domain-Wildcards wie `*@example.com`. Eine leere Liste blockiert den Versand. |
 | `MCP_PORT` | `8000` | HTTP-Port des MCP-Dienstes. Compose bindet ihn an `127.0.0.1`. |
 | `MCP_AUTH_TOKEN` | erforderlich | Bearer-Token für den MCP-Endpunkt. Ein leerer Wert verhindert den Serverstart. |
-| `MAX_MAILS_PER_HOUR` | `20` | Höchstzahl der Versandversuche pro Instanz und Stunde. Der Zähler wird beim Neustart zurückgesetzt. |
+| `MAX_MAILS_PER_HOUR` | `20` | Höchstzahl der Versandversuche pro Instanz und Stunde. Nach der Nachrichtenprüfung wird vor S/MIME reserviert. Auch fehlgeschlagene Schutzversuche zählen. Der Zähler wird beim Neustart zurückgesetzt. |
 | `MAX_RECIPIENTS` | `10` | Höchstzahl aller To-, CC- und BCC-Empfänger pro Nachricht. |
 | `MAX_ATTACHMENTS` | `10` | Höchstzahl der Anhänge pro Nachricht. |
 | `MAX_ATTACHMENT_SIZE_MB` | `10` | Höchstgröße eines dekodierten Anhangs in MB. |

@@ -32,6 +32,9 @@ buildx_dir=$(mktemp -d "${TMPDIR:-/tmp}/smtp-mcp-buildx.XXXXXX")
 export BUILDX_CONFIG="$buildx_dir"
 cleanup() {
     "$CONTAINER_ENGINE" compose --env-file .env.test --profile test down --volumes --remove-orphans >/dev/null 2>&1 || true
+    if "$CONTAINER_ENGINE" image inspect "$SMTP_TEST_IMAGE" >/dev/null 2>&1; then
+        "$CONTAINER_ENGINE" image rm "$SMTP_TEST_IMAGE" >/dev/null || echo "Testimage konnte nicht entfernt werden: $SMTP_TEST_IMAGE" >&2
+    fi
     rm -rf "$buildx_dir"
 }
 trap cleanup EXIT
@@ -51,5 +54,4 @@ printf '\nTestcontainer starten und Integrationstests ausführen\n'
 python3 -m unittest discover -s tests -p '*test.py' -v
 
 "$CONTAINER_ENGINE" image tag "$SMTP_TEST_IMAGE" simple-mail-sender:latest
-"$CONTAINER_ENGINE" image rm "$SMTP_TEST_IMAGE" >/dev/null
 printf '\nGo-Build, Tests und Container-Build erfolgreich. Image: simple-mail-sender:latest\n'

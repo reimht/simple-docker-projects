@@ -1,5 +1,7 @@
 # simple-mail-receiver
 
+[Architektur, OpenSpec und Prüfprotokoll](docs/README.md)
+
 Ein IMAP-Postfach pro Container. Der Dienst verarbeitet gelesene und ungelesene Nachrichten per IMAP über TLS mit Benutzername und Passwort. Er hat keinen SMTP-Client.
 
 ## Sicherheitsmodell
@@ -49,7 +51,7 @@ Das Ergebnis ist JSON. Bei more=true weiter abrufen. Bei Fehlern Exitcode und Fe
 
 ## Übergabe und Löschen
 
-Bei erfolgreicher Übergabe speichert state.db je Nachricht die Fristen imap_delete_at und local_delete_at als Unix-Zeit in Sekunden. Ein fehlender Wert bedeutet „nie“, auch bei Altbeständen. Bis zur Bestätigung wartende Nachrichten bekommen ihre Fristen erst bei der Übergabe. Änderungen betreffen nur spätere Übergaben. **Bereits geplante Löschungen bleiben auch nach einem Wechsel auf never bestehen.**
+Bei erfolgreicher Übergabe speichert state.db je Nachricht die Fristen imap_delete_at und local_delete_at als Unix-Zeit in Sekunden. Ein fehlender Wert bedeutet „nie“, auch bei Altbeständen. Bis zur Bestätigung wartende Nachrichten bekommen ihre Fristen erst bei der Übergabe. **Beim Start mit never entfernt der Receiver ausstehende Löschfristen für das jeweilige Ziel dauerhaft.** Das gilt auch für bereits fällige Fristen und nach einem Restore. Späteres Aktivieren der Löschung setzt für diese Nachrichten keine neue Frist. Andere Änderungen der Frist betreffen nur spätere Übergaben.
 
 OUTPUT_MODE legt genau ein Ziel fest. Die Steuerung über HTTP und MCP bleibt bei serve verfügbar.
 

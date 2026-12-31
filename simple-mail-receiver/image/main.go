@@ -269,6 +269,9 @@ func openReceiver(c config) (*receiver, error) {
 		if e := b.Put([]byte("_filter"), []byte(filter)); e != nil {
 			return e
 		}
+		if err := c.cancelDeadlines(b); err != nil {
+			return err
+		}
 		return b.Put([]byte("_instance"), []byte(id))
 	})
 	if e != nil {

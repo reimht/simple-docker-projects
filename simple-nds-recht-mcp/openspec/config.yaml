@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Language: German
+  Behalte die OpenSpec-Struktur und die Schlüsselwörter SHALL, WHEN und THEN bei.
+  Projekt simple-nds-recht-mcp. Der Server wählt die am Stichtag gültige Übersicht und ordnet die Teile über die cite-ID zu. Für jeden Teil bestimmt der Versionsverlauf die Dokument-ID der gültigen Fassung.
+  Berücksichtige docs/adr und die Projektanleitung. Podman ist die primäre Betriebsart.
+  Beschreibe nur Änderungen dieses Projekts. Verwende ausschließlich fiktive Testdaten.

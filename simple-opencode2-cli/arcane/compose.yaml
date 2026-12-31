@@ -18,4 +18,5 @@ services:
       - type: bind
         source: ${SSH_PATH:?Set SSH_PATH to an existing absolute directory}
         target: /home/opencode/.ssh
+        read_only: true
     restart: unless-stopped

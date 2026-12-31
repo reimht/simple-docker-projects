@@ -1,5 +1,7 @@
 # ni-recht-mcp
 
+[Architektur, OpenSpec und Prüfprotokoll](docs/README.md)
+
 [Optionale portable Windows-Version mit Tray-Symbol](windows/README.md)
 
 Niedersächsisches Schulrecht zu einem Stichtag, als MCP-Server und als Webseite zum Gegenlesen.

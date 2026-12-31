@@ -48,7 +48,7 @@ func (r *receiver) connect(events chan struct{}) (*mailbox, string) {
 		c.Close()
 		return nil, "IMAP_AUTH_FAILED"
 	}
-	writable := events == nil && (r.read || r.remote >= 0 || len(r.records(func(i item) bool { return i.Stage == "done" && !i.Deleted && due(i.RemoteDeleteAt) })) > 0)
+	writable := events == nil && (r.read || r.remote >= 0)
 	box, e := c.Select(r.folder, &imap.SelectOptions{ReadOnly: !writable}).Wait()
 	if e != nil || box.UIDValidity == 0 {
 		c.Close()
@@ -187,7 +187,7 @@ func retryDue(i item) bool {
 	return i.Failure == nil || i.Failure.Next > 0 && i.Failure.Next <= time.Now().Unix()
 }
 func (r *receiver) pending(i item) bool {
-	return i.Stage == "done" && (!i.Removed && due(i.LocalDeleteAt) || !i.Deleted && (r.read && !i.Read || due(i.RemoteDeleteAt)))
+	return i.Stage == "done" && (!i.Removed && due(r.local, i.LocalDeleteAt) || !i.Deleted && (r.read && !i.Read || due(r.remote, i.RemoteDeleteAt)))
 }
 func (r *receiver) run(scan bool) (out report) {
 	if !r.lock.TryLock() {

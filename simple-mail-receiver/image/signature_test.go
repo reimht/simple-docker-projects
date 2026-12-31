@@ -98,17 +98,17 @@ func TestDeadlinesAcrossRestart(t *testing.T) {
 		t.Fatal("fetch")
 	}
 	old := r.records(func(i item) bool { return i.Stage == "done" })[0]
-	restart := func(d time.Duration) {
+	restart := func(remote, local time.Duration) {
 		c := r.config
 		must(t, r.db.Close())
-		c.remote = d
-		c.local = d
+		c.remote = remote
+		c.local = local
 		var e error
 		r, e = openReceiver(c)
 		must(t, e)
 	}
 	defer func() { r.db.Close() }()
-	restart(0)
+	restart(0, 0)
 	add(t, u, prefix+content, time.Now())
 	if !r.fetch().Success || !exists(t, r, 1) || exists(t, r, 2) {
 		t.Fatal("retroactive deletion")
@@ -116,7 +116,7 @@ func TestDeadlinesAcrossRestart(t *testing.T) {
 	if _, e := os.Stat(r.folderOf(old.ID)); e != nil {
 		t.Fatal(e)
 	}
-	restart(time.Hour)
+	restart(time.Hour, time.Hour)
 	add(t, u, prefix+content, time.Now())
 	if !r.fetch().Success {
 		t.Fatal("fetch")
@@ -124,9 +124,23 @@ func TestDeadlinesAcrossRestart(t *testing.T) {
 	i := r.records(func(i item) bool { return i.UID == 3 })[0]
 	i.RemoteDeleteAt -= 3601
 	r.put(i)
-	restart(-1)
-	if !r.run(false).Success || exists(t, r, 3) || !exists(t, r, 1) {
-		t.Fatal("deadline lost")
+	restart(-1, time.Hour)
+	saved := r.get(i.ID)
+	if saved.RemoteDeleteAt != 0 || saved.LocalDeleteAt != i.LocalDeleteAt {
+		t.Fatal("remote cancellation changed local deadline")
+	}
+	if !r.run(false).Success || !exists(t, r, 3) {
+		t.Fatal("never deleted original")
+	}
+	saved.LocalDeleteAt -= 3601
+	r.put(saved)
+	restart(time.Hour, -1)
+	if r.get(i.ID).LocalDeleteAt != 0 {
+		t.Fatal("local deadline retained")
+	}
+	restart(0, 0)
+	if !r.run(false).Success || !exists(t, r, 3) || !exists(t, r, 1) {
+		t.Fatal("cancelled deadline was reactivated")
 	}
 	if _, e := os.Stat(r.folderOf(i.ID)); e != nil {
 		t.Fatal(e)

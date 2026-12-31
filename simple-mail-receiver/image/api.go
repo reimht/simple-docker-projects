@@ -285,6 +285,11 @@ func (r *receiver) handler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
+		if q.URL.Path != "/health" && r.rpm > 0 && !limiter.Allow() {
+			w.Header().Set("Retry-After", strconv.Itoa((59+r.rpm)/r.rpm))
+			reply(w, 429, obj{"error": "RATE_LIMIT"})
+			return
+		}
 		if q.Header.Get("Origin") != "" {
 			w.WriteHeader(403)
 			return
@@ -298,11 +303,6 @@ func (r *receiver) handler() http.Handler {
 		}
 		if q.URL.Path == "/health" {
 			mux.ServeHTTP(w, q)
-			return
-		}
-		if r.rpm > 0 && !limiter.Allow() {
-			w.Header().Set("Retry-After", strconv.Itoa((59+r.rpm)/r.rpm))
-			reply(w, 429, obj{"error": "RATE_LIMIT"})
 			return
 		}
 		select {

@@ -1,0 +1,7 @@
+schema: spec-driven
+context: |
+  Language: German
+  Behalte die OpenSpec-Struktur und die Schlüsselwörter SHALL, WHEN und THEN bei.
+  Projekt simple-mail-sender. Der Sender bietet send_message über MCP an. Er prüft die Empfänger vor der SMTP-Übergabe und nutzt für optionales S/MIME OpenSSL.
+  Berücksichtige docs/adr und die Projektanleitung. Podman ist die primäre Betriebsart.
+  Beschreibe nur Änderungen dieses Projekts. Verwende ausschließlich fiktive Testdaten.

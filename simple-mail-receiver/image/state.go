@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	bolt "go.etcd.io/bbolt"
@@ -173,9 +174,54 @@ func deadline(start int64, after time.Duration) int64 {
 	}
 	return start + int64(after/time.Second)
 }
-func due(at int64) bool { return at > 0 && time.Now().Unix() >= at }
+
+// Cancel persisted deadlines before any worker starts. Collect keys first:
+// bbolt must not be modified while iterating the bucket.
+func (c config) cancelDeadlines(b *bolt.Bucket) error {
+	if c.local >= 0 && c.remote >= 0 {
+		return nil
+	}
+	var keys []string
+	if err := b.ForEach(func(k, v []byte) error {
+		if k[0] != '_' && ((c.local < 0 && bytes.Contains(v, []byte(`"local_delete_at"`))) || (c.remote < 0 && bytes.Contains(v, []byte(`"imap_delete_at"`)))) {
+			keys = append(keys, string(k))
+		}
+		return nil
+	}); err != nil {
+		return err
+	}
+	for _, key := range keys {
+		k := []byte(key)
+		var i item
+		if err := json.Unmarshal(b.Get(k), &i); err != nil {
+			return err
+		}
+		if c.local < 0 {
+			i.LocalDeleteAt = 0
+			if i.Failure != nil && i.Failure.Code == "LOCAL_DELETE_FAILED" {
+				i.Failure = nil
+			}
+		}
+		if c.remote < 0 {
+			i.RemoteDeleteAt = 0
+			if i.Failure != nil && i.Failure.Code == "DELETE_FAILED" {
+				i.Failure = nil
+			}
+		}
+		v, err := json.Marshal(i)
+		if err != nil {
+			return err
+		}
+		if err = b.Put(k, v); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func due(mode time.Duration, at int64) bool { return mode >= 0 && at > 0 && time.Now().Unix() >= at }
 func (r *receiver) maintenance(i *item, c *mailbox) string {
-	if !i.Removed && due(i.LocalDeleteAt) {
+	if !i.Removed && due(r.local, i.LocalDeleteAt) {
 		if e := os.RemoveAll(r.folderOf(i.ID)); e != nil {
 			return "LOCAL_DELETE_FAILED"
 		}
@@ -185,7 +231,7 @@ func (r *receiver) maintenance(i *item, c *mailbox) string {
 	if c == nil {
 		return ""
 	}
-	if !i.Deleted && ((r.read && !i.Read) || due(i.RemoteDeleteAt)) {
+	if !i.Deleted && ((r.read && !i.Read) || due(r.remote, i.RemoteDeleteAt)) {
 		if c.validity != i.Validity {
 			return "UIDVALIDITY_CHANGED"
 		}
@@ -196,7 +242,7 @@ func (r *receiver) maintenance(i *item, c *mailbox) string {
 			i.Read = true
 			r.put(*i)
 		}
-		if due(i.RemoteDeleteAt) {
+		if due(r.remote, i.RemoteDeleteAt) {
 			if !c.mark(i.UID, true) {
 				return "DELETE_FAILED"
 			}

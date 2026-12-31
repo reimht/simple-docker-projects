@@ -17,6 +17,19 @@ Eine Sammlung eigener Container-Images für Podman und Docker. Jedes Projekt lie
 | [simple-mail-sender](simple-mail-sender/) | MCP-Server zum kontrollierten Versand von E-Mails über SMTP. |
 | [simple-opencode2-cli](simple-opencode2-cli/) | OpenCode 2 und Entwicklungswerkzeuge für mehrere Projekte. |
 
+## Architektur und OpenSpec
+
+Jedes Projekt führt eigene Architekturentscheidungen in `docs/adr/` und eigene Spezifikationen in `openspec/specs/`. Die ADRs erklären die Entscheidung und ihre Folgen. Die Spezifikationen beschreiben das erwartete Verhalten anhand von Beispielen.
+
+| Projekt und Prüfprotokoll | Entscheidungen | OpenSpec | Szenarien |
+| --- | --- | --- | ---: |
+| [simple-mail-receiver](simple-mail-receiver/docs/README.md) | [8 ADRs](simple-mail-receiver/docs/adr/) | [8 Spezifikationen](simple-mail-receiver/openspec/specs/) | 40 |
+| [simple-mail-sender](simple-mail-sender/docs/README.md) | [6 ADRs](simple-mail-sender/docs/adr/) | [6 Spezifikationen](simple-mail-sender/openspec/specs/) | 28 |
+| [simple-nds-recht-mcp](simple-nds-recht-mcp/docs/README.md) | [6 ADRs](simple-nds-recht-mcp/docs/adr/) | [6 Spezifikationen](simple-nds-recht-mcp/openspec/specs/) | 29 |
+| [simple-opencode2-cli](simple-opencode2-cli/docs/README.md) | [5 ADRs](simple-opencode2-cli/docs/adr/) | [5 Spezifikationen](simple-opencode2-cli/openspec/specs/) | 20 |
+
+OpenSpec im jeweiligen Projektordner ausführen. Mit `openspec list --specs` die Spezifikationen anzeigen und mit `openspec validate --all --strict` prüfen. Änderungen liegen unter `openspec/changes/`. Neue ADRs pro Projekt fortlaufend nummerieren. Bei einer Ablösung die bisherige Entscheidung verlinken.
+
 ## Öffentlicher Umfang
 
 [Checkliste für den öffentlichen GitHub-Upload](GITHUB-UPLOAD.md)

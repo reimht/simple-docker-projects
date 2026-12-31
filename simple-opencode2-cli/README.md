@@ -1,10 +1,12 @@
 # OpenCode 2 CLI
 
+[Architektur, OpenSpec und Prüfprotokoll](docs/README.md)
+
 Für den lokalen Build im Projektordner `.env.example` nach `.env` kopieren und Pfade sowie API-Schlüssel eintragen. Das lokale Compose-Projekt startet ohne Hardware. Für Board, Kamera oder serielle Schnittstelle die benötigten Zusatzdateien aus `arcane/` mit `-f` ergänzen, etwa `podman-compose -f compose.yaml -f arcane/compose.circuitpy.yaml up -d`. Das Board ist dann unter `/pybadge/CIRCUITPY` erreichbar.
 
 Für Arcane in der lokalen `.env` die Variable `GHCR_OWNER` auf den GitHub-Namen des veröffentlichenden Kontos oder der Organisation in Kleinbuchstaben setzen.
 
-Das Image basiert auf `debian:13`. Der [offizielle V2-Installer](https://opencode.ai/v2/install) installiert die OpenCode CLI direkt. Für JavaScript-Projekte kannst du Node.js und npm bei Bedarf ergänzen. Das Image enthält Python 3 mit pip und venv, OpenSSH-Client, Git, GitHub CLI (`gh`), Make, C/C++-Compiler und weiteren üblichen Build-Werkzeugen. Dazu kommen `wget`, `curl`, `zip`, `unzip`, die FTP-Clients `ftp` und `lftp`, `ping`, `traceroute`, `nslookup`, `dig` und der Editor `nano`. Der Container läuft mit einer einstellbaren numerischen Benutzer- und Gruppen-ID ohne Root-Rechte. Es werden ausschließlich Host-Verzeichnisse eingebunden, keine benannten Docker-Volumes.
+Das Image basiert auf `debian:13`. Der [offizielle V2-Installer](https://opencode.ai/v2/install) installiert OpenCode 2.6.7. Der Build prüft vor der Ausführung die SHA-256-Summe des Installers. Bei Änderungen des Skripts bricht der Build ab. Für Updates Installer prüfen, Prüfsumme und OPENCODE_VERSION im Dockerfile pflegen und ./build-test.sh ausführen. Für JavaScript-Projekte kannst du Node.js und npm bei Bedarf ergänzen. Das Image enthält Python 3 mit pip und venv, OpenSSH-Client, Git, GitHub CLI (`gh`), Make, C/C++-Compiler und weiteren üblichen Build-Werkzeugen. Dazu kommen `wget`, `curl`, `zip`, `unzip`, die FTP-Clients `ftp` und `lftp`, `ping`, `traceroute`, `nslookup`, `dig` und der Editor `nano`. Der Container läuft mit einer einstellbaren numerischen Benutzer- und Gruppen-ID ohne Root-Rechte. Es werden ausschließlich Host-Verzeichnisse eingebunden, keine benannten Docker-Volumes.
 
 ## Rootloser Betrieb mit Podman Quadlet
 
@@ -43,7 +45,7 @@ Bei geänderten Pfaden `python3 ../quadlet.py simple-opencode2-cli --update` und
    opencode
    ```
 
-OpenCode fragt beim ersten Einrichten nach einem Modellanbieter; Anmeldung und Konfiguration bleiben im eingebundenen Home-Verzeichnis erhalten. `gh auth login` richtet die GitHub-CLI bei Bedarf separat ein. Git-Identität ebenfalls nach Bedarf mit `git config --global user.name` und `user.email` setzen. Diese Daten sowie mögliche Zugangstoken befinden sich anschließend im privaten Home-Verzeichnis; dieses nicht veröffentlichen. Das SSH-Verzeichnis ist schreibbar eingebunden, damit SSH `known_hosts` speichern kann. Der Container und darin gestartete Programme können auf die Schlüssel und die Projektdateien zugreifen und sie verändern.
+OpenCode fragt beim ersten Einrichten nach einem Modellanbieter; Anmeldung und Konfiguration bleiben im eingebundenen Home-Verzeichnis erhalten. `gh auth login` richtet die GitHub-CLI bei Bedarf separat ein. Git-Identität ebenfalls nach Bedarf mit `git config --global user.name` und `user.email` setzen. Diese Daten sowie mögliche Zugangstoken befinden sich anschließend im privaten Home-Verzeichnis; dieses nicht veröffentlichen. Arcane bindet SSH_PATH schreibgeschützt ein. Die benötigten Hostschlüssel vorab unabhängig prüfen und auf dem Host in `known_hosts` eintragen. Der Container kann freigegebene Schlüssel weiterhin lesen und benutzen. Nur dedizierte Schlüssel einbinden und den SSH-Pfad außerhalb der beschreibbaren Projekte und des Home-Verzeichnisses halten.
 
 Python-Abhängigkeiten pro Projekt in einer virtuellen Umgebung installieren:
 
