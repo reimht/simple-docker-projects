@@ -32,6 +32,7 @@ import (
 var skill string
 
 type config struct {
+	trusted                                                                               map[string]map[string]string
 	signMode, encryptMode                                                                 string
 	public                                                                                bool
 	host, security, user, password, from, fromName, token, port                           string
@@ -347,7 +348,8 @@ func (s *server) http(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+s.c.token)) != 1 {
+	openCert := certRequest && os.Getenv("CERTIFICATE_REQUIRE_AUTH") == "false"
+	if !openCert && subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+s.c.token)) != 1 {
 		w.Header().Set("WWW-Authenticate", "Bearer")
 		http.Error(w, "Unauthorized", 401)
 		return
@@ -357,6 +359,7 @@ func (s *server) http(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if certRequest {
+		w.Header().Set("Cache-Control", "no-store")
 		b := s.c.publicDER()
 		if b == nil {
 			http.NotFound(w, r)
@@ -417,31 +420,8 @@ func (s *server) http(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	switch req.Method {
-	case "resources/list", "resources/read":
-		if !s.c.public {
-			reply(nil, -32601, "Method not found")
-			return
-		}
-		if req.Method == "resources/list" {
-			reply(obj{"resources": []obj{s.c.resource()}}, 0, "")
-			return
-		}
-		var p struct{ URI string }
-		if json.Unmarshal(req.Params, &p) != nil || p.URI != publicURI {
-			reply(nil, -32602, "Invalid URI")
-			return
-		}
-		data := s.c.resourceData()
-		if data == nil {
-			reply(nil, -32002, "Certificate unavailable")
-			return
-		}
-		reply(obj{"contents": []obj{data}}, 0, "")
 	case "initialize":
 		caps := obj{"tools": obj{}}
-		if s.c.public {
-			caps["resources"] = obj{}
-		}
 		reply(map[string]any{"protocolVersion": "2025-11-25", "capabilities": caps, "serverInfo": map[string]string{"name": "smtp-mcp", "version": "0.1.0"}}, 0, "")
 	case "ping":
 		reply(map[string]any{}, 0, "")
@@ -515,7 +495,11 @@ func (s *server) http(w http.ResponseWriter, r *http.Request) {
 		} else {
 			slog.Info("MAIL_ACCEPTED")
 		}
-		reply(map[string]any{"isError": code != "", "content": []any{map[string]string{"type": "text", "text": result}}}, 0, "")
+		response := obj{"isError": code != "", "content": []any{obj{"type": "text", "text": result}}}
+		if code == "" {
+			response["structuredContent"] = obj{"signed": msg.Sign || s.c.signMode == "required", "encrypted": msg.Encrypt || s.c.encryptMode == "required"}
+		}
+		reply(response, 0, "")
 	default:
 		reply(nil, -32601, "Method not found")
 	}
@@ -530,6 +514,17 @@ func main() {
 		return
 	}
 	c := load()
+	if err := c.initTrusted(); err != nil {
+		slog.Error("SMIME_TRUSTED_DIR", "error", err)
+		os.Exit(1)
+	}
+	if err := ensureIdentity(c.from); err != nil {
+		slog.Error("S/MIME", "error", err)
+		os.Exit(1)
+	}
+	if err := syncPublic(); err != nil {
+		slog.Warn("Öffentliche Zertifikatskopie prüfen", "error", err)
+	}
 	s := &server{c: c}
 	server := &http.Server{Addr: ":" + c.port, Handler: http.HandlerFunc(s.http), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: time.Duration(c.timeout+90) * time.Second, IdleTimeout: 30 * time.Second}
 	slog.Info("SERVER_STARTED")

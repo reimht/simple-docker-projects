@@ -68,7 +68,7 @@ IMAP_DELETE_MODE und LOCAL_DELETE_MODE sind unabhängig. Beide stehen auf never.
 
 ## Agenten und Fehler
 
-`GET /skill.md` liefert die [Anleitung mit Python-Beispiel](image/skill.md). Nur diese und /health sind frei. Alle anderen Aufrufe benötigen `Authorization: Bearer <API_TOKEN>`. Der Token erlaubt auch Änderungen. Nur vertrauenswürdigen Clients geben. Außerhalb des Hosts TLS verwenden. /health zeigt die Erreichbarkeit, /status und /errors zeigen den Verarbeitungsstand.
+`GET /skill.md` liefert die [Anleitung mit Python-Beispiel](image/skill.md). Diese und /health sind frei, /certificate.cer optional ebenfalls. Alle anderen Aufrufe benötigen `Authorization: Bearer <API_TOKEN>`. Der Token erlaubt auch Änderungen. Nur vertrauenswürdigen Clients geben. Außerhalb des Hosts TLS verwenden. /health zeigt die Erreichbarkeit, /status und /errors zeigen den Verarbeitungsstand.
 
 - POST /mcp unterstützt initialize, tools/list und tools/call.
 - GET /capabilities, GET /status, POST /fetch und GET /errors dienen der Steuerung.
@@ -116,6 +116,36 @@ Die Angaben stehen in metadata.json, den Webhooks und den Nachrichtenobjekten vo
 - signature_trust ist system bei einer gültigen Kette zum CA-Speicher des Containers. Das gilt auch für dort installierte private CAs. internal bedeutet lokal hinterlegte Adresse und exakter Fingerabdruck. system hat Vorrang. none bedeutet kein bestätigtes Vertrauen. signer_sha256 wird bei ermitteltem Signaturzertifikat mitgeliefert.
 - Unterstützt sind multipart/signed und CMS signed-data mit einem eingebetteten Signiererzertifikat, auch nach Entschlüsselung einer zuerst signierten Nachricht. Die E-Mail-Adresse muss im Subject Alternative Name stehen. Die Prüfung umfasst Gültigkeitszeitraum und Zertifikatszweck. Es erfolgt keine Online-Sperrprüfung über OCSP oder CRL. Äußere Kopfzeilen wie der Betreff sind nicht automatisch signiert.
 
+
+### Automatische Erstausstellung und mehrere Geräte
+
+```dotenv
+SMIME_AUTO_CREATE_CERTIFICATE=true
+SMIME_CERTIFICATE_VALIDITY_DAYS=730
+SMIME_TRUSTED_DIR=/data/certificates/trusted
+CERTIFICATE_ENDPOINT=true
+CERTIFICATE_REQUIRE_AUTH=false
+```
+
+`CERTIFICATE_REQUIRE_AUTH=false` veröffentlicht das Zertifikat einschließlich E-Mail-Adresse ohne Token. Extern nur über HTTPS freigeben. Bei fehlender Einstellung oder `true` bleibt der Bearer-Token erforderlich. `CERTIFICATE_ENDPOINT=false` deaktiviert den HTTP-Abruf vollständig.
+
+Erstellung, Import und Aktivierung schreiben das öffentliche DER-Zertifikat nach `/data/certificates/public/certificate.cer`. Beim Dienststart wird die Kopie bei Bedarf repariert. Bei schreibgeschütztem Bestand dafür einmal Schreibzugriff gewähren und neu starten. Nur die `.cer`-Datei weitergeben. Vertrauensdateien außerhalb von `trusted` vorbereiten und dann atomar verschieben.
+
+Die Erstausstellung ist standardmäßig aus. Für den ersten Dienststart ein dauerhaftes, beschreibbares Datenverzeichnis bereitstellen. Die Laufzeit von 1 bis 3650 Tagen gilt nur für neue selbstsignierte RSA-3072-Zertifikate. Ein vorhandenes Paar bleibt erhalten, auch bei Ablauf. Bei beschädigter Auswahl oder verwaisten Schlüsseldateien bricht die Erstausstellung ab. Nach der Einrichtung Fingerabdruck sichern, verschlüsseltes Backup anlegen und die Option wieder ausschalten. Ein vollständig verlorener Datenordner ist bei aktiver Option von einer Neuinstallation nicht unterscheidbar.
+
+```text
+data/certificates/trusted/
+└── alice@example.org/
+    ├── Outlook.cer
+    └── FairEmail.pem
+```
+
+Den expliziten Ordner vor dem Start anlegen. Ohne Variable wird automatisch der optionale Unterordner `certificates/trusted` unter DATA_DIR verwendet. Pro Datei genau ein öffentliches DER- oder PEM-Zertifikat, frei benannt. Fingerabdrücke unabhängig bestätigen. Nur die Administration darf das Verzeichnis ändern. Die Adresse im Subject Alternative Name muss zur Ordneradresse passen. Falsche Adresse, abgelaufene Zertifikate, ungeeigneter Verwendungszweck und ungültige Dateien verhindern den Start. Änderungen gelten bei der nächsten Signaturprüfung. Ein ungültiger Bestand sperrt die interne Vertrauensprüfung. Bereits geprüfte Nachrichten behalten ihren bisherigen Status. Bei Entzug auch ältere Einträge derselben Gegenstelle entfernen. Die Adressfreigabe bleibt separat erforderlich.
+
+Der HTTP-Export ist optional. Private Schlüssel und die Verwaltung des Vertrauens bleiben lokal.
+
+Für das eigene Zertifikat gilt IMAP_USER. Bei abweichendem Login die Postfachadresse in SMIME_CERTIFICATE_EMAIL eintragen. Die Ordner ergänzen SMIME_TRUSTED_SIGNERS. Eine widersprüchliche Zuordnung desselben Fingerabdrucks wird abgewiesen. Für intern bestätigte Signaturen SMIME_ENABLED=true und SMIME_SIGNATURE_MODE=require setzen. Auch gültige Systemketten bleiben zugelassen. ALLOW_UNENCRYPTED=false erzwingt zusätzlich Verschlüsselung.
+
 ### Eigene Schlüssel und Zertifikate
 
 Für ein selbstsigniertes Zertifikat bei laufendem Quadlet vor dem ersten Abruf ausführen.
@@ -126,7 +156,7 @@ podman exec simple-mail-receiver mail-receiver certificate list
 podman exec simple-mail-receiver mail-receiver certificate export --format cer > empfang.cer
 ```
 
-Mit CERTIFICATE_ENDPOINT=true erhält ein autorisierter Agent über GET /certificate.cer oder das MCP-Werkzeug certificate das öffentliche Zertifikat als DER bzw. Base64. Er kann es mit einem separaten Versanddienst als Anhang application/pkix-cert an einen ausdrücklich beauftragten Empfänger senden. Fingerabdruck unabhängig vergleichen.
+Mit CERTIFICATE_ENDPOINT=true erhält ein Client über GET /certificate.cer das öffentliche DER-Zertifikat. Das bisherige MCP-Werkzeug certificate entfällt. Er kann es mit einem separaten Versanddienst als Anhang application/pkix-cert an einen ausdrücklich beauftragten Empfänger senden. Fingerabdruck unabhängig vergleichen.
 
 Weitere CLI-Befehle nach `mail-receiver certificate` sind `import DATEI.p12`, `import ZERTIFIKAT.pem SCHLÜSSEL.pem`, `backup DATEI.p12` und `activate SHA256`. Pfade gelten im Container. Für passwortgeschützte Dateien SMIME_PASSWORD_FILE auf eine separat eingebundene geheime Datei setzen, für Backups mindestens 16 Zeichen verwenden. Zum Erneuern erneut create ausführen. Alte Schlüssel zum Entschlüsseln behalten. Backups geschützt außerhalb der Instanz verwahren.
 

@@ -54,6 +54,24 @@ func TestProtection(t *testing.T) {
 	msg.Encrypt = false
 	check("SMIME_SIGNER_INVALID")
 	k1, k2 := create(target), create(target)
+	// Use two independent directory certificates and a legacy BCC import.
+	directory := filepath.Join(certdir(), "trusted", target)
+	if e := os.MkdirAll(directory, 0700); e != nil {
+		t.Fatal(e)
+	}
+	for _, id := range []string{k1, k2} {
+		leaf, err := loadCert(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(filepath.Join(directory, id+".cer"), leaf.Raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err = os.Remove(filepath.Join(recipientDir(target), id+".pem")); err != nil {
+			t.Fatal(err)
+		}
+	}
+
 	signer := create(from)
 	check("SMIME_RECIPIENT_MISSING")
 	k3 := create(blind)
@@ -82,6 +100,13 @@ func TestProtection(t *testing.T) {
 				t.Fatal("missing inner signature")
 			}
 		}
+	}
+	if err := os.Rename(directory, filepath.Join(dir, "removed")); err != nil {
+		t.Fatal(err)
+	}
+	check("SMIME_RECIPIENT_MISSING")
+	if err := os.Rename(filepath.Join(dir, "removed"), directory); err != nil {
+		t.Fatal(err)
 	}
 	leaf, e := loadCert(k1)
 	if e != nil {

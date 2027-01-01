@@ -63,7 +63,7 @@ func TestPipeline(t *testing.T) {
 		t.Fatal("sender public certificate")
 	}
 	code, data := call("8000", "/mcp", obj{"jsonrpc": "2.0", "id": 9, "method": "resources/read", "params": obj{"uri": "smime://sender/certificate.cer"}})
-	if code != 200 || !bytes.Contains(data, []byte(base64.StdEncoding.EncodeToString(cert))) {
+	if code != 200 || !bytes.Contains(data, []byte("-32601")) {
 		t.Fatal("MCP public certificate")
 	}
 	var tampered string
@@ -112,6 +112,14 @@ func TestPipeline(t *testing.T) {
 		code, b := call("8000", "/mcp", obj{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": obj{"name": "send_message", "arguments": args}})
 		if code != 200 || !bytes.Contains(b, []byte("SMTP server accepted")) {
 			t.Fatalf("SMTP %d %s", code, b)
+		}
+		var result struct {
+			Result struct {
+				Security *struct{ Signed, Encrypted bool } `json:"structuredContent"`
+			}
+		}
+		if json.Unmarshal(b, &result) != nil || result.Result.Security == nil || result.Result.Security.Signed != args["sign"] || result.Result.Security.Encrypted != args["encrypt"] {
+			t.Fatal("sender protection status")
 		}
 		raw := <-received
 		if n >= 2 && (!strings.Contains(raw, "smime-type=enveloped-data") || strings.Contains(raw, "Testtext")) {

@@ -73,10 +73,11 @@ def main():
                 text = text.replace("[Container]", "[Container]\nSecret=" + secret + ",uid=65532,gid=65532,mode=0400")
             elif werte.get(key) == "REPLACE_ME" or (key == "MCP_AUTH_TOKEN" and not werte.get(key)):
                 parser.error(f"{key} in .env konfigurieren.")
-        if any(werte.get(k, "off") != "off" for k in ("SMIME_SIGN_MODE", "SMIME_ENCRYPT_MODE")) or werte.get("CERTIFICATE_ENDPOINT") == "true":
+        auto = werte.get("SMIME_AUTO_CREATE_CERTIFICATE") == "true"
+        if auto or any(werte.get(k, "off") != "off" for k in ("SMIME_SIGN_MODE", "SMIME_ENCRYPT_MODE")) or werte.get("CERTIFICATE_ENDPOINT") == "true":
             daten = projekt / "data"
             daten.mkdir(mode=0o700, exist_ok=True)
-            text = text.replace("[Container]", "[Container]\nUserNS=keep-id:uid=65532,gid=65532\nVolume=" + pfad(daten.resolve()) + ":/data:ro")
+            text = text.replace("[Container]", "[Container]\nUserNS=keep-id:uid=65532,gid=65532\nVolume=" + pfad(daten.resolve()) + (":/data:rw" if auto else ":/data:ro"))
     basis = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     ziel = basis / "containers/systemd" / name
     ziel.parent.mkdir(parents=True, exist_ok=True)

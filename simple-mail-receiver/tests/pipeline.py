@@ -1,5 +1,4 @@
 """Isolated SMTP→IMAP test. Only the test container can reach both loopback endpoints."""
-import json
 import os
 import secrets
 import subprocess
@@ -41,16 +40,26 @@ with tempfile.TemporaryDirectory() as work:
             path.chmod(0o644)
         args = ["--network", "container:" + srv, "-v", work + ":/ca:ro,z"]
         os.chmod(work, 0o755)
-        sender = start(tested[0] if tested else images[0], args + ["--tmpfs", "/data:rw,mode=1777"], SMIME_SIGN_MODE="optional",
+        sender = start(tested[0] if tested else images[0], args + ["--tmpfs", "/data:rw,mode=1777"], SMIME_AUTO_CREATE_CERTIFICATE="true", SMIME_SIGN_MODE="optional",
               SMIME_ENCRYPT_MODE="optional", CERTIFICATE_ENDPOINT="true", SMTP_HOST="127.0.0.1", SMTP_PORT="1465", SMTP_SECURITY="ssl",
               SMTP_USER="", SMTP_PASSWORD="", SMTP_CA_FILE="/ca/smtp.crt", MAIL_FROM="alice@example.org",
               ALLOWED_TO="receiver@example.org", MCP_AUTH_TOKEN=token, MCP_PORT="8000")
-        signer = json.loads(run("exec", sender, "smtp-mcp", "certificate", "create"))["sha256"]
+        for _ in range(120):
+            if run("exec",sender,"sh","-c","test ! -s /data/certificates/current || echo ready"):
+                break
+            time.sleep(.25)
+        trusted = Path(work,"trusted","alice@example.org")
+        trusted.mkdir(parents=True)
+        trusted.parent.chmod(0o755)
+        trusted.chmod(0o755)
+        signer = trusted / "sender.pem"
+        signer.write_text(run("exec", sender, "smtp-mcp", "certificate", "export", "--format", "pem") + "\n")
+        signer.chmod(0o644)
         cid = start(receiver, args + ["--tmpfs", "/data:rw,mode=1777"], IMAP_HOST="127.0.0.1",
                     IMAP_PORT=port, IMAP_USER="test", IMAP_PASSWORD="dummy", IMAP_CA_FILE="/ca/imap.crt",
                     API_TOKEN=token, OUTPUT_MODE="http", IMAP_DELETE_MODE="immediate", ALLOWED_FROM="alice@example.org",
                     CERTIFICATE_ENDPOINT="true", MIN_FREE_DISK_MB="1", RATE_LIMIT_BURST="100", SMIME_SIGNATURE_MODE="report",
-                    SMIME_TRUSTED_SIGNERS="alice@example.org=" + signer)
+                    SMIME_TRUSTED_DIR="/ca/trusted")
         run("exec", cid, "mail-receiver", "certificate", "create", "--email", "receiver@example.org")
         public = Path(work, "recipient.pem")
         public.write_text(run("exec", cid, "mail-receiver", "certificate", "export", "--format", "pem") + "\n")

@@ -20,4 +20,4 @@ Die Vorlage verwendet die öffentlichen CA-Zertifikate im Image. Für eine priva
 
 ## Optionales S/MIME
 
-Für S/MIME den vorbereiteten Datenordner als schreibgeschützten Bind-Mount nach /data eintragen und die Container-UID 65532 berücksichtigen. Bei Podman das User-Namespace-Mapping beachten. Die Voreinstellung ohne S/MIME benötigt keinen Datenordner. Die Felder mit Suffix _FILE erfordern separate Secret-Mounts. Siehe [Zertifikate und Betriebsmodi](../SMIME.md).
+Für S/MIME den vorbereiteten Datenordner als Bind-Mount nach `/data` eintragen und die Container-UID 65532 berücksichtigen. Für die Erstausstellung und die erste Kopie nach `certificates/public/certificate.cer` Schreibzugriff erlauben. Danach genügt ein schreibgeschützter Mount. Bei Podman das User-Namespace-Mapping beachten. Die Voreinstellung ohne S/MIME benötigt keinen Datenordner. Die Felder mit Suffix _FILE erfordern separate Secret-Mounts. Siehe [Zertifikate und Betriebsmodi](../SMIME.md).

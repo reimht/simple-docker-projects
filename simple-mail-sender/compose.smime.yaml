@@ -1,4 +1,5 @@
 services:
   smtp-mcp:
     volumes:
+      # Nur für die automatische Erstausstellung ro durch rw ersetzen.
       - ./data:/data:ro

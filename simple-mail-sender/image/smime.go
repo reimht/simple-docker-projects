@@ -5,7 +5,6 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/x509"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
@@ -171,6 +170,9 @@ func (c config) protect(m message, raw []byte, to []string) ([]delivery, string)
 		return []delivery{{raw, to}}, ""
 	}
 	// Preserve routing headers. Only the complete MIME entity is protected.
+	if encrypt && c.initTrusted() != nil {
+		return nil, "SMIME_RECIPIENT_INVALID"
+	}
 	pos := bytes.Index(raw, []byte("\r\nContent-Type:"))
 	if pos < 0 {
 		return nil, "INVALID_MESSAGE"
@@ -204,12 +206,25 @@ func (c config) protect(m message, raw []byte, to []string) ([]delivery, string)
 			args := []string{"cms", "-encrypt", "-binary", "-aes256", "-outform", "DER"}
 			for _, addr := range group {
 				paths, e := filepath.Glob(filepath.Join(recipientDir(addr), "*.pem"))
-				if e != nil || len(paths) == 0 {
+				extra := c.trusted[strings.ToLower(addr)]
+				if e != nil || len(paths)+len(extra) == 0 {
 					return nil, "SMIME_RECIPIENT_MISSING"
 				}
+				seen := map[string]bool{}
 				for _, path := range paths {
 					cert, e := recipientCert(path)
 					if e != nil || !usable(cert, addr, false) {
+						return nil, "SMIME_RECIPIENT_INVALID"
+					}
+					seen[certID(cert)] = true
+					args = append(args, path)
+				}
+				for id, path := range extra {
+					if seen[id] {
+						continue
+					}
+					cert, err := readPublic(path)
+					if err != nil || certID(cert) != id || !usable(cert, addr, false) {
 						return nil, "SMIME_RECIPIENT_INVALID"
 					}
 					args = append(args, path)
@@ -231,8 +246,6 @@ func (c config) protect(m message, raw []byte, to []string) ([]delivery, string)
 	return deliveries, ""
 }
 
-const publicURI = "smime://sender/certificate.cer"
-
 func (c config) publicDER() []byte {
 	cert, e := loadCert(current())
 	if e != nil || !usable(cert, c.from, true) {
@@ -240,13 +253,17 @@ func (c config) publicDER() []byte {
 	}
 	return cert.Raw
 }
-func (c config) resource() obj {
-	return obj{"uri": publicURI, "name": "S/MIME sender certificate", "mimeType": "application/pkix-cert"}
-}
-func (c config) resourceData() obj {
-	b := c.publicDER()
-	if b == nil {
+
+func (c *config) initTrusted() error {
+	c.trusted = make(map[string]map[string]string)
+	return loadTrusted(func(addr, path string, cert *x509.Certificate) error {
+		if !usable(cert, addr, false) {
+			return errors.New("kein gültiges Verschlüsselungszertifikat")
+		}
+		if c.trusted[addr] == nil {
+			c.trusted[addr] = make(map[string]string)
+		}
+		c.trusted[addr][certID(cert)] = path
 		return nil
-	}
-	return obj{"uri": publicURI, "mimeType": "application/pkix-cert", "blob": base64.StdEncoding.EncodeToString(b)}
+	})
 }

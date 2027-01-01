@@ -219,4 +219,4 @@ Für HTML ergänze `arguments.htmlBody`, für einen abweichenden Anzeigenamen `a
 
 Für Schutzanforderungen `--sign` und/oder `--encrypt` setzen. Das entspricht den booleschen Feldern sign und encrypt im Tool send_message. Der Server kann den Schutz erzwingen. Bei fehlendem Zertifikat oder fehlender Unterstützung niemals ungeschützt wiederholen. Betreff und äußere Kopfzeilen bleiben sichtbar. Eine Teilannahme ist bei getrennten BCC-Kopien möglich. Vor erneutem Versand den Status klären.
 
-Bei aktivierter Freigabe bietet resources/read unter smime://sender/certificate.cer das öffentliche Zertifikat als DER/Base64 an. Nur auf ausdrücklichen Auftrag weitergeben. Den Fingerabdruck unabhängig vergleichen.
+Bei erfolgreichem Versand nennen signed und encrypted in structuredContent den angewendeten Schutz. Das eigene öffentliche Zertifikat steht optional über HTTP GET /certificate.cer (Token abhängig von CERTIFICATE_REQUIRE_AUTH) bereit. MCP bietet keinen Zertifikatexport.

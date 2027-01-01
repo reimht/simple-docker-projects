@@ -60,3 +60,15 @@ curl -sS -o /dev/null -w '%{http_code}\\n' https://mail.example.org/mcp
 Beim Test die eigene Domain verwenden. Nach Zertifikatsausstellung muss ohne Token **401** erscheinen, für `/skill.md` **404**. Anschließend [Claude Web verbinden](CLAUDE-WEB.md#3-claude-web-verbinden).
 
 Der Sender erhält 512 MiB RAM, eine CPU und 64 Tasks. Lokal mit Podman 5.4.2 und podman-compose 1.3.0 ergab die Prüfung `536870912 100000 64 map[]` bei 100000 µs CPU-Periode. Diese Compose-Version ignorierte das YAML-Feld `pids_limit` allein. Das zusätzliche Startargument auch bei Neuerstellung verwenden. Die leere Portzuordnung bestätigt, dass der Sender keinen Host-Port hat. Nach einem Neustart beide Dienste prüfen. Für rootlosen Autostart Benutzer-Linger und den systemd-Benutzerdienst podman-restart.service auf dem Host prüfen.
+
+## Optionales S/MIME
+
+Im Senderordner `mkdir -p data/certificates/trusted` ausführen. In der Sender-Compose-Datei die kommentierten Zeilen für userns_mode und volumes samt Mount aktivieren. Für die Erstausstellung `rw`, danach `ro` verwenden. Die [.env-Einstellungen](SMIME.md#automatische-erstausstellung-und-mehrere-geräte) übernehmen und den Sender mit dem oben genannten Prozesslimit und `up -d --force-recreate` neu erstellen. Die externen Secrets bleiben bestehen.
+
+Caddy sperrt standardmäßig auch den Zertifikatsexport. Falls extern benötigt, vor dem allgemeinen 404-Block ergänzen und Caddy neu laden. Das Sender-Token berechtigt auch zum Versand. Für Dritte CERTIFICATE_REQUIRE_AUTH=false setzen oder nur die exportierte Datei weitergeben.
+
+```caddyfile
+handle /certificate.cer {
+    reverse_proxy simple-mail-sender:8002
+}
+```

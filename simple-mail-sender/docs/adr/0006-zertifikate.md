@@ -8,7 +8,7 @@ Der Agent soll Empfängern das öffentliche Zertifikat zusenden können. Das Ver
 
 ## Entscheidung
 
-Schlüsselverwaltung und Empfängerimport erfolgen lokal. Die optionale Zertifikatausgabe verwendet den authentifizierten HTTP-Pfad oder eine MCP-Ressource und erweitert die Werkzeugliste nicht.
+Schlüsselverwaltung und Empfängerimport erfolgen lokal. Die optionale Zertifikatausgabe verwendet den optional öffentlichen HTTP-Pfad und erweitert die Werkzeugliste nicht.
 
 ## Folgen und Grenzen
 

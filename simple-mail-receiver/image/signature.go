@@ -68,7 +68,7 @@ func (c config) classify(m *message, signer, chain []byte) {
 		m.Trust = "system"
 		return
 	}
-	if !strings.EqualFold(c.signers[m.Fingerprint], m.From) || m.From == "" {
+	if c.initTrusted() != nil || !strings.EqualFold(c.signers[m.Fingerprint], m.From) || m.From == "" {
 		return
 	}
 	opts.Roots = x509.NewCertPool()

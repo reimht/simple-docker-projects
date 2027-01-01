@@ -9,7 +9,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
-	"encoding/base64"
+
 	"encoding/hex"
 	"encoding/pem"
 	"errors"
@@ -84,21 +84,43 @@ func loadCert(id string) (*x509.Certificate, error) {
 func certificateInfo(c *x509.Certificate) obj {
 	return obj{"sha256": certID(c), "email": c.EmailAddresses, "expires": c.NotAfter.UTC(), "expired": time.Now().After(c.NotAfter), "active": current() == certID(c)}
 }
-func publicCert() (obj, error) {
-	c, e := loadCert(current())
-	if e != nil {
-		return nil, e
-	}
-	m := certificateInfo(c)
-	m["filename"] = "certificate.cer"
-	m["content_type"] = "application/pkix-cert"
-	m["base64"] = base64.StdEncoding.EncodeToString(c.Raw)
-	return m, nil
-}
 func keyfiles() []string {
 	files, _ := filepath.Glob(filepath.Join(certdir(), "*.pem"))
 	return files
 }
+func syncPublic() error {
+	id := current()
+	if id == "" {
+		return nil
+	}
+	cert, err := loadCert(id)
+	if err != nil {
+		return err
+	}
+	dir := filepath.Join(certdir(), "public")
+	if err = os.MkdirAll(dir, 0700); err != nil {
+		return err
+	}
+	info, err := os.Lstat(dir)
+	if err != nil || !info.IsDir() {
+		return errors.New("public muss ein Verzeichnis sein")
+	}
+	path := filepath.Join(dir, "certificate.cer")
+	if info, err := os.Lstat(path); err == nil && info.Mode().IsRegular() && info.Size() == int64(len(cert.Raw)) {
+		if data, err := os.ReadFile(path); err == nil && bytes.Equal(data, cert.Raw) {
+			return nil
+		}
+	}
+	return atomic(path, cert.Raw)
+}
+
+func activate(id string) error {
+	if err := atomic(filepath.Join(certdir(), "current"), []byte(id)); err != nil {
+		return err
+	}
+	return syncPublic()
+}
+
 func installKey(data []byte) error {
 	pair, e := tls.X509KeyPair(data, data)
 	if e != nil {
@@ -118,7 +140,7 @@ func installKey(data []byte) error {
 	if e = atomic(certPath(id), b); e != nil {
 		return e
 	}
-	if e = atomic(filepath.Join(certdir(), "current"), []byte(id)); e == nil {
+	if e = activate(id); e == nil {
 		output(certificateInfo(c))
 	}
 	return e
@@ -174,7 +196,7 @@ func certificate(args []string) error {
 		if _, e := loadCert(fs.Arg(0)); e != nil {
 			return e
 		}
-		return atomic(filepath.Join(certdir(), "current"), []byte(fs.Arg(0)))
+		return activate(fs.Arg(0))
 	case "export":
 		c, e := loadCert(current())
 		if e != nil {

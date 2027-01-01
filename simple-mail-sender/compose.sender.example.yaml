@@ -7,6 +7,10 @@ services:
     cpus: 1.0
     pids_limit: 64
     read_only: true
+    # S/MIME mit rootlosem Podman. Für die Erstausstellung rw, danach ro.
+    # userns_mode: keep-id:uid=65532,gid=65532
+    # volumes:
+    #   - ./data:/data:rw,Z
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     tmpfs:

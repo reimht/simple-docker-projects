@@ -12,9 +12,22 @@
 ## 2. Sender um S/MIME und Betriebsschutz erweitern
 
 - [x] Signieren und Verschlüsseln unabhängig mit off, optional und required steuern. Bei beiden zuerst signieren. Keine automatische Rückkehr zu Klartext. Ziel sind weiterhin null externe Go-Module und OpenSSL für CMS.
-- [x] Eigene Zertifikate erzeugen, importieren, wechseln und verschlüsselt sichern. Öffentliches Zertifikat als MCP-Ressource bereitstellen. Private Schlüssel nur lokal verwalten.
+- [x] Eigene Zertifikate lokal erzeugen, importieren, wechseln und verschlüsselt sichern. Optional beim ersten Dienststart erzeugen und das öffentliche Zertifikat über HTTP mit konfigurierbarem Token-Schutz bereitstellen.
+
 - [x] Empfängerzertifikate für mehrere Geräte verwalten. Adresse, Laufzeit und Eignung für To, CC und BCC prüfen. BCC vertraulich halten. Empfängerfreigaben weiter erzwingen.
 - [x] Podman Secrets, Ressourcenlimits und Sicherheitsprüfung vor Veröffentlichung ergänzen. Skill, Konfigurationsbeispiele und [Implementierungsplan](simple-mail-sender/Implementierung/Implementierungsplan.md) aktualisieren.
+
+### S/MIME-Schnittstellen für Sender und Receiver
+
+| Funktion | MCP | HTTP außerhalb von MCP | Lokal |
+|---|---|---|---|
+| Nachrichten senden/empfangen | Beide Dienste | Nur Receiver | Receiver: `fetch` je nach Ausgabemodus |
+| Verschlüsselungsstatus je Nachricht | Versandresultat bzw. empfangene Nachricht | Receiver: Nachrichtenobjekt | Receiver: `metadata.json` |
+| Eigenes öffentliches Zertifikat abrufen | Nein | Optional `GET /certificate.cer`, öffentlich bei `CERTIFICATE_REQUIRE_AUTH=false` | `public/certificate.cer` oder `certificate export` |
+| Vertrauenswürdige Zertifikate verwalten | Nein | Nein | Adressordner, weiterhin Sender-Importe und Receiver-Fingerabdrücke |
+| Private Schlüssel verwalten | Nein | Nein | Lokale Zertifikatsbefehle und geschütztes Datenverzeichnis |
+
+Für die Erstausstellung `SMIME_AUTO_CREATE_CERTIFICATE=true` und `SMIME_CERTIFICATE_VALIDITY_DAYS=730` setzen. Das Datenverzeichnis muss dauerhaft und beim Erstellen beschreibbar sein. Bei explizitem `SMIME_TRUSTED_DIR=/data/certificates/trusted` den Ordner vor dem Start anlegen. Einzelheiten: [Sender](simple-mail-sender/SMIME.md) und [Receiver](simple-mail-receiver/README.md).
 
 ## 3. Gemeinsame Tests
 

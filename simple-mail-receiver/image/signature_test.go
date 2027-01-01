@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -48,6 +49,13 @@ func TestSignaturePolicy(t *testing.T) {
 	r.roots.AddCert(leaf)
 	check(opaque, "valid", "system", false)
 	r.roots = x509.NewCertPool()
+	dir := filepath.Join(certdir(), "trusted", "alice@example.org")
+	must(t, os.MkdirAll(dir, 0700))
+	path := filepath.Join(dir, "client.cer")
+	must(t, os.WriteFile(path, leaf.Raw, 0600))
+	check(opaque, "valid", "internal", false)
+	must(t, os.Remove(path))
+	check(opaque, "untrusted", "none", false)
 	r.signers, _ = pins("alice@example.org=" + id)
 	check(signed, "valid", "internal", false)
 	r.sigMode = "require"

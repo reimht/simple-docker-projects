@@ -1,5 +1,4 @@
 """Laufzeitprüfung eines isolierten Testcontainers ohne echtes Postfach."""
-import base64
 import hashlib
 import json
 import os
@@ -14,7 +13,7 @@ engine, image = sys.argv[1:]
 token = secrets.token_hex(32)
 settings = dict(API_TOKEN=token, IMAP_HOST="mail.invalid", IMAP_USER="test@example.invalid",
                 IMAP_PASSWORD=secrets.token_hex(24), OUTPUT_MODE="mcp",
-                CERTIFICATE_ENDPOINT="true", API_PORT="8003")
+                SMIME_AUTO_CREATE_CERTIFICATE="true", CERTIFICATE_ENDPOINT="true", CERTIFICATE_REQUIRE_AUTH="false", API_PORT="8003")
 def run(*args):
     return subprocess.check_output([engine, *args], env=dict(os.environ, **settings))
 
@@ -52,12 +51,11 @@ try:
     def rpc(method, **params):
         return json.loads(api("/mcp", dict(jsonrpc="2.0",id=1,method=method,params=params)))["result"]
     assert "tools" in rpc("initialize", protocolVersion="2025-11-25")["capabilities"]
-    assert {"ack","attachment","fetch","certificate","errors"} <= {x["name"] for x in rpc("tools/list")["tools"]}
-    meta = json.loads(run("exec",cid,"mail-receiver","certificate","create"))
-    cert = api("/certificate.cer")
-    doc = json.loads(rpc("tools/call",name="certificate",arguments={})["content"][0]["text"])
-    assert base64.b64decode(doc["base64"]) == cert
-    assert hashlib.sha256(cert).hexdigest() == meta["sha256"]
+    assert {"ack","attachment","fetch","errors"} <= {x["name"] for x in rpc("tools/list")["tools"]}
+    cert = api("/certificate.cer", auth=False)
+    assert cert == run("exec", cid, "cat", "/data/certificates/public/certificate.cer")
+    assert "certificate" not in {x["name"] for x in rpc("tools/list")["tools"]}
+    assert hashlib.sha256(cert).hexdigest().encode() in run("exec",cid,"mail-receiver","certificate","list")
     assert b"PRIVATE KEY" not in cert
     logs = subprocess.check_output([engine,"logs",cid],stderr=subprocess.STDOUT)
     assert token.encode() not in logs and settings["IMAP_PASSWORD"].encode() not in logs

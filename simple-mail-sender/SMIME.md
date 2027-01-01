@@ -8,7 +8,12 @@ Die Auslieferung lässt Signierung und Verschlüsselung ausgeschaltet. Unabhäng
 SMIME_SIGN_MODE=optional
 SMIME_ENCRYPT_MODE=optional
 CERTIFICATE_ENDPOINT=true
+CERTIFICATE_REQUIRE_AUTH=false
 ```
+
+`CERTIFICATE_REQUIRE_AUTH=false` veröffentlicht das Zertifikat einschließlich E-Mail-Adresse ohne Token. Extern nur über HTTPS freigeben. Bei fehlender Einstellung oder `true` bleibt der Bearer-Token erforderlich. `CERTIFICATE_ENDPOINT=false` deaktiviert den HTTP-Abruf vollständig.
+
+Erstellung, Import und Aktivierung schreiben das öffentliche DER-Zertifikat nach `/data/certificates/public/certificate.cer`. Beim Dienststart wird die Kopie bei Bedarf repariert. Bei schreibgeschütztem Bestand dafür einmal Schreibzugriff gewähren und neu starten. Nur die `.cer`-Datei weitergeben. Vertrauensdateien außerhalb von `trusted` vorbereiten und dann atomar verschieben.
 
 | Modus pro Funktion | Aufruf ohne Anforderung | Aufruf mit true |
 |---|---|---|
@@ -29,6 +34,33 @@ Beispiel für die Argumente des einzigen MCP-Werkzeugs send_message.
 ```
 
 OpenSSL signiert den vollständigen MIME-Inhalt einschließlich Anhängen als CMS signed-data mit SHA-256. Danach verschlüsselt es optional mit AES-256-CBC. Betreff, äußere Kopfzeilen und SMTP-Umschlag bleiben sichtbar. Für Integrität und Vertraulichkeit beide Modi auf required stellen und beim Empfänger eine vertrauenswürdige Signatur verlangen. Sind Schlüssel ungeeignet oder Zertifikate nicht verfügbar, wird die angeforderte Funktion nicht abgeschaltet.
+
+
+### Automatische Erstausstellung und mehrere Geräte
+
+```dotenv
+SMIME_AUTO_CREATE_CERTIFICATE=true
+SMIME_CERTIFICATE_VALIDITY_DAYS=730
+SMIME_TRUSTED_DIR=/data/certificates/trusted
+CERTIFICATE_ENDPOINT=true
+```
+
+Die Erstausstellung ist standardmäßig aus. Für den ersten Dienststart ein dauerhaftes, beschreibbares Datenverzeichnis bereitstellen. Die Laufzeit von 1 bis 3650 Tagen gilt nur für neue selbstsignierte RSA-3072-Zertifikate. Ein vorhandenes Paar bleibt erhalten, auch bei Ablauf. Bei beschädigter Auswahl oder verwaisten Schlüsseldateien bricht die Erstausstellung ab. Nach der Einrichtung Fingerabdruck sichern, verschlüsseltes Backup anlegen und die Option wieder ausschalten. Ein vollständig verlorener Datenordner ist bei aktiver Option von einer Neuinstallation nicht unterscheidbar.
+
+```text
+data/certificates/trusted/
+└── alice@example.org/
+    ├── Outlook.cer
+    └── FairEmail.pem
+```
+
+Den expliziten Ordner vor dem Start anlegen. Ohne Variable wird automatisch der optionale Unterordner `certificates/trusted` unter DATA_DIR verwendet. Pro Datei genau ein öffentliches DER- oder PEM-Zertifikat, frei benannt. Fingerabdrücke unabhängig bestätigen. Nur die Administration darf das Verzeichnis ändern. Die Adresse im Subject Alternative Name muss zur Ordneradresse passen. Falsche Adresse, abgelaufene Zertifikate, ungeeigneter Verwendungszweck und ungültige Dateien verhindern den Start. Änderungen gelten beim nächsten verschlüsselten Versand. Bei ungültigem Bestand scheitert die Verschlüsselung. Bei Entzug auch ältere Einträge derselben Gegenstelle entfernen. Die Adressfreigabe bleibt separat erforderlich.
+
+Der HTTP-Export ist optional. Private Schlüssel und die Verwaltung des Vertrauens bleiben lokal.
+
+Die eigene Adresse kommt aus MAIL_FROM. Für alle Geräte dieselbe Nachricht mit allen passenden RSA-Zertifikaten verschlüsseln. Bestehende recipient-Importe gelten zusätzlich. Über `recipient list` sind nur CLI-Importe sichtbar. Die Verschlüsselungsregel bleibt unabhängig von der Erstausstellung. Für erzwungenen Schutz SMIME_SIGN_MODE und SMIME_ENCRYPT_MODE auf required stellen.
+
+Bei Quadlet erzeugt die aktivierte Option einen beschreibbaren Mount. Nach Abschalten mit --update neu erzeugen. Bei Compose für die Erstausstellung in compose.smime.yaml den Mount auf rw stellen und danach wieder auf ro. Siehe auch [Caddy und Compose](CADDY.md).
 
 ## Schlüssel lokal verwalten
 
@@ -77,7 +109,7 @@ Bei Verschlüsselung bilden To und CC eine Gruppe. Jeder BCC-Empfänger bekommt 
 
 ## Öffentlicher Schlüssel
 
-Mit CERTIFICATE_ENDPOINT=true und gültigem Signaturzertifikat liefern GET /certificate.cer und MCP resources/read mit URI `smime://sender/certificate.cer` das öffentliche DER-Zertifikat, in MCP als Base64. Beide Zugriffe erfordern das gleiche Bearer-Token wie der Versand. Den Token niemals an externe Empfänger geben. Nur das exportierte Zertifikat weiterreichen. Der private Schlüssel ist ausschließlich lokal verwaltbar.
+Bei CERTIFICATE_ENDPOINT=true liefert GET /certificate.cer das öffentliche DER-Zertifikat eines gültigen Signaturzertifikats gemäß CERTIFICATE_REQUIRE_AUTH. MCP bietet keine Zertifikatsressourcen mehr. send_message meldet bei Erfolg signed und encrypted in structuredContent. Den Token niemals an externe Empfänger geben. Nur das exportierte Zertifikat weiterreichen. Der private Schlüssel ist ausschließlich lokal verwaltbar.
 
 ## Betrieb
 

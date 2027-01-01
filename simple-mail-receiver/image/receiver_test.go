@@ -180,7 +180,7 @@ func TestSMIME(t *testing.T) {
 		t.Fatal("certificate")
 	}
 	res = request(r, "POST", "/mcp", rpc("certificate", ""))
-	if !strings.Contains(res.Body.String(), second) || !strings.Contains(res.Body.String(), base64.StdEncoding.EncodeToString(c.Raw)) {
+	if strings.Contains(res.Body.String(), second) || strings.Contains(res.Body.String(), base64.StdEncoding.EncodeToString(c.Raw)) || r.ops(true)["certificate"] != "" {
 		t.Fatal("public cert")
 	}
 }

@@ -45,3 +45,17 @@ Der Receiver SHALL die Herkunft der Vertrauensentscheidung ausweisen.
 
 - **WHEN** eine unsignierte Nachricht erfolgreich entschlüsselt wurde
 - **THEN** ist encrypted wahr und signed falsch.
+
+### Requirement: Lokale Geräteverwaltung
+
+Der Dienst SHALL ein eigenes Paar nur bei aktivierter Erstausstellung und fehlendem Bestand erzeugen. Der Dienst aktualisiert `public/certificate.cer` im Zertifikatsordner. `GET /certificate.cer` ist optional und nur bei `CERTIFICATE_REQUIRE_AUTH=false` ohne Token zugänglich. Änderungen im Vertrauensordner gelten ab der nächsten Prüfung.
+
+#### Scenario: Neustart
+
+- **WHEN** ein eigenes Schlüsselpaar vorhanden ist
+- **THEN** bleibt dessen Fingerabdruck erhalten
+
+#### Scenario: Zwei Geräte
+
+- **WHEN** zwei gültige Gerätezertifikate zur selben Ordneradresse gehören
+- **THEN** berücksichtigt der Dienst beide zusätzlich zu den bisherigen lokalen Zuordnungen

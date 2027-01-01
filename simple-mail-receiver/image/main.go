@@ -67,6 +67,7 @@ func allowed(s, list string) bool {
 }
 
 type config struct {
+	trustedExpiry                                                                                            map[string]time.Time
 	rpm, burst, slots, minFree, maxStorage, warning                                                          int
 	sigMode                                                                                                  string
 	signers                                                                                                  map[string]string
@@ -138,6 +139,10 @@ func settings() config {
 	var ok bool
 	c.signers, ok = pins(os.Getenv("SMIME_TRUSTED_SIGNERS"))
 	check(ok, "SMIME_TRUSTED_SIGNERS")
+	validation := c
+	if err := validation.initTrusted(); err != nil {
+		log.Fatal("SMIME_TRUSTED_DIR: ", err)
+	}
 	check(c.sigMode == "off" || c.smime && (c.sigMode == "report" || c.sigMode == "require"), "SMIME_SIGNATURE_MODE / SMIME_ENABLED")
 	check(c.host != "" && c.user != "" && c.pass != "", "IMAP_HOST, IMAP_USER, IMAP_PASSWORD")
 	if d := os.Getenv("FETCH_FROM_DATE"); d != "" {
@@ -318,6 +323,12 @@ func main() {
 	defer r.db.Close()
 	switch args[0] {
 	case "serve":
+		if err := ensureIdentity(env("SMIME_CERTIFICATE_EMAIL", c.user)); err != nil {
+			log.Fatal(err)
+		}
+		if err := syncPublic(); err != nil {
+			log.Print("Öffentliche Zertifikatskopie prüfen: ", err)
+		}
 		r.serve()
 	case "fetch":
 		s := r.fetch()

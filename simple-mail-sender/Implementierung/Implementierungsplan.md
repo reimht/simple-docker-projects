@@ -63,7 +63,7 @@ Die Abnahme ist abgeschlossen, wenn alle verbindlichen Kriterien der Anforderung
 
 ## S/MIME und Betriebsschutz am 31.12.2026
 
-1. Der Sender bleibt ein eigenständiges Go-Modul ohne externe Go-Pakete. OpenSSL übernimmt CMS und PKCS#12. Die CLI verwaltet Schlüssel und Empfängerzertifikate. Der authentifizierte Zugriff auf das öffentliche Zertifikat erfolgt optional per MCP-Ressource und HTTP.
+1. Der Sender bleibt ein eigenständiges Go-Modul ohne externe Go-Pakete. OpenSSL übernimmt CMS und PKCS#12. Die CLI verwaltet Schlüssel und Empfängerzertifikate. Der Dienst legt das öffentliche Zertifikat lokal ab. Für den optionalen HTTP-Abruf ist der Token-Schutz konfigurierbar.
 2. Die bestehende Freigabeliste wird vor der Schutzverarbeitung angewendet. Der Sender bereitet alle verschlüsselten Kopien vor dem ersten SMTP-Versuch vor. BCC-Kopien erhalten eigene Empfängerlisten im CMS-Umschlag. Der Skill und sein Referenzclient unterstützen sign und encrypt.
 3. Der lokale Testserver übernimmt die regulären SMTP-Nachrichten unverändert. Der gemeinsame Test verwendet vier Schutzkombinationen und zusätzliche Negativfälle. Zwei Geräte für eine Adresse, getrennte BCC-Schlüssel und die passwortgeschützte Sicherung sind Teil der Go-Tests.
 4. Quadlet erzeugt die Secret-Mounts für UID 65532. Der Test mit deaktiviertem Netzwerk und schreibgeschütztem Datenordner lieferte das öffentliche Zertifikat über den authentifizierten Endpunkt. Die Betriebsgrenzen sind 512 MiB, eine CPU und 64 Tasks. Details stehen in [SMIME.md](../SMIME.md).

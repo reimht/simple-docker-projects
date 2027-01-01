@@ -61,6 +61,8 @@ func (r *receiver) space(need int64) bool {
 }
 
 func (r *receiver) status() obj {
+	trust := r.config
+	trustErr := trust.initTrusted()
 	failed, pending, msgFailures := 0, 0, 0
 	var last any
 	expires := map[string]time.Time{}
@@ -85,7 +87,7 @@ func (r *receiver) status() obj {
 			if i.Stage == "ready" {
 				pending++
 			}
-			if i.Security != nil && i.SignerExpires != nil && r.signers[i.Fingerprint] != "" {
+			if i.Security != nil && i.SignerExpires != nil && trust.signers[i.Fingerprint] != "" {
 				expires[i.Fingerprint] = *i.SignerExpires
 			}
 			return nil
@@ -108,6 +110,12 @@ func (r *receiver) status() obj {
 		}
 	} else if !r.plain || r.public {
 		warnings = append(warnings, "receiver_missing")
+	}
+	if trustErr != nil {
+		warnings = append(warnings, "trusted_directory_invalid")
+	}
+	for id, t := range trust.trustedExpiry {
+		expires[id] = t
 	}
 	for id, t := range expires {
 		if time.Until(t) <= time.Duration(r.warning)*24*time.Hour {
